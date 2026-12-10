@@ -1,8 +1,8 @@
-"""Rebuild data/leads.csv and data/call-center.csv from the two Google Sheets.
+"""Rebuild data/leads.csv and data/call-center.csv, and refresh data/ad-spend.csv, from Google Sheets.
 
 Runs in GitHub Actions on a schedule (see .github/workflows/sync-sheets.yml).
 Reads the sheets with a Google service account whose key is in the
-GOOGLE_SA_KEY secret; both sheets must be shared with that account (Viewer).
+GOOGLE_SA_KEY secret; all three sheets must be shared with that account (Viewer).
 """
 import csv
 import datetime as dt
@@ -15,12 +15,15 @@ import urllib.parse
 LSQ_SHEET_ID = '1HaofckLIbI6hfvhzgLXMxZdZPEIkV2FeSGqE59SYnTQ'
 LSQ_TAB = 'Leads'
 CALL_CENTER_SHEET_ID = '1X_t4qxFdUxvDabjVrIAcGjsHbXsxlBFxGMEQaTodbbE'
+# Porter's scheduled export of Meta and Google spend (this month to date)
+SPEND_SHEET_ID = '1-zznqQTK0GYmzpwxNRwt47GbevHnDRNAakNnge79X6E'
 # Month tabs from this month on are read; earlier tabs, pivots and other tabs are ignored
 FIRST_MONTH = (2026, 8)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LEADS_CSV = os.path.join(ROOT, 'data', 'leads.csv')
 CALL_CENTER_CSV = os.path.join(ROOT, 'data', 'call-center.csv')
+SPEND_CSV = os.path.join(ROOT, 'data', 'ad-spend.csv')
 
 LEADS_HEADER = [
     'Prospect ID', 'Contact First Name', 'Contact Last Name', 'Email ID', 'Phone Number', 'Contact Source',
@@ -28,6 +31,7 @@ LEADS_HEADER = [
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name',
 ]
 CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status']
+SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
 MONTHS = {m: i for i, m in enumerate(
@@ -138,6 +142,39 @@ def build_call_center(tabs):
     return records
 
 
+# ---------- Ad spend ----------
+
+def merge_spend(existing, rows):
+    """Replace the days the Porter sheet covers and keep every older day already saved.
+
+    Porter's free plan only exports this month to date, so earlier history lives in data/ad-spend.csv.
+    """
+    header = [h.strip() for h in rows[0]]
+    col = {h: i for i, h in enumerate(header)}
+    get = lambda r, n: str(r[col[n]]).strip() if n in col and col[n] < len(r) and r[col[n]] is not None else ''
+    platforms = {'meta ads': 'Meta', 'google ads': 'Google'}
+    fresh = {}
+    for r in rows[1:]:
+        date, platform = get(r, 'Date'), platforms.get(get(r, 'Blended Data source name').lower())
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) or not platform:
+            continue
+        try:
+            spend = float(get(r, 'Blended Ad Spend') or 0)
+        except ValueError:
+            continue
+        # Google rows have ad groups, not ad sets; only Meta is tracked at ad level
+        adset = get(r, 'Blended Ad Set Name') if platform == 'Meta' else ''
+        ad = get(r, 'Blended Ad Name') if platform == 'Meta' else ''
+        k = (date, platform, get(r, 'Blended Campaign Name'), adset, ad)
+        fresh[k] = fresh.get(k, 0) + spend
+    if not fresh:
+        return None
+    first, last = min(k[0] for k in fresh), max(k[0] for k in fresh)
+    kept = [r for r in existing if not first <= r['Date'] <= last]
+    new = [dict(zip(SPEND_HEADER, list(k) + [f'{v:.2f}'])) for k, v in fresh.items() if v]
+    return sorted(kept + new, key=lambda r: (r['Date'], r['Platform'], r['Campaign'], r['Ad Set'], r['Ad']))
+
+
 # ---------- Google Sheets ----------
 
 def sheets_session():
@@ -182,6 +219,15 @@ def main():
     write_csv(LEADS_CSV, LEADS_HEADER, leads)
     write_csv(CALL_CENTER_CSV, CALL_CENTER_HEADER, calls)
     print(f'leads {len(leads)}, call center {len(calls)}')
+    with open(SPEND_CSV, newline='', encoding='utf-8') as f:
+        existing = list(csv.DictReader(f))
+    spend_tab = tab_titles(session, SPEND_SHEET_ID)[0]
+    spend = merge_spend(existing, get_values(session, SPEND_SHEET_ID, f"'{spend_tab}'"))
+    if spend is None:
+        print('Ad spend sheet is empty; spend left unchanged.')
+    else:
+        write_csv(SPEND_CSV, SPEND_HEADER, spend)
+        print(f'ad spend rows {len(spend)}')
 
 
 if __name__ == '__main__':
