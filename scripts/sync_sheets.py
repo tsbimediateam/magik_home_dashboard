@@ -1,0 +1,188 @@
+"""Rebuild data/leads.csv and data/call-center.csv from the two Google Sheets.
+
+Runs in GitHub Actions on a schedule (see .github/workflows/sync-sheets.yml).
+Reads the sheets with a Google service account whose key is in the
+GOOGLE_SA_KEY secret; both sheets must be shared with that account (Viewer).
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.parse
+
+LSQ_SHEET_ID = '1HaofckLIbI6hfvhzgLXMxZdZPEIkV2FeSGqE59SYnTQ'
+LSQ_TAB = 'Leads'
+CALL_CENTER_SHEET_ID = '1X_t4qxFdUxvDabjVrIAcGjsHbXsxlBFxGMEQaTodbbE'
+# Month tabs from this month on are read; earlier tabs, pivots and other tabs are ignored
+FIRST_MONTH = (2026, 8)
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+LEADS_CSV = os.path.join(ROOT, 'data', 'leads.csv')
+CALL_CENTER_CSV = os.path.join(ROOT, 'data', 'call-center.csv')
+
+LEADS_HEADER = [
+    'Prospect ID', 'Contact First Name', 'Contact Last Name', 'Email ID', 'Phone Number', 'Contact Source',
+    'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
+    'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name',
+]
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status']
+
+IST = dt.timedelta(hours=5, minutes=30)
+MONTHS = {m: i for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
+
+
+# ---------- CRM leads ----------
+
+def parse_created_on(value):
+    """Return (YYYY-MM-DD, hh:mm:ss AM/PM) in India time for the three formats the sheet holds."""
+    s = value.strip()
+    # CRM export: 2026-10-06 05:04:57 PM (India time)
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}):(\d{2}) ([AP]M)', s)
+    if m:
+        y, mo, d, h, mi, se, ap = m.groups()
+        t = dt.datetime(int(y), int(mo), int(d), int(h) % 12 + (12 if ap == 'PM' else 0), int(mi), int(se))
+        return t.strftime('%Y-%m-%d'), t.strftime('%I:%M:%S %p')
+    # Zapier: 2026-12-10 12:15:03.000 or 2026-12-10 12:44:19 (UTC, 24-hour)
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?Z?', s)
+    if m:
+        t = dt.datetime(*map(int, m.groups())) + IST
+        return t.strftime('%Y-%m-%d'), t.strftime('%I:%M:%S %p')
+    # First import, saved by Excel: 06-10-2026 17:04 (India time, day first)
+    m = re.fullmatch(r'(\d{2})-(\d{2})-(\d{4}) (\d{1,2}):(\d{2})', s)
+    if m:
+        d, mo, y, h, mi = map(int, m.groups())
+        t = dt.datetime(y, mo, d, h, mi)
+        return t.strftime('%Y-%m-%d'), t.strftime('%I:%M:%S %p')
+    return s[:10], ''
+
+
+def build_leads(rows):
+    """rows: the Leads tab as a list of lists, header first."""
+    header = [h.strip() for h in rows[0]]
+    leads = {}
+    for raw in rows[1:]:
+        r = {h: (raw[i].strip() if i < len(raw) and raw[i] is not None else '') for i, h in enumerate(header)}
+        pid = r.get('Prospect ID', '')
+        if not pid:
+            continue
+        date, time = parse_created_on(r.get('Created On', ''))
+        out = {h: r.get(h, '') for h in LEADS_HEADER}
+        out['Created On Date'], out['Created On Time'] = date, time
+        # Tracking links sometimes leave "%25" for "%" in campaign names
+        for h in ('Source Campaign', 'Source Medium', 'Source Content', 'Campaign', 'Ad Name'):
+            if '%25' in out[h]:
+                out[h] = urllib.parse.unquote(out[h])
+        leads[pid] = out  # a repeated Prospect ID keeps its last row
+    return list(leads.values())
+
+
+# ---------- Call center ----------
+
+def month_of_tab(title):
+    """'Aug2026', 'Sept2026', "Dec'2026" -> (2026, 8) etc.; None for other tabs."""
+    m = re.fullmatch(r"([A-Za-z]+)['’ ]*(\d{4})", title.strip())
+    if not m or m.group(1)[:3].lower() not in MONTHS:
+        return None
+    return int(m.group(2)), MONTHS[m.group(1)[:3].lower()]
+
+
+def serial_to_date(v):
+    return dt.date(1899, 12, 30) + dt.timedelta(days=int(float(v)))
+
+
+def clean_phone_cell(raw):
+    """A phone can come through as a number, a number Excel formatted as a date, or text."""
+    if isinstance(raw, (int, float)):
+        return str(int(raw))
+    s = str(raw or '').strip()
+    return str(int(float(s))) if re.fullmatch(r'\d+(\.0+)?|\d(\.\d+)?E\+\d+', s) else s
+
+
+def ql_month(raw):
+    if isinstance(raw, (int, float)):
+        return serial_to_date(raw).strftime('%b-%Y')
+    return str(raw or '').strip().replace('Noc-', 'Nov-')
+
+
+def build_call_center(tabs):
+    """tabs: list of (title, rows) with unformatted values (numbers stay numbers), in sheet order."""
+    month_tabs = [(month_of_tab(t), rows) for t, rows in tabs if month_of_tab(t)]
+    month_tabs = sorted([x for x in month_tabs if x[0] >= FIRST_MONTH], key=lambda x: x[0])
+    records = []
+    for (y, mo), rows in month_tabs:
+        header = [str(h or '').strip() for h in rows[0]]
+        col = {h: i for i, h in enumerate(header) if h}
+        get = lambda r, n: r[col[n]] if n in col and col[n] < len(r) else ''
+        label = dt.date(y, mo, 1).strftime('%b-%y')
+        for r in rows[1:]:
+            phone = clean_phone_cell(get(r, 'Phone number'))
+            if not phone:
+                continue  # empty rows and summary rows under the table
+            records.append({
+                'Month': label,
+                'Location': str(get(r, 'Location') or '').strip(),
+                'Lead Source': str(get(r, 'Lead Source') or '').strip(),
+                'Phone number': phone,
+                'QL month': ql_month(get(r, 'QL month')),
+                'Meeting Status': str(get(r, 'Meeting Status') or '').strip(),
+            })
+    # A lead in several months gets the status from its latest month on every row
+    real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
+    latest = {x['Phone number']: x['Meeting Status'] for x in records if real_phone(x['Phone number'])}
+    for i, x in enumerate(records, 1):
+        x['Sr. No'] = str(i)
+        x['Meeting Status'] = latest.get(x['Phone number'], x['Meeting Status'])
+    return records
+
+
+# ---------- Google Sheets ----------
+
+def sheets_session():
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    info = json.loads(os.environ['GOOGLE_SA_KEY'])
+    creds = service_account.Credentials.from_service_account_info(
+        info, scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
+    return AuthorizedSession(creds)
+
+
+def get_values(session, sheet_id, rng, render='FORMATTED_VALUE'):
+    url = f'https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}/values/{urllib.parse.quote(rng)}'
+    res = session.get(url, params={'valueRenderOption': render})
+    res.raise_for_status()
+    return res.json().get('values', [])
+
+
+def tab_titles(session, sheet_id):
+    res = session.get(f'https://sheets.googleapis.com/v4/spreadsheets/{sheet_id}',
+                      params={'fields': 'sheets.properties.title'})
+    res.raise_for_status()
+    return [s['properties']['title'] for s in res.json()['sheets']]
+
+
+def write_csv(path, header, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=header)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main():
+    session = sheets_session()
+    leads = build_leads(get_values(session, LSQ_SHEET_ID, LSQ_TAB))
+    tabs = [(t, get_values(session, CALL_CENTER_SHEET_ID, f"'{t}'", render='UNFORMATTED_VALUE'))
+            for t in tab_titles(session, CALL_CENTER_SHEET_ID) if month_of_tab(t)]
+    calls = build_call_center(tabs)
+    # Guard against writing an empty file if a sheet comes back blank
+    if len(leads) < 100 or len(calls) < 50:
+        sys.exit(f'Too few rows read (leads {len(leads)}, call center {len(calls)}); data left unchanged.')
+    write_csv(LEADS_CSV, LEADS_HEADER, leads)
+    write_csv(CALL_CENTER_CSV, CALL_CENTER_HEADER, calls)
+    print(f'leads {len(leads)}, call center {len(calls)}')
+
+
+if __name__ == '__main__':
+    main()
