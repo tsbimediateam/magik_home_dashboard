@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "dashboard-sync"
           git config user.email "dashboard-sync@users.noreply.github.com"
-          git add data/leads.csv data/call-center.csv
+          git add data/leads.csv data/call-center.csv data/ad-spend.csv
           if git diff --cached --quiet; then
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
