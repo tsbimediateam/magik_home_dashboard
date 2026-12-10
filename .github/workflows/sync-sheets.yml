@@ -1,0 +1,56 @@
+name: Sync dashboard data from Google Sheets
+
+on:
+  schedule:
+    # 8 AM, 12 PM, 4 PM, 8 PM and 12 AM India time (cron runs in UTC)
+    - cron: '30 2,6,10,14,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-sheets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dashboard
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install google-auth requests
+
+      - name: Read the sheets
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: python scripts/sync_sheets.py
+
+      - name: Commit changed data
+        id: commit
+        run: |
+          git config user.name "dashboard-sync"
+          git config user.email "dashboard-sync@users.noreply.github.com"
+          git add data/leads.csv data/call-center.csv
+          if git diff --cached --quiet; then
+            echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Sync data from Google Sheets"
+            git push origin HEAD:dashboard
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made by this workflow don't always start a Pages build, so ask for one
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
