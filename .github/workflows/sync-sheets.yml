@@ -2,7 +2,8 @@ name: Sync dashboard data from Google Sheets
 
 on:
   schedule:
-    # 8 AM, 12 PM, 4 PM, 8 PM and 12 AM India time (cron runs in UTC)
+    # 8 AM, 12 PM, 4 PM, 8 PM and 12 AM India time (cron runs in UTC).
+    # GitHub may start a scheduled run late, or skip one when it is busy.
     - cron: '30 2,6,10,14,18 * * *'
   workflow_dispatch:
 
