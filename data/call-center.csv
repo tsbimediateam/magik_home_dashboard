@@ -574,31 +574,31 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status
 573,Dec-26,Bangalore,Meta,9900016305,Nov-2026,Meeting Done - Nov MS
 574,Dec-26,Bangalore,Meta,9900506753,Nov-2026,Meeting Done - Nov MS
 575,Dec-26,Coimbatore,FB Lead Ads,8939761144,Jul-2026,Meeting Done - Jul MS
-576,Dec-26,Chennai,Meta,9884150878,Dec-2026,Meeting Done
-577,Dec-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS
+576,Dec-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS
+577,Dec-26,Chennai,Meta,9884150878,Dec-2026,Meeting Done
 578,Dec-26,Bangalore,Meta,9980091245,Dec-2026,On-Hold
-579,Dec-26,Chennai,Organic,8790698519,Dec-2026,Meeting Done
-580,Dec-26,Chennai,Organic,9884127131,Dec-2026,On-Hold
+579,Dec-26,Chennai,Organic,9884127131,Dec-2026,On-Hold
+580,Dec-26,Chennai,Organic,8790698519,Dec-2026,Meeting Done
 581,Dec-26,Chennai,Organic,9080021484,Dec-2026,Active
 582,Dec-26,Chennai,Meta,9940157573,Dec-2026,Waiting for floorplan
-583,Dec-26,Bangalore,Meta,9873728056,Dec-2026,Waiting for floorplan
+583,Dec-26,Bangalore,Meta,9873728056,Dec-2026,Meeting Scheduled
 584,Dec-26,Chennai,Organic,9884192338,Dec-2026,Active
-585,Dec-26,Chennai,Meta,7010503678,Dec-2026,Meeting Done
-586,Dec-26,Bangalore,Organic,8147940344,Dec-2026,Active
+585,Dec-26,Bangalore,Organic,8147940344,Dec-2026,Active
+586,Dec-26,Chennai,Meta,7010503678,Dec-2026,Meeting Done
 587,Dec-26,Coimbatore,Meta,9865777177,Dec-2026,Active
 588,Dec-26,Bangalore,Meta,9731493603,Dec-2026,Active
 589,Dec-26,Chennai,Meta,8939880939,Dec-2026,On-Hold
-590,Dec-26,Chennai,Meta,9940117271,Dec-2026,Meeting Done
-591,Dec-26,Coimbatore,Meta,6385358442,Dec-2026,Meeting Done
-592,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active
+590,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active
+591,Dec-26,Chennai,Meta,9940117271,Dec-2026,Meeting Done
+592,Dec-26,Coimbatore,Meta,6385358442,Dec-2026,Meeting Done
 593,Dec-26,Chennai,Meta,9884425230,Dec-2026,Active
-594,Dec-26,Bangalore,Meta,9740710358,Dec-2026,Meeting Done
-595,Dec-26,Chennai,Meta,9841536538,Dec-2026,Waiting for floorplan
+594,Dec-26,Coimbatore,Meta,9344692981,Dec-2026,Waiting for floorplan
+595,Dec-26,Bangalore,Meta,9740710358,Dec-2026,Meeting Done
 596,Dec-26,Coimbatore,Inbound,8526884490,Dec-2026,Active
 597,Dec-26,Chennai,Meta,9970671474,Dec-2026,On-Hold
-598,Dec-26,Bangalore,Meta,9845104145,Dec-2026,Meeting Done
-599,Dec-26,Chennai,Meta,8056163176,Dec-2026,Meeting Done
-600,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Waiting for floorplan
+598,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Waiting for floorplan
+599,Dec-26,Bangalore,Meta,9845104145,Dec-2026,Meeting Done
+600,Dec-26,Chennai,Meta,8056163176,Dec-2026,Meeting Done
 601,Dec-26,Bangalore,Meta,7904396955,Dec-2026,Active
 602,Dec-26,Chennai,Meta,9962990587,Dec-2026,Meeting Scheduled
 603,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan
@@ -607,18 +607,20 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status
 606,Dec-26,Bangalore,Meta,8754362009,Dec-2026,Waiting for floorplan
 607,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active
 608,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active
-609,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done
-610,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done
+609,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done
+610,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done
 611,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan
 612,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Scheduled
 613,Dec-26,Chennai,Meta,9751344789,Dec-2026,Active
 614,Dec-26,Chennai,Meta,9962641213,Dec-2026,Active
 615,Dec-26,Chennai,Meta,9361436834,Dec-2026,On-Hold
-616,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Scheduled
+616,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Done
 617,Dec-26,Chennai,Meta,8807959250,Dec-2026,Active
 618,Dec-26,Chennai,Meta,9710707922,Dec-2026,Meeting Done
 619,Dec-26,Bangalore,Meta,7760822470,Dec-2026,Waiting for floorplan
 620,Dec-26,Bangalore,Meta,9019274916,Dec-2026,On-Hold
 621,Dec-26,Bangalore,Meta,8951269041,Dec-2026,Waiting for floorplan
-622,Dec-26,Chennai,Meta,7718931390,Dec-2026,Waiting for floorplan
+622,Dec-26,Chennai,Meta,7718931390,Dec-2026,Meeting Scheduled
 623,Dec-26,Chennai,Meta,9962611261,Dec-2026,On-Hold
+624,Dec-26,Chennai,Meta,9884134021,Dec-2026,Active
+625,Dec-26,Chennai,Meta,9363545754,Dec-2026,Meeting Scheduled
