@@ -32,6 +32,9 @@ jobs:
       - name: Read the sheets
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          LSQ_HOST: ${{ secrets.LSQ_HOST }}
+          LSQ_ACCESS_KEY: ${{ secrets.LSQ_ACCESS_KEY }}
+          LSQ_SECRET_KEY: ${{ secrets.LSQ_SECRET_KEY }}
         run: python scripts/sync_sheets.py
 
       - name: Commit changed data
