@@ -576,7 +576,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status
 575,Dec-26,Coimbatore,FB Lead Ads,8939761144,Jul-2026,Meeting Done - Jul MS
 576,Dec-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS
 577,Dec-26,Chennai,Meta,9884150878,Dec-2026,Meeting Done
-578,Dec-26,Bangalore,Meta,9980091245,Dec-2026,On-Hold
+578,Dec-26,Bangalore,Meta,9980091245,Dec-2026,Dead Lead
 579,Dec-26,Chennai,Organic,9884127131,Dec-2026,On-Hold
 580,Dec-26,Chennai,Organic,8790698519,Dec-2026,Meeting Done
 581,Dec-26,Chennai,Organic,9080021484,Dec-2026,Active
@@ -604,56 +604,63 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status
 603,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan
 604,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Active
 605,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Waiting for floorplan
-606,Dec-26,Bangalore,Meta,8754362009,Dec-2026,Dead Lead
-607,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active
-608,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active
-609,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done
-610,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done
-611,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan
-612,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Done
-613,Dec-26,Chennai,Meta,9751344789,Dec-2026,Meeting Done
-614,Dec-26,Chennai,Meta,9962641213,Dec-2026,Meeting Postponed
-615,Dec-26,Chennai,Meta,9361436834,Dec-2026,On-Hold
-616,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Done
-617,Dec-26,Chennai,Meta,8807959250,Dec-2026,Active
-618,Dec-26,Chennai,Meta,9710707922,Dec-2026,Meeting Done
-619,Dec-26,Bangalore,Meta,7760822470,Dec-2026,Waiting for floorplan
-620,Dec-26,Bangalore,Meta,9019274916,Dec-2026,On-Hold
-621,Dec-26,Bangalore,Meta,8951269041,Dec-2026,Waiting for floorplan
-622,Dec-26,Chennai,Meta,7718931390,Dec-2026,Meeting Done
-623,Dec-26,Chennai,Meta,9962611261,Dec-2026,On-Hold
-624,Dec-26,Chennai,Meta,9884134021,Dec-2026,Active
-625,Dec-26,Chennai,Meta,9363545754,Dec-2026,Meeting Done
-626,Dec-26,Bangalore,Meta,9663397686,Dec-2026,On-Hold
-627,Dec-26,Chennai,Meta,9884575753,Dec-2026,Active
-628,Dec-26,Bangalore,Meta,8970429197,Dec-2026,Active
-629,Dec-26,Chennai,Meta,9789068113,Dec-2026,Active
-630,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold
-631,Dec-26,Chennai,Inbound,9585085110,Dec-2026,Meeting Done
-632,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan
-633,Dec-26,Chennai,Meta,9597980199,Dec-2026,Active
-634,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active
-635,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done
-636,Dec-26,Bangalore,Meta,9920897197,Dec-2026,Active
-637,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Waiting for floorplan
-638,Dec-26,Coimbatore,Meta,9043584045,Dec-2026,Active
-639,Dec-26,Chennai,Meta,9976053822,Dec-2026,Active
-640,Dec-26,Bangalore,Meta,8453428147,Dec-2026,On-Hold
-641,Dec-26,Bangalore,Meta,9148357707,Dec-2026,Waiting for floorplan
-642,Dec-26,Coimbatore,Meta,9497782044,Dec-2026,Active
-643,Dec-26,Chennai,Meta,8122631080,Dec-2026,Active
-644,Dec-26,Chennai,Organic,9003454493,Dec-2026,On-Hold
-645,Dec-26,Chennai,Meta,9791450055,Dec-2026,On-Hold
-646,Dec-26,Bangalore,Meta,7846950247,Dec-2026,Meeting Done
-647,Dec-26,Bangalore,Meta,9019820221,Dec-2026,Waiting for floorplan
-648,Dec-26,Coimbatore,Meta,9962597975,Dec-2026,Waiting for floorplan
-649,Dec-26,Bangalore,Meta,9790731572,Dec-2026,Waiting for floorplan
-650,Dec-26,Chennai,Meta,9176371985,Dec-2026,Waiting for floorplan
-651,Dec-26,Chennai,Meta,9582899228,Dec-2026,Waiting for floorplan
-652,Dec-26,Chennai,Meta,9566069948,Dec-2026,Active
-653,Dec-26,Bangalore,Meta,9036110441,Dec-2026,Meeting Scheduled
-654,Dec-26,Bangalore,Google,8792737331,Dec-2026,Active
-655,Dec-26,Bangalore,Meta,8074747819,Dec-2026,Waiting for floorplan
-656,Dec-26,Bangalore,Google,6200601176,Dec-2026,Active
-657,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active
-658,Dec-26,Bangalore,Meta,9731727865,Dec-2026,Active
+606,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active
+607,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active
+608,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done
+609,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done
+610,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan
+611,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Done
+612,Dec-26,Chennai,Meta,9751344789,Dec-2026,Meeting Done
+613,Dec-26,Chennai,Meta,9962641213,Dec-2026,Meeting Postponed
+614,Dec-26,Chennai,Meta,9361436834,Dec-2026,On-Hold
+615,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Done
+616,Dec-26,Chennai,Meta,8807959250,Dec-2026,Active
+617,Dec-26,Chennai,Meta,9710707922,Dec-2026,Meeting Done
+618,Dec-26,Bangalore,Meta,7760822470,Dec-2026,Waiting for floorplan
+619,Dec-26,Bangalore,Meta,9019274916,Dec-2026,On-Hold
+620,Dec-26,Bangalore,Meta,8951269041,Dec-2026,Waiting for floorplan
+621,Dec-26,Chennai,Meta,7718931390,Dec-2026,Meeting Done
+622,Dec-26,Chennai,Meta,9962611261,Dec-2026,On-Hold
+623,Dec-26,Chennai,Meta,9884134021,Dec-2026,Active
+624,Dec-26,Chennai,Meta,9363545754,Dec-2026,Meeting Done
+625,Dec-26,Bangalore,Meta,9663397686,Dec-2026,On-Hold
+626,Dec-26,Chennai,Meta,9884575753,Dec-2026,Active
+627,Dec-26,Bangalore,Meta,8970429197,Dec-2026,Active
+628,Dec-26,Chennai,Meta,9789068113,Dec-2026,Active
+629,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold
+630,Dec-26,Chennai,Inbound,9585085110,Dec-2026,Meeting Done
+631,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan
+632,Dec-26,Chennai,Meta,9597980199,Dec-2026,Active
+633,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active
+634,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done
+635,Dec-26,Bangalore,Meta,9920897197,Dec-2026,Active
+636,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Meeting Scheduled
+637,Dec-26,Coimbatore,Meta,9043584045,Dec-2026,Active
+638,Dec-26,Chennai,Meta,9976053822,Dec-2026,Active
+639,Dec-26,Bangalore,Meta,8453428147,Dec-2026,On-Hold
+640,Dec-26,Bangalore,Meta,9148357707,Dec-2026,Waiting for floorplan
+641,Dec-26,Coimbatore,Meta,9497782044,Dec-2026,Active
+642,Dec-26,Chennai,Meta,8122631080,Dec-2026,Active
+643,Dec-26,Chennai,Organic,9003454493,Dec-2026,On-Hold
+644,Dec-26,Chennai,Meta,9791450055,Dec-2026,On-Hold
+645,Dec-26,Bangalore,Meta,7846950247,Dec-2026,Meeting Done
+646,Dec-26,Bangalore,Meta,9019820221,Dec-2026,Waiting for floorplan
+647,Dec-26,Coimbatore,Meta,9962597975,Dec-2026,Waiting for floorplan
+648,Dec-26,Chennai,Meta,9790731572,Dec-2026,Waiting for floorplan
+649,Dec-26,Chennai,Meta,9176371985,Dec-2026,Active
+650,Dec-26,Chennai,Meta,9582899228,Dec-2026,Active
+651,Dec-26,Chennai,Meta,9566069948,Dec-2026,Meeting Done
+652,Dec-26,Bangalore,Meta,9036110441,Dec-2026,Meeting Scheduled
+653,Dec-26,Bangalore,Google,8792737331,Dec-2026,Active
+654,Dec-26,Bangalore,Meta,8074747819,Dec-2026,Waiting for floorplan
+655,Dec-26,Bangalore,Google,6200601176,Dec-2026,Active
+656,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active
+657,Dec-26,Bangalore,Meta,9731727865,Dec-2026,Active
+658,Dec-26,Chennai,Organic,9524663776,Dec-2026,Active
+659,Dec-26,Bangalore,Meta,7760782417,Dec-2026,Waiting for floorplan
+660,Dec-26,Bangalore,Inbound,9916111904,Dec-2026,Meeting Done
+661,Dec-26,Bangalore,Meta,8122935682,Dec-2026,Active
+662,Dec-26,Chennai,Inbound,9738357687,Dec-2026,Waiting for floorplan
+663,Dec-26,Chennai,Meta,9840801646,Dec-2026,Waiting for floorplan
+664,Dec-26,Chennai,Meta,8807477113,Dec-2026,Active
+665,Dec-26,Chennai,Meta,9940552464,Dec-2026,Active
