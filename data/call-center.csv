@@ -587,7 +587,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 586,Dec-26,Coimbatore,Meta,9865777177,Dec-2026,Active,,2026-12-02,Senthil Kumar,sskumar_98@yahoo.com,
 587,Dec-26,Bangalore,Meta,9731493603,Dec-2026,Active,2026-12-18,2026-11-29,Rohit Valande,rohitbkv@gmail.com,
 588,Dec-26,Chennai,Meta,8939880939,Dec-2026,On-Hold,,2026-12-02,Kirubakarank K,suren.dpc@gmail.com,
-589,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active,2026-12-16,2026-11-30,Sucthita,suchitra@rrinstitutions.com,
+589,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active,2026-12-17,2026-11-30,Sucthita,suchitra@rrinstitutions.com,
 590,Dec-26,Chennai,Meta,9940117271,Dec-2026,Meeting Done,2026-12-06,2026-12-04,Prabakar,Lathaprabakar@gmail.com,VM
 591,Dec-26,Coimbatore,Meta,6385358442,Dec-2026,Meeting Done,2026-12-05,2026-11-23,N Syed ibrahim,,EC
 592,Dec-26,Chennai,Meta,9884425230,Dec-2026,Active,,2026-12-04,Suravi Jayaram,suravi.jayaram01@gmail.com,
@@ -595,13 +595,13 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 594,Dec-26,Bangalore,Meta,9740710358,Dec-2026,Meeting Done,2026-12-05,2026-11-19,Suresh S,Sureshsraju05@gmail.com,VM
 595,Dec-26,Coimbatore,Inbound,8526884490,Dec-2026,Active,,2026-12-06,[No Name],,
 596,Dec-26,Chennai,Meta,9970671474,Dec-2026,On-Hold,,2026-12-06,Sharika Menon,sharikamenon07@gmail.com,
-597,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Meeting Scheduled,2026-12-16,2026-12-09,Yatish Mohite P,yatishmohitep@gmail.com,
+597,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Meeting Done,2026-12-16,2026-12-09,Yatish Mohite P,yatishmohitep@gmail.com,EC
 598,Dec-26,Bangalore,Meta,9845104145,Dec-2026,Meeting Done,2026-12-09,2026-12-07,Ajith U,ajithmca@gmail.com,EC
 599,Dec-26,Chennai,Meta,8056163176,Dec-2026,Meeting Done,2026-12-07,2026-12-07,Dinesh Dinesh kumar,dineshkumar.arc@gmail.com,EC
 600,Dec-26,Bangalore,Meta,7904396955,Dec-2026,Active,,2026-12-07,Sandeep Kumar,sandeepkumarg9566@gmail.com,
-601,Dec-26,Chennai,Meta,9962990587,Dec-2026,Active,2026-12-16,2026-12-07,Jagan M,mjagan2906@gmail.com,
+601,Dec-26,Chennai,Meta,9962990587,Dec-2026,Meeting Done,2026-12-16,2026-12-07,Jagan M,mjagan2906@gmail.com,EC
 602,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan,,2026-12-07,Velmurgan Murugan,vel241171@yahoo.co.in,
-603,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Active,,2026-12-07,Paromita,paromitamaheshwar@gmail.com,
+603,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Dead Lead,,2026-12-07,Paromita,paromitamaheshwar@gmail.com,
 604,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Waiting for floorplan,,2026-12-08,Ravi Rathod,ravi1984irp@gmail.com,
 605,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active,,2026-12-08,lakshmi kanth,lakshmikanth414@gmail.com,
 606,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active,,2026-12-07,Vikram,vikramcivil1993@gmail.com,
@@ -625,7 +625,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 624,Dec-26,Bangalore,Meta,9663397686,Dec-2026,On-Hold,,2026-12-12,Ved,sanjaygirap72@gmail.com,
 625,Dec-26,Chennai,Meta,9884575753,Dec-2026,Active,,2026-12-10,Jayashree Murugesh,cjshree@gmail.com,
 626,Dec-26,Bangalore,Meta,8970429197,Dec-2026,Active,,2026-12-06,Niveditha,udupa.niveditha@gmail.com,
-627,Dec-26,Chennai,Meta,9789068113,Dec-2026,Active,,2026-12-11,Srilekha Lakshmanan,preethikal124@gmail.com,
+627,Dec-26,Chennai,Meta,9789068113,Dec-2026,Meeting Done,2026-12-16,2026-12-11,Srilekha Lakshmanan,preethikal124@gmail.com,VM
 628,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold,,2026-12-12,NAVEEN AGARWAL,naveentools1@gmail.com,
 629,Dec-26,Chennai,Inbound,9585085110,Dec-2026,Meeting Done,2026-12-12,2026-11-28,Naveen,NA,EC
 630,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan,,2026-11-23,Priya,priya96riya@gmail.com,
@@ -669,3 +669,4 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 668,Dec-26,Chennai,Meta,9789020751,Dec-2026,Active,,2026-12-16,Jothi sankar k,nk.jothisankar@gmail.com,
 669,Dec-26,Bangalore,Google,9790904488,Dec-2026,Active,,2026-12-16,Karthikeyan,kkarthick10@gmail.com,
 670,Dec-26,Chennai,Inbound,9884040182,Dec-2026,On-Hold,,2026-12-15,Durga,durga@gmail.com.com,
+671,Dec-26,Bangalore,Meta,9886445204,Dec-2026,Waiting for floorplan,,2026-12-08,RITESH R DOSHI,ritesh1781@gmail.com,
