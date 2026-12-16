@@ -120,6 +120,63 @@ def build_leads(rows):
     return list(leads.values())
 
 
+# ---------- LeadSquared API (used instead of the Zapier sheet when LSQ_* secrets are set) ----------
+
+LSQ_FROM = '2026-08-01 00:00:00'  # UTC; matches FIRST_MONTH
+LSQ_PAGE = 1000
+
+
+def lsq_rows(host, access_key, secret_key):
+    """All leads created since LSQ_FROM, as a list of lists with the sheet's header first,
+    so build_leads treats them exactly like rows from the Zapier sheet."""
+    import requests
+    base = f"https://{host.strip().removeprefix('https://').rstrip('/')}/v2/LeadManagement.svc"
+    auth = {'accessKey': access_key, 'secretKey': secret_key}
+    meta = requests.get(f'{base}/LeadsMetaData.Get', params=auth, timeout=60)
+    meta.raise_for_status()
+    schema = {}  # display name -> schema name
+    for f in meta.json():
+        schema.setdefault(f.get('DisplayName', '').strip(), f.get('SchemaName'))
+    wanted = [h for h in LEADS_HEADER if h not in ('Created On Date', 'Created On Time')] + ['Created On']
+    schema['Prospect ID'] = schema.get('Prospect ID') or 'ProspectID'
+    schema['Created On'] = schema.get('Created On') or 'CreatedOn'
+    missing = [h for h in wanted if not schema.get(h)]
+    if missing:
+        print('LeadSquared fields not found:', ', '.join(missing))
+    cols = [h for h in wanted if schema.get(h)]
+    rows, page = [cols], 1
+    while True:
+        body = {
+            'Parameter': {'LookupName': 'CreatedOn', 'LookupValue': LSQ_FROM, 'SqlOperator': '>='},
+            'Columns': {'Include_CSV': ','.join(schema[h] for h in cols)},
+            'Sorting': {'ColumnName': 'CreatedOn', 'Direction': '1'},
+            'Paging': {'PageIndex': page, 'PageSize': LSQ_PAGE},
+        }
+        res = requests.post(f'{base}/Leads.Get', params=auth, json=body, timeout=120)
+        res.raise_for_status()
+        batch = res.json() or []
+        for lead in batch:
+            if 'LeadPropertyList' in lead:
+                lead = {p['Attribute']: p.get('Value') for p in lead['LeadPropertyList']}
+            rows.append([str(lead.get(schema[h]) or '') for h in cols])
+        if len(batch) < LSQ_PAGE:
+            return rows
+        page += 1
+
+
+def lead_rows(session):
+    """Leads straight from LeadSquared when its keys are set; otherwise (or if that fails) the Zapier sheet."""
+    host, key, secret = (os.environ.get(k, '') for k in ('LSQ_HOST', 'LSQ_ACCESS_KEY', 'LSQ_SECRET_KEY'))
+    if host and key and secret:
+        try:
+            rows = lsq_rows(host, key, secret)
+            print(f'LeadSquared API: {len(rows) - 1} leads')
+            return rows
+        except Exception as e:  # keep the dashboard updating from the sheet
+            print(f'LeadSquared API failed ({type(e).__name__}); using the Zapier sheet instead.')
+    return get_values(session, LSQ_SHEET_ID, LSQ_TAB)
+
+
 # ---------- Call center ----------
 
 def month_of_tab(title):
@@ -272,7 +329,7 @@ def write_csv(path, header, rows):
 
 def main():
     session = sheets_session()
-    leads = build_leads(get_values(session, LSQ_SHEET_ID, LSQ_TAB))
+    leads = build_leads(lead_rows(session))
     tabs = [(t, get_values(session, CALL_CENTER_SHEET_ID, f"'{t}'", render='UNFORMATTED_VALUE'))
             for t in tab_titles(session, CALL_CENTER_SHEET_ID) if month_of_tab(t)]
     calls = build_call_center(tabs)
