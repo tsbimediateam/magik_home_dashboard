@@ -150,6 +150,14 @@ a { color: inherit; text-decoration: none; }
       </section>
 
       <section class="section">
+        <h2>Leads by City</h2>
+        <div class="src"><table>
+          <thead><tr><th>City</th><th class="r">Leads</th><th class="barcell">Share</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
+        </table></div>
+      </section>
+
+      <section class="section">
         <h2>Leads by Source</h2>
         <div class="src"><table>
           <thead><tr><th>Source</th><th class="r">Leads</th><th class="barcell">Share</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
@@ -178,6 +186,16 @@ const last10 = v => { const d = clean(v).replace(/\D/g, ''); return d.length >= 
 const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 const shift = (iso, days) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
 const nice = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// City from Store Location, else Property City (same as the Campaign Dashboard)
+const NO_CITY = 'Other / Not set';
+function cityFromText(text) {
+  const t = clean(text).toLowerCase();
+  if (/bangalore|bengaluru/.test(t)) return 'Bangalore';
+  if (/chennai|சென்னை/.test(t)) return 'Chennai';
+  if (/coimbatore/.test(t)) return 'Coimbatore';
+  return null;
+}
 
 let LEADS = [], SPEND = [], preset = 'month';
 
@@ -217,14 +235,18 @@ function render() {
   set('lMS', ms, `MS% ${pct(ms, ql)} of QL`);
   set('lMD', md, `MD% ${pct(md, ms)} of MS`);
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const by = {};
-  L.forEach(l => { const g = by[l.source] ||= { n: 0, ql: 0, ms: 0, md: 0 }; g.n++; g.ql += l.ql; g.ms += l.ms; g.md += l.md; });
-  const rows = Object.entries(by).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
-  $('srcBody').innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td><td class="r"><b>${fmt(g.n)}</b></td>
-    <td class="barcell"><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1"><div class="fill" style="width:${g.n / tot * 100}%"></div></div><span style="color:var(--muted);font-size:12px;width:44px;text-align:right">${pct(g.n, tot)}</span></div></td>
-    <td class="r">${fmt(g.ql)}</td><td class="r">${fmt(g.ms)}</td><td class="r">${fmt(g.md)}</td></tr>`).join('')
-    : '<tr><td colspan="6" class="empty">No leads in this period</td></tr>';
-  $('srcFoot').innerHTML = rows.length ? `<tr><td>Total</td><td class="r">${fmt(tot)}</td><td></td><td class="r">${fmt(ql)}</td><td class="r">${fmt(ms)}</td><td class="r">${fmt(md)}</td></tr>` : '';
+  const breakdown = (field, body, foot, last) => {
+    const by = {};
+    L.forEach(l => { const g = by[l[field]] ||= { n: 0, ql: 0, ms: 0, md: 0 }; g.n++; g.ql += l.ql; g.ms += l.ms; g.md += l.md; });
+    const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
+    $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td><td class="r"><b>${fmt(g.n)}</b></td>
+      <td class="barcell"><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1"><div class="fill" style="width:${g.n / tot * 100}%"></div></div><span style="color:var(--muted);font-size:12px;width:44px;text-align:right">${pct(g.n, tot)}</span></div></td>
+      <td class="r">${fmt(g.ql)}</td><td class="r">${fmt(g.ms)}</td><td class="r">${fmt(g.md)}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="empty">No leads in this period</td></tr>';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td class="r">${fmt(tot)}</td><td></td><td class="r">${fmt(ql)}</td><td class="r">${fmt(ms)}</td><td class="r">${fmt(md)}</td></tr>` : '';
+  };
+  breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
+  breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
   $('body').classList.remove('loading');
 }
 
@@ -239,6 +261,7 @@ function load(leadsText, ccText, spendText) {
     const p = last10(r['Phone Number']), stage = clean(r['Contact Stage']), src = clean(r['Contact Source']).toLowerCase();
     return {
       date: clean(r['Created On Date']), stage,
+      city: cityFromText(r['Store Location']) || cityFromText(r['Property City']) || NO_CITY,
       source: src === 'google' ? 'Google' : (clean(r['Contact Source']) || '(Blank)'),
       ql: ccPhones.has(p) || stage === 'Quotation Sent', ms: msPhones.has(p), md: mdPhones.has(p),
       meta: ['meta', 'fb', 'fb lead ads', 'online paid - meta'].includes(src), google: src === 'google',
