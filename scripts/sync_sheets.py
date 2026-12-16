@@ -30,7 +30,7 @@ LEADS_HEADER = [
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name',
 ]
-CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email']
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
@@ -139,6 +139,7 @@ def build_call_center(tabs):
         get = lambda r, n: r[col[n]] if n in col and col[n] < len(r) else ''
         label = dt.date(y, mo, 1).strftime('%b-%y')
         date_col = next((h for h in header if h.lower() in ('meeting scheduled', 'meeting done')), '')
+        type_col = next((h for h in header if h.lower() == 'meeting type'), '')
         for r in rows[1:]:
             phone = clean_phone_cell(get(r, 'Phone number'))
             if not phone:
@@ -155,14 +156,17 @@ def build_call_center(tabs):
                 'Created On': meeting_date(get(r, 'Created on')),
                 'Customer Name': str(get(r, 'Customer Name') or '').strip(),
                 'Email': str(get(r, 'Customer Email Id') or '').strip(),
+                'Meeting Type': str(get(r, type_col) or '').strip(),
             })
     # A lead in several months gets the status from its latest month on every row
     real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
     latest = {x['Phone number']: x['Meeting Status'] for x in records if real_phone(x['Phone number'])}
     # ...and the latest meeting date that was filled in
     latest_date = {x['Phone number']: x['Meeting Date'] for x in records if real_phone(x['Phone number']) and x['Meeting Date']}
+    latest_type = {x['Phone number']: x['Meeting Type'] for x in records if real_phone(x['Phone number']) and x['Meeting Type']}
     for i, x in enumerate(records, 1):
         x['Sr. No'] = str(i)
+        x['Meeting Type'] = latest_type.get(x['Phone number'], x['Meeting Type'])
         x['Meeting Status'] = latest.get(x['Phone number'], x['Meeting Status'])
         x['Meeting Date'] = latest_date.get(x['Phone number'], x['Meeting Date'])
     return records
