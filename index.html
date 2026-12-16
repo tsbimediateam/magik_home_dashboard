@@ -197,7 +197,7 @@ function cityFromText(text) {
   return null;
 }
 
-let LEADS = [], SPEND = [], preset = 'month';
+let LEADS = [], SPEND = [], MEETINGS = [], preset = 'month';
 
 function rangeFor(p) {
   const t = istToday();
@@ -230,17 +230,32 @@ function render() {
   const share = v => pct(v, tot) + ' of total leads';
   const nNew = n(l => l.stage === 'New Lead'), nAct = n(l => l.stage === 'Active'), nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
   set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
-  const ql = n(l => l.ql), ms = n(l => l.ms), md = n(l => l.md);
+  const ql = n(l => l.ql);
   set('lQL', ql, `QL% ${pct(ql, tot)}`);
-  set('lMS', ms, `MS% ${pct(ms, ql)} of QL`);
-  set('lMD', md, `MD% ${pct(md, ms)} of MS`);
+  // Meetings count by the meeting's date. This Month shows every meeting scheduled this month, including the
+  // days still ahead; a meeting can only be done up to today.
+  const today = istToday();
+  const msTo = preset === 'month' ? shift(shift(today.slice(0, 8) + '01', 32).slice(0, 8) + '01', -1) : to;
+  const mdTo = to && to < today ? to : today;
+  const MS = MEETINGS.filter(m => (!from || m.date >= from) && (!msTo || m.date <= msTo));
+  const MD = MS.filter(m => m.done && m.date <= mdTo);
+  const isNew = m => m.leadDate && inRange(m.leadDate);
+  const period = { month: "this month's", today: "today's", yesterday: "yesterday's", '7d': "these 7 days'" }[preset] || "this period's";
+  const split = arr => `${fmt(arr.filter(isNew).length)} from ${period} leads · ${fmt(arr.filter(m => !isNew(m)).length)} from earlier leads`;
+  const ms = MS.length, md = MD.length;
+  const upcoming = MS.filter(m => !m.done && m.date > today).length;
+  set('lMS', ms, split(MS) + (upcoming ? ` · ${fmt(upcoming)} upcoming` : ''));
+  set('lMD', md, split(MD));
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const breakdown = (field, body, foot, last) => {
     const by = {};
-    L.forEach(l => { const g = by[l[field]] ||= { n: 0, ql: 0, ms: 0, md: 0 }; g.n++; g.ql += l.ql; g.ms += l.ms; g.md += l.md; });
+    const grp = k => by[k] ||= { n: 0, ql: 0, ms: 0, md: 0 };
+    L.forEach(l => { const g = grp(l[field]); g.n++; g.ql += l.ql; });
+    MS.forEach(m => grp(m[field]).ms++);
+    MD.forEach(m => grp(m[field]).md++);
     const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
     $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td><td class="r"><b>${fmt(g.n)}</b></td>
-      <td class="barcell"><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1"><div class="fill" style="width:${g.n / tot * 100}%"></div></div><span style="color:var(--muted);font-size:12px;width:44px;text-align:right">${pct(g.n, tot)}</span></div></td>
+      <td class="barcell"><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:44px;text-align:right">${pct(g.n, tot)}</span></div></td>
       <td class="r">${fmt(g.ql)}</td><td class="r">${fmt(g.ms)}</td><td class="r">${fmt(g.md)}</td></tr>`).join('')
       : '<tr><td colspan="6" class="empty">No leads in this period</td></tr>';
     $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td class="r">${fmt(tot)}</td><td></td><td class="r">${fmt(ql)}</td><td class="r">${fmt(ms)}</td><td class="r">${fmt(md)}</td></tr>` : '';
@@ -260,12 +275,29 @@ function load(leadsText, ccText, spendText) {
   LEADS = Papa.parse(leadsText, { header: true, skipEmptyLines: true, transformHeader: h => h.replace(/^﻿/, '').trim() }).data.map(r => {
     const p = last10(r['Phone Number']), stage = clean(r['Contact Stage']), src = clean(r['Contact Source']).toLowerCase();
     return {
-      date: clean(r['Created On Date']), stage,
+      date: clean(r['Created On Date']), stage, phone: p,
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']) || NO_CITY,
       source: src === 'google' ? 'Google' : (clean(r['Contact Source']) || '(Blank)'),
       ql: ccPhones.has(p) || stage === 'Quotation Sent', ms: msPhones.has(p), md: mdPhones.has(p),
       meta: ['meta', 'fb', 'fb lead ads', 'online paid - meta'].includes(src), google: src === 'google',
     };
+  });
+  // One meeting per call center phone, dated by its Meeting Scheduled date; linked to its CRM lead when there is one
+  const leadByPhone = new Map(LEADS.map(l => [l.phone, l]));
+  const seen = new Set();
+  MEETINGS = [];
+  cc.forEach(r => {
+    const st = clean(r['Meeting Status']), date = clean(r['Meeting Date']);
+    if (!date || !isMS(st)) return;
+    const ps = phonesIn(r['Phone number']); if (!ps.length || seen.has(ps[0])) return;
+    ps.forEach(p => seen.add(p));
+    const lead = ps.map(p => leadByPhone.get(p)).find(Boolean);
+    const src = clean(r['Lead Source']);
+    MEETINGS.push({
+      date, done: isMD(st), leadDate: lead ? lead.date : '',
+      city: lead ? lead.city : (cityFromText(r['Location']) || NO_CITY),
+      source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
+    });
   });
   SPEND = Papa.parse(spendText, { header: true, skipEmptyLines: true }).data
     .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0 }));

@@ -30,7 +30,7 @@ LEADS_HEADER = [
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name',
 ]
-CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status']
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
@@ -115,6 +115,19 @@ def ql_month(raw):
     return str(raw or '').strip().replace('Noc-', 'Nov-')
 
 
+def meeting_date(raw):
+    """The 'Meeting Scheduled' cell: a sheet date number or text like '2-Dec-2026' -> 'YYYY-MM-DD', else ''."""
+    if isinstance(raw, (int, float)):
+        return serial_to_date(raw).isoformat() if 40000 < raw < 60000 else ''
+    s = re.sub(r'\s+', ' ', str(raw or '')).strip().replace('Sept', 'Sep')
+    for f in ('%d-%b-%Y', '%d-%B-%Y', '%d %b %Y', '%d/%m/%Y', '%d-%m-%Y', '%Y-%m-%d', '%d-%b-%y', '%d/%m/%y'):
+        try:
+            return dt.datetime.strptime(s, f).date().isoformat()
+        except ValueError:
+            pass
+    return ''
+
+
 def build_call_center(tabs):
     """tabs: list of (title, rows) with unformatted values (numbers stay numbers), in sheet order."""
     month_tabs = [(month_of_tab(t), rows) for t, rows in tabs if month_of_tab(t)]
@@ -125,6 +138,7 @@ def build_call_center(tabs):
         col = {h: i for i, h in enumerate(header) if h}
         get = lambda r, n: r[col[n]] if n in col and col[n] < len(r) else ''
         label = dt.date(y, mo, 1).strftime('%b-%y')
+        date_col = next((h for h in header if h.lower() in ('meeting scheduled', 'meeting done')), '')
         for r in rows[1:]:
             phone = clean_phone_cell(get(r, 'Phone number'))
             if not phone:
@@ -136,13 +150,18 @@ def build_call_center(tabs):
                 'Phone number': phone,
                 'QL month': ql_month(get(r, 'QL month')),
                 'Meeting Status': str(get(r, 'Meeting Status') or '').strip(),
+                # The meeting's date column is "Meeting Scheduled" (Aug: "Meeting scheduled", Sept: "Meeting Done")
+                'Meeting Date': meeting_date(get(r, date_col)),
             })
     # A lead in several months gets the status from its latest month on every row
     real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
     latest = {x['Phone number']: x['Meeting Status'] for x in records if real_phone(x['Phone number'])}
+    # ...and the latest meeting date that was filled in
+    latest_date = {x['Phone number']: x['Meeting Date'] for x in records if real_phone(x['Phone number']) and x['Meeting Date']}
     for i, x in enumerate(records, 1):
         x['Sr. No'] = str(i)
         x['Meeting Status'] = latest.get(x['Phone number'], x['Meeting Status'])
+        x['Meeting Date'] = latest_date.get(x['Phone number'], x['Meeting Date'])
     return records
 
 
