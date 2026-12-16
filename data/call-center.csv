@@ -621,7 +621,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 627,Dec-26,Chennai,Meta,9789068113,Dec-2026,Meeting Done,2026-12-16,2026-12-11,Srilekha Lakshmanan,preethikal124@gmail.com,VM
 628,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold,,2026-12-12,NAVEEN AGARWAL,naveentools1@gmail.com,
 629,Dec-26,Chennai,Inbound Phone call,9585085110,Dec-2026,Meeting Done,2026-12-12,2026-11-28,Naveen,NA,EC
-630,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan,,2026-11-23,Priya,priya96riya@gmail.com,
+630,Dec-26,Chennai,Meta,9003277487,Dec-2026,Active,,2026-12-13,Priya,priya96riya@gmail.com,
 631,Dec-26,Chennai,Meta,9597980199,Dec-2026,Active,,2026-12-06,Udhaya T,kumarudhaya661@gmail.com,
 632,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active,,2026-12-11,Asha K,asha23krishnan@gmail.com,
 633,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done,2026-12-13,2026-12-13,Manisha Priya,5manisha2priya@gmail.com,EC
@@ -654,7 +654,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 660,Dec-26,Bangalore,Meta,8122935682,Dec-2026,Active,,2026-12-12,Chandrakanth RM,ck22897@gmail.com,
 661,Dec-26,Chennai,Inbound Phone call,9738357687,Dec-2026,Waiting for floorplan,,2026-12-15,Jemima,NA,
 662,Dec-26,Chennai,Meta,9840801646,Dec-2026,Waiting for floorplan,,2026-12-15,praveen kumar,praveen_world99@yahoo.com,
-663,Dec-26,Chennai,Meta,8807477113,Dec-2026,Active,,2026-12-15,Priya Shanmugarajan,priyashanmugarajan20@gmail.com,
+663,Dec-26,Chennai,Meta,8807477113,Dec-2026,Meeting Scheduled,2026-12-18,2026-12-15,Priya Shanmugarajan,priyashanmugarajan20@gmail.com,
 664,Dec-26,Chennai,Meta,9940552464,Dec-2026,Active,,2026-12-15,Akash JP,akashjpnair@gmail.com,
 665,Dec-26,Chennai,Meta,6382036461,Dec-2026,Active,,2026-12-10,Pradeep kumar,pdp.surya1@gmail.com,
 666,Dec-26,Coimbatore,Meta,9842895915,Dec-2026,Active,,2026-12-16,Nandhakumar,nandhakumar.auditor@gmail.com,
@@ -663,3 +663,4 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 669,Dec-26,Bangalore,Google,9790904488,Dec-2026,Active,,2026-12-16,Karthikeyan,kkarthick10@gmail.com,
 670,Dec-26,Chennai,Inbound Phone call,9884040182,Dec-2026,On-Hold,,2026-12-15,Durga,durga@gmail.com.com,
 671,Dec-26,Bangalore,Meta,9886445204,Dec-2026,Waiting for floorplan,,2026-12-08,RITESH R DOSHI,ritesh1781@gmail.com,
+672,Dec-26,Chennai,Meta,6385111459,Dec-2026,Waiting for floorplan,,2026-12-15,Praveen,praveenarh.5@gmail.com,
