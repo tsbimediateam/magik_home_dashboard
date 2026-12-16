@@ -218,8 +218,8 @@ function render() {
   const google = sp.filter(s => s.platform === 'Google').reduce((a, s) => a + s.spend, 0);
   const total = meta + google;
   $('sTotal').textContent = inr(total);
-  $('sMeta').textContent = inr(meta); $('sMetaSub').textContent = pct(meta, total) + ' of spends';
-  $('sGoogle').textContent = inr(google); $('sGoogleSub').textContent = pct(google, total) + ' of spends';
+  $('sMeta').textContent = inr(meta);
+  $('sGoogle').textContent = inr(google);
 
   const L = LEADS.filter(l => inRange(l.date));
   const n = f => L.filter(f).length;
