@@ -1,670 +1,671 @@
-Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting Date
-1,Aug-26,Chennai,Chennai Meta ads,6374718403,,Meeting Done,2026-08-01
-2,Aug-26,Bangalore,Google,7022000730,,Meeting Done,2026-08-01
-3,Aug-26,Chennai,Meta,9940330032,,Meeting Done,2026-08-01
-4,Aug-26,Coimbatore,FB Lead Ads,9578812801,,Meeting Done,2026-08-02
-5,Aug-26,Bangalore,Meta,9004184873,,Meeting Done,2026-08-04
-6,Aug-26,Bangalore,Meta,9895257887,,Meeting Postponed,2026-08-30
-7,Aug-26,Coimbatore,BAP,9842290071,,Meeting Scheduled,2026-08-02
-8,Aug-26,Coimbatore,Meta,8220051374,,Meeting Scheduled,2026-08-02
-9,Aug-26,Bangalore,Google,9886224369,,Dead Lead,2026-08-02
-10,Aug-26,Chennai,Meta,8610419986,,Active,
-11,Aug-26,Bangalore,Meta,9113252866,,Meeting Scheduled,2026-08-30
-12,Aug-26,Bangalore,Meta,8951142711,,Meeting Scheduled,2026-08-18
-13,Aug-26,Chennai,Organic,9629796966,,Meeting Done,2026-08-13
-14,Aug-26,Chennai,Meta,9841189999,,Meeting Done,2026-08-07
-15,Aug-26,Bangalore,Meta,8072234076,,Meeting Scheduled,
-16,Aug-26,Chennai,Meta,8667418729,,Active,
-17,Aug-26,Chennai,Meta,8830291250,,On Hold,2026-08-16
-18,Aug-26,Coimbatore,Meta,8891483733,,Meeting Done,2026-08-06
-19,Aug-26,Chennai,Meta,9940353406,,Meeting Done,2026-08-05
-20,Aug-26,Chennai,,7401011234,,Active,
-21,Aug-26,Coimbatore,FB Lead Ads,9543733300,,Meeting Done,2026-08-05
-22,Aug-26,Chennai,Organic,9626932344,,Meeting Done - Aug MS,2026-10-04
-23,Aug-26,Bangalore,Meta,9611113660,,Dead Lead,
-24,Aug-26,Bangalore,Meta,9845694488,,Active,
-25,Aug-26,Bangalore,Meta,8377978486,,Meeting Scheduled,
-26,Aug-26,Chennai,Wati,9840789651,,On Hold,
-27,Aug-26,Chennai,Meta,9094506206,,On Hold,
-28,Aug-26,Coimbatore,Meta,9600799583,,Meeting Done,2026-08-08
-29,Aug-26,Chennai,Meta,9842341974,,Active,
-30,Aug-26,Bangalore,Meta,9886423487,,Active,
-31,Aug-26,Bangalore,Meta,9886793068,,Meeting Done,2026-08-04
-32,Aug-26,Bangalore,Meta,9866518585,,Meeting Done,2026-08-13
-33,Aug-26,Chennai,Meta,8971652262,,Active,
-34,Aug-26,Chennai,Meta,9819590101,,Meeting Done,2026-08-09
-35,Aug-26,Bangalore,Meta,9632038210,,Meeting Scheduled,
-36,Aug-26,Chennai,,9941004645,,Meeting Done,2026-08-09
-37,Aug-26,Chennai,Meta,8754417107,,Meeting Done,2026-08-13
-38,Aug-26,Bangalore,Meta,9026818841,,Meeting Done,2026-08-13
-39,Aug-26,Bangalore,Meta,9620012553,,Meeting Postponed,2026-08-29
-40,Aug-26,Chennai,FB Lead Ads,8778904521,,Meeting Postponed,2026-08-15
-41,Aug-26,Bangalore,Meta,9741637852,,Meeting Done,2026-08-14
-42,Aug-26,Chennai,,9840908372,,Meeting Done,2026-08-20
-43,Aug-26,Bangalore,Meta,9164844300,,Dead Lead,
-44,Aug-26,Bangalore,Meta,7899458722,,Meeting Done,2026-08-14
-45,Aug-26,Bangalore,Meta,6360563942,,Meeting Done,2026-08-15
-46,Aug-26,Chennai,Meta,7358641462,,Meeting Done,2026-08-15
-47,Aug-26,Chennai,Meta,9810160413,,Dead Lead,
-48,Aug-26,Coimbatore,,9886497338,,Meeting Done,2026-09-24
-49,Aug-26,Chennai,Meta,9943341299,,Meeting Scheduled,
-50,Aug-26,Chennai,Meta,9884039222,,Active,
-51,Aug-26,Bangalore,Meta,7829996776,,Meeting Done,2026-08-15
-52,Aug-26,Bangalore,Meta,7058887306,,Meeting Done,2026-08-15
-53,Aug-26,Bangalore,Meta,8892395691,,Meeting Scheduled,2026-08-16
-54,Aug-26,Bangalore,Meta,7777033859,,On Hold,
-55,Aug-26,Bangalore,Meta,9447738511,,Dead Lead,
-56,Aug-26,Chennai,,9952930376,,Meeting Postponed,2026-08-17
-57,Aug-26,Bangalore,Meta,8939385023,,Meeting Done,2026-08-15
-58,Aug-26,Bangalore,,9790912779,,Meeting Done,2026-08-16
-59,Aug-26,Bangalore,Meta,8970917565,,Meeting Scheduled,2026-08-30
-60,Aug-26,Bangalore,Meta,8197680727,,Meeting Done,2026-08-19
-61,Aug-26,Chennai,Meta,7259464646,,Meeting Done,2026-08-20
-62,Aug-26,Chennai,Meta,9003112737,,Meeting Done,2026-08-15
-63,Aug-26,Bangalore,Google,9844111956,,Meeting Done,2026-08-20
-64,Aug-26,Chennai,Meta,8778425830,,Meeting Done,2026-08-23
-65,Aug-26,Bangalore,Meta,9654887893,,Dead Lead,
-66,Aug-26,Coimbatore,,9976091019,,Meeting Done,2026-08-23
-67,Aug-26,Bangalore,,9663367442,,Meeting Done,2026-08-20
-68,Aug-26,Chennai,,9841388588,,Dead Lead,
-69,Aug-26,Bangalore,,9611920005,,Meeting Done,2026-08-21
-70,Aug-26,Chennai,,9989962515,,Active,
-71,Aug-26,Chennai,,9176220733,,Meeting Done,2026-08-19
-72,Aug-26,Bangalore,Meta,8093115866,,Meeting Done,2026-08-21
-73,Aug-26,Bangalore,,9750585952,,Dead Lead,
-74,Aug-26,Chennai,,9841930672,,Dead Lead,
-75,Aug-26,Coimbatore,Meta,9788882021,,Meeting Done,2026-08-29
-76,Aug-26,Bangalore,,9886047912,,On Hold,
-77,Aug-26,Chennai,Meta,9600835302,,Meeting Done,
-78,Aug-26,Coimbatore,FB Lead ads,9790270167,,Dead Lead,
-79,Aug-26,Bangalore,Wati,9620806466,,Waiting for Floor Plan,
-80,Aug-26,Chennai,Meta,8056111685,,Meeting Scheduled,
-81,Aug-26,Bangalore,Meta,9844688880,,Meeting Done,2026-08-23
-82,Aug-26,Chennai,Google,9941211122,,Meeting Done,2026-08-30
-83,Aug-26,Chennai,Meta,8754570557,,Active,
-84,Aug-26,Bangalore,Meta,8667842998,,Meeting Done,2026-08-25
-85,Aug-26,Bangalore,Meta,9449472301,,Meeting Scheduled,2026-08-30
-86,Aug-26,Chennai,Meta,7010945310,,On Hold,
-87,Aug-26,Bangalore,Meta,9611579351,,Meeting Scheduled,2026-09-05
-88,Aug-26,Bangalore,Meta,8884066474,,Dead Lead,
-89,Aug-26,Bangalore,Meta,9606287360,,Dead Lead,
-90,Aug-26,Bangalore,Google,9880302139,,Meeting Scheduled,2026-08-29
-91,Aug-26,Bangalore,Meta,9739960936,,Meeting Scheduled,2026-08-29
-92,Aug-26,Coimbatore,FB Lead Ads,9003033993,,Meeting Done - Jul MS,2026-09-08
-93,Aug-26,Coimbatore,Meta,8317492158,,Meeting Done,2026-08-23
-94,Aug-26,Chennai,Meta,9444989343,,Meeting Done - Aug MS,2026-09-11
-95,Aug-26,Chennai,FB Lead Ads,9840077587,,Meeting Done,2026-08-30
-96,Aug-26,Bangalore,Meta,8867787665,,Meeting Done,2026-08-27
-97,Aug-26,Bangalore,Meta,9740619344,,Waiting for Floor Plan,
-98,Aug-26,Chennai,Wati,9841290759,,Active,
-99,Aug-26,Coimbatore,Meta,9385506022,,Waiting for Floor Plan,
-100,Aug-26,Bangalore,Meta,8073438349,,Meeting Done,2026-08-30
-101,Aug-26,Coimbatore,Meta,8680960472,,Meeting Done - Aug MS,2026-09-01
-102,Aug-26,Bangalore,Organic,9591108108,,Waiting for Floor Plan,
-103,Aug-26,Coimbatore,Meta,8903782910,,Dead Lead,
-104,Aug-26,Bangalore,Meta,9900501000,,Waiting for Floor Plan,
-105,Aug-26,Chennai,Meta,9789099627,,Dead Lead,2026-09-02
-106,Aug-26,Bangalore,Meta,9742122212,,Meeting Scheduled,2026-08-30
-107,Aug-26,Chennai,Meta,9742030340,,Meeting Done,2026-08-29
-108,Aug-26,Bangalore,Meta,9560091632,,Dead Lead,
-109,Aug-26,Chennai,Meta,9500145134,,Meeting Done - Aug MS,2026-09-06
-110,Aug-26,Bangalore,Meta,9845917193,,Active,
-111,Aug-26,Chennai,Meta,9629304465,,Waiting for Floor Plan,
-112,Aug-26,Bangalore,Meta,9916133965,,Meeting Done - Aug MS,2026-09-02
-113,Aug-26,Bangalore,Meta,9980843158,,Dead Lead,
-114,Aug-26,Chennai,Meta,9944828185,,Meeting Done,2026-08-30
-115,Aug-26,Coimbatore,Meta,7010938477,,Meeting Done - Aug MS,2026-10-27
-116,Aug-26,Coimbatore,Organic,8110817317,,Meeting Done,2026-08-29
-117,Aug-26,Chennai,Meta,9629478288,,Waiting for Floor Plan,
-118,Aug-26,Bangalore,Meta,9961211788,,Waiting for Floor Plan,
-119,Aug-26,Bangalore,Meta,9980859181,,Waiting for Floor Plan,
-120,Aug-26,Bangalore,Meta,8861461611,,On Hold,
-121,Aug-26,Chennai,Meta,9908195000,,Meeting Done,2026-08-31
-122,Aug-26,Coimbatore,Meta,9789502559,,On Hold,
-123,Aug-26,Chennai,Meta,9884094497,,Dead Lead,2026-09-03
-124,Aug-26,Chennai,Meta,9148088331,,Meeting Done,2026-08-30
-125,Aug-26,Chennai,Meta,7010045481,,Meeting Done,2026-08-31
-126,Aug-26,Coimbatore,Meta,9597509520,,Waiting for Floor Plan,
-127,Aug-26,Coimbatore,Meta,8939365231,,Waiting for Floor Plan,
-128,Aug-26,Coimbatore,Meta,9994230430,,Meeting Done,2026-09-06
-129,Aug-26,Bangalore,Meta,9845842962,,Dead Lead,
-130,Aug-26,Chennai,Meta,9841931496,,Meeting Done - Aug MS,2026-10-02
-131,Aug-26,Chennai,Meta,9698766662,,Dead lead,
-132,Aug-26,Coimbatore,FB Lead Ads,9940600705,,Meeting Done,2026-08-29
-133,Sep-26,Coimbatore,Meta,8680960472,Aug-2026,Meeting Done - Aug MS,2026-09-01
-134,Sep-26,Chennai,Meta,9789099627,Aug-2026,Dead Lead,2026-09-02
-135,Sep-26,Bangalore,Meta,9916133965,Aug-2026,Meeting Done - Aug MS,2026-09-02
-136,Sep-26,Chennai,Meta,9884094497,Aug-2026,Dead Lead,2026-09-03
-137,Sep-26,Chennai,Meta,9500145134,Aug-2026,Meeting Done - Aug MS,2026-09-06
-138,Sep-26,Chennai,FB Lead Ads,9176552625,Jul-2026,Meeting Done - Jul MS,2026-09-09
-139,Sep-26,Coimbatore,FB Lead Ads,9003033993,Aug-2026,Meeting Done - Jul MS,2026-09-08
-140,Sep-26,Chennai,Meta,9444989343,Sep-2026,Meeting Done - Aug MS,2026-09-11
-141,Sep-26,Chennai,Meta,7299006269,Apr-2026,Meeting Done,2026-09-13
-142,Sep-26,Coimbatore,Meta,9886497338,Aug-2026,Meeting Done,2026-09-24
-143,Sep-26,Coimbatore,FB Lead Ads,9843186116,Jul-2026,Meeting Done - Jul MS,2026-09-26
-144,Sep-26,Chennai,Google,8220190361,Sep-2026,Meeting Done,2026-09-02
-145,Sep-26,Bangalore,Meta,9790234056,Sep-2026,Dead Lead,
-146,Sep-26,Bangalore,Meta,6309616716,Sep-2026,Meeting Done,2026-09-05
-147,Sep-26,Chennai,Meta,7299099229,Sep-2026,Dead Lead,
-148,Sep-26,Bangalore,Meta,8019908199,Sep-2026,Meeting Done,2026-09-05
-149,Sep-26,Coimbatore,Meta,9994230430,Sep-2026,Meeting Done,2026-09-06
-150,Sep-26,Chennai,Organic,7338896869,Sep-2026,On Hold,
-151,Sep-26,Chennai,Organic,8428288885,Sep-2026,Active,
-152,Sep-26,Coimbatore,Meta,9894068793,Sep-2026,Meeting Done,2026-09-06
-153,Sep-26,Bangalore,Organic,9941857557,Sep-2026,Meeting Done,2026-09-13
-154,Sep-26,Bangalore,Meta,9916227228,Sep-2026,Active,
-155,Sep-26,Coimbatore,Meta,9385392182,Sep-2026,Meeting Done,2026-09-04
-156,Sep-26,Chennai,Organic,8870189349,Sep-2026,Meeting Done,2026-09-03
-157,Sep-26,Bangalore,Meta,7204312088,Sep-2026,Meeting Done,2026-09-29
-158,Sep-26,Coimbatore,Meta,9843020990 / 8610007284,Sep-2026,Meeting Done,2026-09-03
-159,Sep-26,Coimbatore,Meta,9994017133,Sep-2026,Active,
-160,Sep-26,Chennai,Meta,9962290572,Sep-2026,Active,
-161,Sep-26,Bangalore,Meta,8310891801,Sep-2026,Active,
-162,Sep-26,Bangalore,Meta,7200795199,Sep-2026,Meeting Done,2026-09-05
-163,Sep-26,Coimbatore,Meta,9566131025,Sep-2026,Dead Lead,
-164,Sep-26,Chennai,Meta,9043618561,Sep-2026,Meeting Done,2026-09-06
-165,Sep-26,Chennai,Meta,8778644896,Sep-2026,Meeting Scheduled,
-166,Sep-26,Coimbatore,Meta,6381577002,Sep-2026,Meeting Done,2026-09-13
-167,Sep-26,Bangalore,Meta,9845510968,Sep-2026,Meeting Postponed,2026-09-19
-168,Sep-26,Chennai,Google,9843093660,Sep-2026,Meeting Done,2026-09-05
-169,Sep-26,Coimbatore,Meta,9942278137,Sep-2026,Dead Lead,
-170,Sep-26,Chennai,Meta,9790305005,Sep-2026,Active,
-171,Sep-26,Bangalore,Meta,9986543004,Sep-2026,On Hold,
-172,Sep-26,Chennai,Meta,9094235837,Sep-2026,Meeting Done,2026-09-06
-173,Sep-26,Bangalore,Meta,9844485509,Sep-2026,On Hold,
-174,Sep-26,Coimbatore,Meta,8870473824,Sep-2026,Meeting Done - Sep MS,2026-11-01
-175,Sep-26,Chennai,Meta,9840251611,Sep-2026,Meeting Done,2026-09-06
-176,Sep-26,Chennai,Meta,8925346263,Sep-2026,Dead Lead,
-177,Sep-26,Bangalore,Meta,9741777448,Sep-2026,Dead Lead,2026-09-12
-178,Sep-26,Bangalore,Meta,9742893074,Sep-2026,Dead Lead,
-179,Sep-26,Chennai,Google,9884114012,Sep-2026,Dead Lead,
-180,Sep-26,Chennai,Meta,9444067934,Sep-2026,Dead Lead,
-181,Sep-26,Bangalore,Meta,9742322250,Sep-2026,Dead Lead,
-182,Sep-26,Bangalore,Meta,6361294741,Sep-2026,On Hold,
-183,Sep-26,Bangalore,Meta,9880291295,Sep-2026,Meeting Postponed,2026-09-21
-184,Sep-26,Bangalore,Meta,9632185606,Sep-2026,On Hold,2026-09-13
-185,Sep-26,Coimbatore,Organic,7010559714,Sep-2026,Dead Lead,
-186,Sep-26,Bangalore,Meta,9036281151,Sep-2026,Meeting Done,2026-09-27
-187,Sep-26,Coimbatore,Meta,9345727284,Sep-2026,Active,
-188,Sep-26,Coimbatore,Meta,7708567387,Sep-2026,On Hold,
-189,Sep-26,Coimbatore,Meta,9443803633,Sep-2026,Meeting Done,2026-09-10
-190,Sep-26,Chennai,Meta,9739425753,Sep-2026,Meeting Done - Sep MS,2026-10-11
-191,Sep-26,Coimbatore,Meta,9843572475,Sep-2026,Meeting Done,2026-09-10
-192,Sep-26,Coimbatore,Meta,6369188771,Sep-2026,Dead Lead,
-193,Sep-26,Bangalore,Meta,7259906055,Sep-2026,Meeting Done,2026-09-13
-194,Sep-26,Bangalore,Meta,9632820123,Sep-2026,On Hold,
-195,Sep-26,Bangalore,Meta,7411408440,Sep-2026,Dead Lead,2026-09-10
-196,Sep-26,Bangalore,Meta,9620712233,Sep-2026,Meeting Done,2026-09-15
-197,Sep-26,Bangalore,Google,9861032315,Sep-2026,Waiting for Floor Plan,
-198,Sep-26,Coimbatore,Meta,9843292716,Sep-2026,Dead Lead,2026-09-13
-199,Sep-26,Coimbatore,Meta,9976569666,Sep-2026,Active,
-200,Sep-26,Coimbatore,Meta,9362214412,Sep-2026,Dead Lead,
-201,Sep-26,Bangalore,Meta,7406634709,Sep-2026,Meeting Done,2026-09-12
-202,Sep-26,Bangalore,Meta,8147826932,Sep-2026,Meeting Done,2026-09-13
-203,Sep-26,Coimbatore,Meta,9629911011,Sep-2026,Meeting Done,2026-09-17
-204,Sep-26,Bangalore,Meta,9620336826,Sep-2026,Meeting Done,2026-09-19
-205,Sep-26,Chennai,Meta,9884335323,Sep-2026,Active,
-206,Sep-26,Chennai,Meta,9841726287,Sep-2026,Meeting Done,2026-09-19
-207,Sep-26,Chennai,Organic,9676410949,Sep-2026,Meeting Done,2026-09-13
-208,Sep-26,Bangalore,Meta,9148047677,Sep-2026,Dead Lead,
-209,Sep-26,Coimbatore,Meta,9843027591,Sep-2026,On Hold,
-210,Sep-26,Chennai,Meta,7598484918,Sep-2026,On Hold,
-211,Sep-26,Bangalore,Meta,9590547800,Sep-2026,Waiting for Floor Plan,
-212,Sep-26,Bangalore,Meta,7406225577,Sep-2026,On Hold,
-213,Sep-26,Chennai,Meta,9841088744,Sep-2026,Dead Lead,
-214,Sep-26,Coimbatore,Meta,9980079777,Sep-2026,On Hold,
-215,Sep-26,Bangalore,Meta,8920828585,Sep-2026,Dead Lead,
-216,Sep-26,Chennai,Google,8870107325,Sep-2026,Meeting Scheduled,2026-09-25
-217,Sep-26,Bangalore,Meta,7765049398,Sep-2026,Meeting Done,2026-09-19
-218,Sep-26,Bangalore,Meta,8095169122,Sep-2026,Meeting Done,2026-09-23
-219,Sep-26,Coimbatore,Meta,9488548844,Sep-2026,Dead Lead,
-220,Sep-26,Chennai,Meta,9962674448,Sep-2026,Meeting Done,2026-09-17
-221,Sep-26,Chennai,Meta,8940230569,Sep-2026,Active,
-222,Sep-26,Bangalore,Meta,9600035644,Sep-2026,Meeting Done,2026-09-19
-223,Sep-26,Bangalore,Meta,7975450544,Sep-2026,Dead Lead,
-224,Sep-26,Bangalore,Meta,9004050506,Sep-2026,Meeting Done,2026-09-16
-225,Sep-26,Bangalore,Meta,9886158000,Sep-2026,Meeting Scheduled,2026-09-29
-226,Sep-26,Bangalore,Meta,9845087750,Sep-2026,Dead Lead,2026-09-21
-227,Sep-26,Chennai,Meta,9840113220,Sep-2026,Active,
-228,Sep-26,Chennai,Meta,9566846687,Sep-2026,Active,
-229,Sep-26,Chennai,Meta,9952410112,Sep-2026,Meeting Done,2026-09-21
-230,Sep-26,Bangalore,Meta,9873485400,Sep-2026,Meeting Done,2026-09-13
-231,Sep-26,Bangalore,Google,9464000172,Sep-2026,Meeting Done,2026-09-18
-232,Sep-26,Chennai,Meta,9566000619,Sep-2026,Active,
-233,Sep-26,Chennai,Meta,9840014577,Sep-2026,Active,
-234,Sep-26,Bangalore,Meta,7838414017,Sep-2026,Meeting Done,2026-09-19
-235,Sep-26,Bangalore,Meta,8660848768,Sep-2026,Meeting Done,2026-09-27
-236,Sep-26,Bangalore,Meta,9740247472,Sep-2026,On Hold,
-237,Sep-26,Bangalore,Meta,9945188829,Sep-2026,Dead Lead,
-238,Sep-26,Chennai,Meta,9962077700,Sep-2026,Meeting Scheduled,
-239,Sep-26,Coimbatore,Meta,9884927949,Sep-2026,Active,
-240,Sep-26,Bangalore,Meta,9844934400,Sep-2026,Meeting Done,2026-09-20
-241,Sep-26,Chennai,Meta,8939267679,Sep-2026,Active,
-242,Sep-26,Chennai,Meta,9962636465,Sep-2026,Meeting Done - Sep MS,2026-10-03
-243,Sep-26,Coimbatore,Meta,9597555553,Sep-2026,Meeting Done,2026-09-22
-244,Sep-26,Coimbatore,Meta,9894748077,Sep-2026,Meeting Done - Sep MS,2026-10-04
-245,Sep-26,Bangalore,Inbound,9557079793,Sep-2026,Meeting Done,2026-09-24
-246,Sep-26,Chennai,Meta,9551706987,Sep-2026,Dead Lead,
-247,Sep-26,Bangalore,Meta,7978250868,Sep-2026,Dead Lead,
-248,Sep-26,Coimbatore,Meta,8754506001,Sep-2026,On Hold,
-249,Sep-26,Bangalore,Meta,9985307693,Sep-2026,Active,
-250,Sep-26,Coimbatore,Meta,8072481372,Sep-2026,Meeting Done,2026-10-28
-251,Sep-26,Chennai,Meta,8056197661,Sep-2026,Meeting Done,2026-09-23
-252,Sep-26,Chennai,Meta,9900051604,Sep-2026,Meeting Done,2026-09-27
-253,Sep-26,Bangalore,Google,9738366932,Sep-2026,On Hold,
-254,Sep-26,Chennai,Meta,8148121818,Sep-2026,Waiting for Floor Plan,
-255,Sep-26,Bangalore,Meta,7799458104,Sep-2026,Waiting for Floor Plan,
-256,Sep-26,Chennai,Meta,9739059075,Sep-2026,Active,
-257,Sep-26,Chennai,Meta,9841906266,Sep-2026,Meeting Done - Sep MS,2026-10-02
-258,Sep-26,Chennai,Inbound,8056122279,Sep-2026,Active,
-259,Sep-26,Chennai,Organic,9942198838,Sep-2026,Active,
-260,Sep-26,Chennai,Meta,9789483051,Sep-2026,Meeting Done,2026-09-26
-261,Sep-26,Bangalore,Meta,9972104026,Sep-2026,Meeting Done,2026-09-27
-262,Sep-26,Bangalore,Meta,8150011121,Sep-2026,On Hold,
-263,Sep-26,Bangalore,Meta,9871468591,Sep-2026,Meeting Done,2026-09-30
-264,Sep-26,Chennai,Meta,9994951641,Sep-2026,Waiting for Floor Plan,
-265,Sep-26,Coimbatore,Inbound,8300951451,Sep-2026,Dead Lead,
-266,Sep-26,Bangalore,Meta,9900095140,Sep-2026,Waiting for Floor Plan,2026-09-26
-267,Sep-26,Coimbatore,Meta,9980730418,Sep-2026,Meeting Done,2026-09-26
-268,Sep-26,Coimbatore,Meta,9442600566,Sep-2026,Meeting Done,2026-09-27
-269,Sep-26,Bangalore,Meta,9986431299,Sep-2026,Active,
-270,Sep-26,Coimbatore,Meta,9843110455,Sep-2026,Active,2026-09-27
-271,Sep-26,Chennai,Meta,9500687444,Sep-2026,Meeting Done - Sep MS,2026-10-02
-272,Sep-26,Bangalore,BAP,9845247023,Sep-2026,Meeting Done,2026-09-20
-273,Sep-26,Bangalore,Toll Free,8883888756,Sep-2026,Meeting Done,2026-09-20
-274,Sep-26,Coimbatore,Meta,9940117593,Sep-2026,Dead Lead,
-275,Sep-26,Bangalore,Meta,9940393565,Sep-2026,Meeting Done - Sep MS,2026-10-01
-276,Sep-26,Chennai,Meta,7401111176,Sep-2026,Meeting Done - Sep MS,2026-10-04
-277,Sep-26,Chennai,Meta,7010939347,Sep-2026,Active,
-278,Sep-26,Chennai,Meta,9791341514,Sep-2026,Active,
-279,Sep-26,Bangalore,Meta,9986195357,Sep-2026,Dead Lead,
-280,Sep-26,Coimbatore,Meta,7402645000,Sep-2026,On Hold,
-281,Sep-26,Coimbatore,Meta,9952388361,Sep-2026,Dead Lead,
-282,Sep-26,Bangalore,Meta,9742777666,Sep-2026,Meeting Done,2026-10-25
-283,Sep-26,Chennai,Meta,7550092872,Sep-2026,Dead Lead,
-284,Sep-26,Coimbatore,Meta,9865228909,Sep-2026,Active,
-285,Sep-26,Bangalore,Meta,9742863389,Sep-2026,Dead Lead,
-286,Sep-26,Bangalore,Meta,8508761766,Sep-2026,Dead Lead,
-287,Sep-26,Chennai,Meta,9884330993,Sep-2026,Meeting Done - Sep MS,2026-10-02
-288,Sep-26,Chennai,Organic,9655910094,Sep-2026,Active,
-289,Sep-26,Bangalore,Meta,8123614070,Sep-2026,Dead Lead,
-290,Sep-26,Coimbatore,Meta,9843145431,Sep-2026,Waiting for Floor Plan,
-291,Sep-26,Chennai,Meta,8344508565,Sep-2026,Meeting Done - Sep MS,2026-10-02
-292,Oct-26,Bangalore,Facebook,9945620999,Oct-2026,Dead Lead,
-293,Oct-26,Chennai,FB Lead Ads,9840744310,Jun-2026,Meeting Done,2026-10-02
-294,Oct-26,Coimbatore,FB Lead Ads,9942893942,Jun-2026,Meeting Done - Sep MS,2026-09-24
-295,Oct-26,Chennai,Organic,9626932344,Aug-2026,Meeting Done - Aug MS,2026-10-04
-296,Oct-26,Coimbatore,Meta,7010938477,Aug-2026,Meeting Done - Aug MS,2026-10-27
-297,Oct-26,Chennai,Meta,9841931496,Aug-2026,Meeting Done - Aug MS,2026-10-02
-298,Oct-26,Chennai,Meta,9500110790,Oct-2026,Active,
-299,Oct-26,Chennai,Meta,9962636465,Sep-2026,Meeting Done - Sep MS,2026-10-03
-300,Oct-26,Coimbatore,Meta,9894748077,Sep-2026,Meeting Done - Sep MS,2026-10-04
-301,Oct-26,Coimbatore,Meta,8072481372,Sep-2026,Meeting Done,2026-10-28
-302,Oct-26,Bangalore,Meta,9940393565,Sep-2026,Meeting Done - Sep MS,2026-10-01
-303,Oct-26,Chennai,Meta,8778905304,Oct-2026,Meeting Done,2026-10-08
-304,Oct-26,Bangalore,Meta,9380230098,Oct-2026,Meeting Done,2026-10-18
-305,Oct-26,Chennai,Meta,9841906266,Sep-2026,Meeting Done - Sep MS,2026-10-02
-306,Oct-26,Chennai,Organic,9942198838,Sep-2026,Active,
-307,Oct-26,Chennai,Meta,7401111176,Sep-2026,Meeting Done - Sep MS,2026-10-04
-308,Oct-26,Chennai,Meta,9500687444,Sep-2026,Meeting Done - Sep MS,2026-10-02
-309,Oct-26,Bangalore,Meta,9742777666,Sep-2026,Meeting Done,2026-10-25
-310,Oct-26,Chennai,Meta,8344508565,Sep-2026,Meeting Done - Sep MS,2026-10-02
-311,Oct-26,Chennai,Meta,9884330993,Sep-2026,Meeting Done - Sep MS,2026-10-02
-312,Oct-26,Coimbatore,Meta,9790889996,Oct-2026,Dead Lead,
-313,Oct-26,Bangalore,Meta,9739049212,Oct-2026,Meeting Done,2026-10-26
-314,Oct-26,Bangalore,Meta,9900934211,Oct-2026,On Hold,
-315,Oct-26,Bangalore,Meta,9841930038,Oct-2026,Dead Lead,
-316,Oct-26,Bangalore,Meta,9845306341,Oct-2026,Meeting Done,2026-10-03
-317,Oct-26,Coimbatore,Meta,9150478267,Oct-2026,Meeting Done,2026-10-02
-318,Oct-26,Coimbatore,Meta,9003674143,Oct-2026,Dead Lead,
-319,Oct-26,Coimbatore,Meta,7708998869,Oct-2026,Dead Lead,
-320,Oct-26,Bangalore,Meta,9902383453,Oct-2026,Dead Lead,
-321,Oct-26,Chennai,Meta,8754876318,Oct-2026,Meeting Done,2026-10-12
-322,Oct-26,Bangalore,Meta,9566315784,Oct-2026,Dead Lead,
-323,Oct-26,Bangalore,Meta,9008699791,Oct-2026,Meeting Done,2026-10-03
-324,Oct-26,Bangalore,Meta,9845517183,Oct-2026,Dead Lead,
-325,Oct-26,Coimbatore,Meta,9626660101,Oct-2026,Dead Lead,
-326,Oct-26,Chennai,Meta,8939618439,Oct-2026,Dead Lead,
-327,Oct-26,Chennai,Meta,9840499210,Oct-2026,Meeting Incomplete,2026-10-09
-328,Oct-26,Chennai,Meta,7904037088,Oct-2026,Meeting Done,2026-10-07
-329,Oct-26,Chennai,Meta,9840297546,Oct-2026,Dead Lead,
-330,Oct-26,Chennai,Meta,8973317823,Oct-2026,Meeting Done,2026-10-24
-331,Oct-26,Bangalore,Meta,9535644656,Oct-2026,Meeting Done,2026-10-10
-332,Oct-26,Bangalore,Meta,8130696805,Oct-2026,Meeting Done,2026-10-06
-333,Oct-26,Chennai,Meta,9841086641,Oct-2026,Meeting Done,2026-10-21
-334,Oct-26,Bangalore,Meta,8123497921,Oct-2026,Dead Lead,2026-10-25
-335,Oct-26,Coimbatore,Meta,8870827969,Oct-2026,Meeting Done,2026-10-10
-336,Oct-26,Bangalore,Toll-free,8056441562,Oct-2026,Meeting Done,2026-10-03
-337,Oct-26,Bangalore,Google,9711050925,Oct-2026,Meeting Done,2026-10-08
-338,Oct-26,Chennai,Meta,9600090064,Oct-2026,Meeting Done,2026-10-10
-339,Oct-26,Bangalore,Meta,9944012200,Oct-2026,Meeting Done,2026-10-18
-340,Oct-26,Chennai,Meta,9790692756,Oct-2026,Dead Lead,
-341,Oct-26,Bangalore,Meta,9880482266,Oct-2026,Meeting Done,2026-10-16
-342,Oct-26,Chennai,Meta,9840524496,Oct-2026,Meeting Done,2026-10-11
-343,Oct-26,Chennai,Meta,7558494018,Oct-2026,Dead Lead,
-344,Oct-26,Coimbatore,Meta,8610120936,Oct-2026,On Hold,
-345,Oct-26,Chennai,Meta,6374295387,Oct-2026,Meeting Done,2026-10-11
-346,Oct-26,Bangalore,Meta,9620075400,Oct-2026,Meeting Done,2026-10-10
-347,Oct-26,Chennai,Meta,9841910901,Oct-2026,Meeting Done,2026-10-10
-348,Oct-26,Bangalore,Meta,7760471919,Oct-2026,Active,
-349,Oct-26,Chennai,Meta,8925890672,Oct-2026,Meeting Done,2026-10-13
-350,Oct-26,Bangalore,Meta,9901840003,Oct-2026,Meeting Done,2026-10-11
-351,Oct-26,Chennai,Meta,9344938248,Oct-2026,Meeting Done,2026-10-14
-352,Oct-26,Coimbatore,Meta,9655593600,Oct-2026,Dead Lead,
-353,Oct-26,Bangalore,Meta,9611225920,Oct-2026,Meeting Done,2026-10-15
-354,Oct-26,Chennai,Meta,7397499667,Oct-2026,On Hold,
-355,Oct-26,Chennai,Meta,9791691896,Oct-2026,Meeting Incomplete,2026-10-18
-356,Oct-26,Bangalore,Meta,9008288433,Oct-2026,Meeting Done,2026-10-17
-357,Oct-26,Bangalore,Meta,9741111597,Oct-2026,Meeting Done,2026-10-14
-358,Oct-26,Bangalore,Meta,9980024964,Oct-2026,Dead Lead,
-359,Oct-26,Bangalore,Google,9892182406,Oct-2026,Meeting Done,2026-10-11
-360,Oct-26,Bangalore,Meta,7990078250,Oct-2026,Meeting Done,2026-10-12
-361,Oct-26,Chennai,Meta,9940408213,Oct-2026,Meeting Done - Oct MS,2026-11-05
-362,Oct-26,Bangalore,Meta,6363273180,Oct-2026,Meeting Done - Sep MS,2026-11-07
-363,Oct-26,Bangalore,Google,9535502657,Oct-2026,On Hold,
-364,Oct-26,Coimbatore,Meta,8248965846,Oct-2026,Dead Lead,
-365,Oct-26,Chennai,Meta,8056961548,Oct-2026,Meeting Done - Oct MS,2026-11-14
-366,Oct-26,Coimbatore,Meta,8667833480,Oct-2026,On Hold,
-367,Oct-26,Chennai,Organic,7550095977,Oct-2026,Dead Lead,
-368,Oct-26,Coimbatore,Meta,9003308788,Oct-2026,Meeting Done,2026-10-14
-369,Oct-26,Bangalore,Meta,9483915686,Oct-2026,Meeting Done - Oct MS,2026-11-14
-370,Oct-26,Bangalore,Meta,8826928870,Oct-2026,Meeting Done,2026-10-18
-371,Oct-26,Coimbatore,Meta,7904352595,Oct-2026,Meeting Done,2026-10-16
-372,Oct-26,Coimbatore,Meta,9944405477,Oct-2026,On Hold,
-373,Oct-26,Coimbatore,Meta,9843011128,Oct-2026,Meeting Done - Oct MS,2026-11-25
-374,Oct-26,Bangalore,Meta,8884820150,Oct-2026,Meeting Done,2026-10-16
-375,Oct-26,Bangalore,Meta,9908235922,Oct-2026,Meeting Done,2026-10-16
-376,Oct-26,Coimbatore,Meta,9952898803,Oct-2026,Meeting Done,2026-10-18
-377,Oct-26,Chennai,Meta,9500077265,Oct-2026,Active,2026-10-31
-378,Oct-26,Coimbatore,Meta,9442555665,Oct-2026,Meeting Done,2026-10-16
-379,Oct-26,Bangalore,Meta,9108450110,Oct-2026,Dead Lead,
-380,Oct-26,Chennai,Meta,9566034885,Oct-2026,Meeting Done,2026-10-21
-381,Oct-26,Bangalore,Meta,9980916336,Oct-2026,Dead Lead,
-382,Oct-26,Bangalore,Meta,9677094244,Oct-2026,Dead Lead,
-383,Oct-26,Chennai,Meta,6369996389,Oct-2026,Active,
-384,Oct-26,Bangalore,Inbound,9791678506,Oct-2026,Meeting Done,2026-10-27
-385,Oct-26,Bangalore,Meta,9099068006,Oct-2026,Meeting Done,2026-10-25
-386,Oct-26,Chennai,Meta,9444624966,Oct-2026,Dead Lead,
-387,Oct-26,Bangalore,Meta,9632314730,Oct-2026,On Hold,
-388,Oct-26,Bangalore,Meta,9740079172,Oct-2026,Meeting Done,2026-10-29
-389,Oct-26,Chennai,Meta,9894089148,Oct-2026,Meeting Done,2026-10-25
-390,Oct-26,Bangalore,Meta,7760053169,Oct-2026,On Hold,
-391,Oct-26,Bangalore,Meta,9902944550,Oct-2026,On Hold,
-392,Oct-26,Chennai,Inbound,9884013085,Oct-2026,Meeting Done,2026-10-21
-393,Oct-26,Coimbatore,Meta,9047041250,Oct-2026,On Hold,
-394,Oct-26,Bangalore,Meta,9972499756,Oct-2026,Meeting Done,2026-10-31
-395,Oct-26,Bangalore,Meta,9731651564,Oct-2026,Dead Lead,
-396,Oct-26,Chennai,Website,9840009810,Oct-2026,Active,
-397,Oct-26,Chennai,Meta,8939975055,Oct-2026,Active,
-398,Oct-26,Bangalore,Meta,9945666080,Oct-2026,On Hold,
-399,Oct-26,Chennai,Meta,9790936684,Oct-2026,Meeting Done,2026-10-29
-400,Oct-26,Chennai,Meta,9445721985,Oct-2026,On Hold,
-401,Oct-26,Bangalore,Meta,9448129777,Oct-2026,On Hold,
-402,Oct-26,Chennai,Meta,9551984498,Oct-2026,Meeting Done - Oct MS,2026-11-01
-403,Oct-26,Bangalore,Meta,9972077299,Oct-2026,Meeting Done - Sep MS,2026-11-08
-404,Oct-26,Chennai,Google,9952952719,Oct-2026,Meeting Done,2026-10-31
-405,Oct-26,Bangalore,Meta,8861431726,Oct-2026,Meeting Done,2026-10-25
-406,Oct-26,Chennai,Meta,8925417738,Oct-2026,Active,
-407,Oct-26,Coimbatore,Meta,9620555658,Oct-2026,Dead Lead,
-408,Oct-26,Coimbatore,Meta,9042543033,Oct-2026,Meeting Done,2026-10-31
-409,Oct-26,Coimbatore,Meta,9511701064,Oct-2026,Meeting Done - Oct MS,2026-11-01
-410,Oct-26,Chennai,Inbound,9840461099,Oct-2026,Active,
-411,Oct-26,Bangalore,Meta,9663611633,Oct-2026,Active,
-412,Oct-26,Coimbatore,Inbound,9710555252,Oct-2026,Dead Lead,
-413,Oct-26,Bangalore,Meta,9787376757,Oct-2026,Waiting for Floor Plan,
-414,Oct-26,Bangalore,Meta,9060587145,Oct-2026,Meeting Done - Oct MS,2026-11-19
-415,Oct-26,Coimbatore,Meta,9789092183,Oct-2026,Meeting Done,2026-10-28
-416,Oct-26,Coimbatore,Inbound,8110880117,Oct-2026,Dead Lead,
-417,Oct-26,Bangalore,Meta,9980010345,Oct-2026,Waiting for Floor Plan,
-418,Oct-26,Bangalore,Meta,7022106464,Oct-2026,Meeting Done,2026-10-31
-419,Oct-26,Chennai,Meta,9884257866,Oct-2026,Dead Lead,
-420,Oct-26,Chennai,Meta,9841973519,Oct-2026,Meeting Done - Oct MS,2026-11-09
-421,Oct-26,Chennai,Meta,8110977770,Oct-2026,Meeting Done,2026-10-29
-422,Oct-26,Chennai,Meta,8197168555,Oct-2026,Meeting Done,2026-10-30
-423,Oct-26,Chennai,Meta,7506278348,Oct-2026,Active,
-424,Oct-26,Bangalore,Meta,9310612121,Oct-2026,On Hold,
-425,Oct-26,Bangalore,Meta,9731361495,Oct-2026,Active,
-426,Oct-26,Bangalore,Meta,8884444087,Oct-2026,Meeting Done - Oct MS,2026-11-02
-427,Oct-26,Chennai,Meta,9710214113,Oct-2026,Meeting Done - Oct MS,2026-11-19
-428,Oct-26,Coimbatore,Meta,9025327811,Oct-2026,Waiting for Floor Plan,
-429,Oct-26,Coimbatore,Meta,8754311670,Oct-2026,Meeting Done,2026-11-07
-430,Oct-26,Chennai,Inbound,7305238669,Oct-2026,Meeting Done - Oct MS,2026-11-06
-431,Oct-26,Chennai,Meta,9739425753,Sep-2026,Meeting Done - Sep MS,2026-10-11
-432,Nov-26,Chennai,Meta,9551984498,Oct-2026,Meeting Done - Oct MS,2026-11-01
-433,Nov-26,Coimbatore,Meta,9511701064,Oct-2026,Meeting Done - Oct MS,2026-11-01
-434,Nov-26,Coimbatore,Meta,8870473824,Sep-2026,Meeting Done - Sep MS,2026-11-01
-435,Nov-26,Bangalore,Meta,8884444087,Oct-2026,Meeting Done - Oct MS,2026-11-02
-436,Nov-26,Chennai,Meta,9940408213,Oct-2026,Meeting Done - Oct MS,2026-11-05
-437,Nov-26,Chennai,Inbound,7305238669,Oct-2026,Meeting Done - Oct MS,2026-11-06
-438,Nov-26,Bangalore,Meta,6363273180,Oct-2026,Meeting Done - Sep MS,2026-11-07
-439,Nov-26,Coimbatore,Meta,8754311670,Oct-2026,Meeting Done,2026-11-07
-440,Nov-26,Bangalore,Meta,9972077299,Oct-2026,Meeting Done - Sep MS,2026-11-08
-441,Nov-26,Chennai,Meta,9841973519,Oct-2026,Meeting Done - Oct MS,2026-11-09
-442,Nov-26,Coimbatore,Facebook,8610756456,Aug-2025,Meeting Done,2026-11-11
-443,Nov-26,Chennai,Meta,8056961548,Oct-2026,Meeting Done - Oct MS,2026-11-14
-444,Nov-26,Bangalore,Meta,9483915686,Oct-2026,Meeting Done - Oct MS,2026-11-14
-445,Nov-26,Bangalore,Meta,9060587145,Oct-2026,Meeting Done - Oct MS,2026-11-19
-446,Nov-26,Chennai,Meta,9710214113,Oct-2026,Meeting Done - Oct MS,2026-11-19
-447,Nov-26,Coimbatore,Meta,9843011128,Oct-2026,Meeting Done - Oct MS,2026-11-25
-448,Nov-26,Bangalore,Meta,9731361495,Oct-2026,Active,
-449,Nov-26,Coimbatore,Meta,8610686810,Nov-2026,On-Hold,
-450,Nov-26,Chennai,Meta,9176699907,Nov-2026,On-Hold,
-451,Nov-26,Bangalore,Meta,7384032660,Nov-2026,Dead Lead,
-452,Nov-26,Chennai,Meta,7619138067,Nov-2026,Meeting Done,2026-11-05
-453,Nov-26,Chennai,Inbound,8056270271,Nov-2026,Meeting Done,2026-11-03
-454,Nov-26,Chennai,Meta,9884219111,Nov-2026,Dead Lead,
-455,Nov-26,Coimbatore,Meta,9443936609,Nov-2026,Meeting Done,2026-11-10
-456,Nov-26,Coimbatore,Meta,9791587256,Nov-2026,Meeting Done,2026-11-12
-457,Nov-26,Chennai,Meta,8939674461,Nov-2026,Dead Lead,
-458,Nov-26,Bangalore,Meta,9741314701,Nov-2026,Meeting Done,2026-11-07
-459,Nov-26,Bangalore,Meta,9554782884,Nov-2026,Dead Lead,
-460,Nov-26,Coimbatore,Inbound,9008501290,Nov-2026,Meeting Done,2026-11-06
-461,Nov-26,Bangalore,Meta,6362239060,Nov-2026,Dead Lead,
-462,Nov-26,Chennai,Meta,9751180430,Nov-2026,Active,
-463,Nov-26,Chennai,Meta,9789064963,Nov-2026,Active,
-464,Nov-26,Bangalore,Meta,9535903915,Nov-2026,Meeting Done,2026-11-09
-465,Nov-26,Coimbatore,Meta,9894216626,Nov-2026,Active,
-466,Nov-26,Bangalore,Meta,9945671913,Nov-2026,Active,
-467,Nov-26,Bangalore,Inbound,7975600493,Nov-2026,Meeting Done,2026-11-08
-468,Nov-26,Bangalore,Meta,9886477466,Nov-2026,Meeting Done,2026-11-08
-469,Nov-26,Coimbatore,Inbound,9843488544,Nov-2026,Dead Lead,
-470,Nov-26,Bangalore,Meta,7980244846,Nov-2026,Dead Lead,
-471,Nov-26,Bangalore,Meta,9886702070,Nov-2026,On-Hold,
-472,Nov-26,Bangalore,Inbound,8095557177,Nov-2026,Dead Lead,2026-11-14
-473,Nov-26,Chennai,Meta,7358013977,Nov-2026,Meeting Done,2026-11-15
-474,Nov-26,Bangalore,Meta,9513806116,Nov-2026,Meeting Done,2026-11-10
-475,Nov-26,Bangalore,Meta,9986154170,Nov-2026,On-Hold,
-476,Nov-26,Chennai,Meta,9994125222,Nov-2026,Meeting Done,2026-11-14
-477,Nov-26,Coimbatore,Meta,8248131770,Nov-2026,Dead Lead,
-478,Nov-26,Coimbatore,Meta,9677147333,Nov-2026,Dead Lead,
-479,Nov-26,Coimbatore,Meta,9842288280,Nov-2026,Meeting Done,2026-11-14
-480,Nov-26,Chennai,Meta,8838979550,Nov-2026,Meeting Done,2026-11-13
-481,Nov-26,Bangalore,Meta,9359538144,Nov-2026,On-Hold,
-482,Nov-26,Chennai,Meta,9940091911,Nov-2026,Meeting Done,2026-11-15
-483,Nov-26,Bangalore,Meta,9845218581,Nov-2026,Dead Lead,
-484,Nov-26,Bangalore,Inbound,9443396865,Nov-2026,Meeting Done,2026-11-13
-485,Nov-26,Bangalore,Meta,7829253666,Nov-2026,Meeting Done,2026-11-13
-486,Nov-26,Bangalore,Meta,7004062974,Nov-2026,Active,
-487,Nov-26,Chennai,Meta,9962974655,Nov-2026,Meeting Done,2026-11-12
-488,Nov-26,Chennai,Facebook,9884464886,Dec-2025,Dead Lead,
-489,Nov-26,Bangalore,Meta,9845035361,Nov-2026,Active,
-490,Nov-26,Coimbatore,Meta,9786220594,Nov-2026,Waiting for floor plan,
-491,Nov-26,Bangalore,Meta,8861098000,Nov-2026,Active,
-492,Nov-26,Bangalore,Meta,7043349842,Nov-2026,Meeting Done,2026-11-23
-493,Nov-26,Coimbatore,Meta,8870909699,Nov-2026,On-Hold,
-494,Nov-26,Bangalore,Meta,9448048506,Nov-2026,Dead Lead,
-495,Nov-26,Coimbatore,Organic,9566182028,Nov-2026,Meeting Done,2026-11-15
-496,Nov-26,Chennai,Meta,8806041444,Nov-2026,Meeting Done - Nov MS,2026-12-05
-497,Nov-26,Chennai,Meta,9884864364,Nov-2026,Meeting Done,2026-11-22
-498,Nov-26,Bangalore,Meta,8861461199,Nov-2026,Dead Lead,
-499,Nov-26,Bangalore,Meta,9590595906,Nov-2026,On-Hold,
-500,Nov-26,Bangalore,Meta,9900506753,Nov-2026,Meeting Done - Nov MS,2026-12-05
-501,Nov-26,Bangalore,Meta,9008920129,Nov-2026,Meeting Done,2026-11-15
-502,Nov-26,Bangalore,Meta,9663064307,Nov-2026,Dead Lead,
-503,Nov-26,Chennai,Meta,9884423928,Nov-2026,Active,
-504,Nov-26,Chennai,Meta,9176204236,Nov-2026,Active,
-505,Nov-26,Bangalore,Meta,9900793929,Nov-2026,Meeting Done,2026-11-17
-506,Nov-26,Chennai,Meta,7299069096,Nov-2026,Dead Lead,
-507,Nov-26,Coimbatore,Meta,9176683171,Nov-2026,Dead Lead,
-508,Nov-26,Bangalore,Meta,8197979233,Nov-2026,Meeting Done,2026-11-18
-509,Nov-26,Bangalore,Meta,9977779327,Nov-2026,Dead Lead,
-510,Nov-26,Bangalore,Inbound,9845094478,Nov-2026,Meeting Done,2026-11-18
-511,Nov-26,Chennai,Inbound,9751546882,Nov-2026,Meeting Incomplete,
-512,Nov-26,Bangalore,Meta,8431917230,Nov-2026,Dead Lead,
-513,Nov-26,Chennai,Meta,8124584400,Nov-2026,Meeting Done,2026-11-26
-514,Nov-26,Bangalore,Meta,9538350002,Nov-2026,Meeting Done,2026-11-21
-515,Nov-26,Coimbatore,Google,7403012916,Nov-2026,Active,
-516,Nov-26,Chennai,Meta,9884777788,Nov-2026,Meeting Done,2026-11-21
-517,Nov-26,Chennai,Meta,7550042580,Nov-2026,Meeting Done,2026-11-21
-518,Nov-26,Coimbatore,Inbound,8122761000,Nov-2026,Meeting Done,2026-11-19
-519,Nov-26,Coimbatore,Meta,9894184877,Nov-2026,Meeting Done,2026-11-18
-520,Nov-26,Bangalore,Meta,9740710358,Nov-2026,Meeting Done,2026-12-05
-521,Nov-26,Chennai,Meta,9790715694,Nov-2026,Dead Lead,
-522,Nov-26,Bangalore,Meta,9880113293,Nov-2026,Meeting Scheduled,2026-11-30
-523,Nov-26,Chennai,Meta,9944102700,Nov-2026,Meeting Done,2026-11-21
-524,Nov-26,Bangalore,Meta,6366566107,Nov-2026,Active,
-525,Nov-26,Bangalore,Meta,8296434919,Nov-2026,Dead Lead,
-526,Nov-26,Chennai,Inbound,8667730994,Nov-2026,Dead Lead,
-527,Nov-26,Coimbatore,Meta,9443156431,Nov-2026,Meeting Incomplete,2026-11-29
-528,Nov-26,Chennai,Meta,7019964942,Nov-2026,Meeting Done,2026-11-26
-529,Nov-26,Chennai,Meta,9597560009,Nov-2026,On-Hold,
-530,Nov-26,Chennai,Meta,7904546736,Nov-2026,Active,
-531,Nov-26,Bangalore,Meta,8861793204,Nov-2026,Active,
-532,Nov-26,Chennai,Meta,9176847444,Nov-2026,Meeting Done,2026-11-27
-533,Nov-26,Chennai,Meta,9176079209,Nov-2026,Active,
-534,Nov-26,Coimbatore,Meta,9688488919,Nov-2026,Meeting Done,2026-11-25
-535,Nov-26,Bangalore,Meta,9611046344,Nov-2026,Waiting for floor plan,
-536,Nov-26,Coimbatore,Meta,9843046515,Nov-2026,Active,
-537,Nov-26,Coimbatore,Meta,9894074927,Nov-2026,Active,
-538,Nov-26,Chennai,Meta,9884679912,Nov-2026,Active,
-539,Nov-26,Coimbatore,Meta,9538650972,Nov-2026,On-Hold,
-540,Nov-26,Bangalore,Meta,9980139247,Nov-2026,On-Hold,
-541,Nov-26,Chennai,Inbound,7483215388,Nov-2026,Active,
-542,Nov-26,Bangalore,Meta,9900016305,Nov-2026,Meeting Done - Nov MS,2026-12-06
-543,Nov-26,Chennai,Meta,9941208822,Nov-2026,On-Hold,
-544,Nov-26,Bangalore,Meta,9620264072,Nov-2026,Active,
-545,Nov-26,Chennai,Meta,9717469282,Nov-2026,On-Hold,
-546,Nov-26,Bangalore,Meta,7483518068,Nov-2026,Meeting Done,2026-11-27
-547,Nov-26,Bangalore,Meta,9972609922,Nov-2026,Active,
-548,Nov-26,Bangalore,Meta,9900515831,Nov-2026,Active,
-549,Nov-26,Bangalore,Meta,8098110204,Nov-2026,Active,
-550,Nov-26,Chennai,Inbound,8886040605,Nov-2026,Active,
-551,Nov-26,Chennai,Meta,8754131741,Nov-2026,Waiting for floor plan,
-552,Nov-26,Chennai,Meta,9487748145,Nov-2026,Meeting Done - Nov MS,2026-12-03
-553,Nov-26,Bangalore,Meta,9008408586,Nov-2026,Meeting Done,2026-11-28
-554,Nov-26,Bangalore,Meta,9449988447,Nov-2026,Dead Lead,
-555,Nov-26,Chennai,Meta,9840385229,Nov-2026,Meeting Done,2026-11-29
-556,Nov-26,Chennai,Organic,9940302367,Nov-2026,Active,
-557,Nov-26,Bangalore,Meta,9986179666,Nov-2026,Waiting for floor plan,
-558,Nov-26,Chennai,Inbound,9962021435,Nov-2026,Meeting Done,2026-11-28
-559,Nov-26,Coimbatore,Meta,9865808333,Nov-2026,On-Hold,
-560,Nov-26,Bangalore,Meta,8095777077,Nov-2026,Meeting Done - Nov MS,2026-12-04
-561,Nov-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS,2026-12-10
-562,Nov-26,Chennai,Meta,9003914657,Nov-2026,On-Hold,
-563,Nov-26,Chennai,Meta,9841560021,Nov-2026,Meeting Done,2026-11-06
-564,Nov-26,Chennai,Meta,9894350310,Nov-2026,On-Hold,
-565,Nov-26,Chennai,Meta,9962536767,Nov-2026,Meeting Done - Nov MS,2026-12-05
-566,Nov-26,Coimbatore,Meta,9092376215,Nov-2026,Waiting for floor plan,
-567,Nov-26,Chennai,Meta,8610076166,Nov-2026,Waiting for floor plan,
-568,Dec-26,Bangalore,FB Lead Ads,8015355611,Jul-2026,Meeting Done - Jul MS,2026-12-02
-569,Dec-26,Chennai,Meta,9487748145,Nov-2026,Meeting Done - Nov MS,2026-12-03
-570,Dec-26,Bangalore,Meta,8095777077,Nov-2026,Meeting Done - Nov MS,2026-12-04
-571,Dec-26,Chennai,Meta,8806041444,Nov-2026,Meeting Done - Nov MS,2026-12-05
-572,Dec-26,Chennai,Meta,9962536767,Nov-2026,Meeting Done - Nov MS,2026-12-05
-573,Dec-26,Bangalore,Meta,9900016305,Nov-2026,Meeting Done - Nov MS,2026-12-06
-574,Dec-26,Bangalore,Meta,9900506753,Nov-2026,Meeting Done - Nov MS,2026-12-05
-575,Dec-26,Coimbatore,FB Lead Ads,8939761144,Jul-2026,Meeting Done - Jul MS,2026-12-06
-576,Dec-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS,2026-12-10
-577,Dec-26,Chennai,Meta,9884150878,Dec-2026,Meeting Done,2026-12-03
-578,Dec-26,Chennai,Organic,9884127131,Dec-2026,On-Hold,
-579,Dec-26,Chennai,Organic,8790698519,Dec-2026,Meeting Done,2026-12-07
-580,Dec-26,Chennai,Organic,9080021484,Dec-2026,Active,
-581,Dec-26,Chennai,Meta,9940157573,Dec-2026,Active,
-582,Dec-26,Bangalore,Meta,9873728056,Dec-2026,Meeting Postponed,2026-12-13
-583,Dec-26,Chennai,Organic,9884192338,Dec-2026,Dead Lead,
-584,Dec-26,Bangalore,Organic,8147940344,Dec-2026,Active,
-585,Dec-26,Chennai,Meta,7010503678,Dec-2026,Meeting Done,2026-12-06
-586,Dec-26,Coimbatore,Meta,9865777177,Dec-2026,Active,
-587,Dec-26,Bangalore,Meta,9731493603,Dec-2026,Active,2026-12-18
-588,Dec-26,Chennai,Meta,8939880939,Dec-2026,On-Hold,
-589,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active,2026-12-16
-590,Dec-26,Chennai,Meta,9940117271,Dec-2026,Meeting Done,2026-12-06
-591,Dec-26,Coimbatore,Meta,6385358442,Dec-2026,Meeting Done,2026-12-05
-592,Dec-26,Chennai,Meta,9884425230,Dec-2026,Active,
-593,Dec-26,Coimbatore,Meta,9344692981,Dec-2026,Waiting for floorplan,
-594,Dec-26,Bangalore,Meta,9740710358,Dec-2026,Meeting Done,2026-12-05
-595,Dec-26,Coimbatore,Inbound,8526884490,Dec-2026,Active,
-596,Dec-26,Chennai,Meta,9970671474,Dec-2026,On-Hold,
-597,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Waiting for floorplan,2026-12-17
-598,Dec-26,Bangalore,Meta,9845104145,Dec-2026,Meeting Done,2026-12-09
-599,Dec-26,Chennai,Meta,8056163176,Dec-2026,Meeting Done,2026-12-07
-600,Dec-26,Bangalore,Meta,7904396955,Dec-2026,Active,
-601,Dec-26,Chennai,Meta,9962990587,Dec-2026,Active,2026-12-16
-602,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan,
-603,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Active,
-604,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Waiting for floorplan,
-605,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active,
-606,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active,2026-12-12
-607,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done,2026-12-10
-608,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done,2026-12-08
-609,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan,
-610,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Done,2026-12-13
-611,Dec-26,Chennai,Meta,9751344789,Dec-2026,Meeting Done,2026-12-12
-612,Dec-26,Chennai,Meta,9962641213,Dec-2026,Meeting Postponed,2026-12-13
-613,Dec-26,Chennai,Meta,9361436834,Dec-2026,On-Hold,
-614,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Done,2026-12-11
-615,Dec-26,Chennai,Meta,8807959250,Dec-2026,Active,2026-12-12
-616,Dec-26,Chennai,Meta,9710707922,Dec-2026,Meeting Done,2026-12-10
-617,Dec-26,Bangalore,Meta,7760822470,Dec-2026,Waiting for floorplan,
-618,Dec-26,Bangalore,Meta,9019274916,Dec-2026,On-Hold,
-619,Dec-26,Bangalore,Meta,8951269041,Dec-2026,Waiting for floorplan,
-620,Dec-26,Chennai,Meta,7718931390,Dec-2026,Meeting Done,2026-12-13
-621,Dec-26,Chennai,Meta,9962611261,Dec-2026,On-Hold,
-622,Dec-26,Chennai,Meta,9884134021,Dec-2026,Active,
-623,Dec-26,Chennai,Meta,9363545754,Dec-2026,Meeting Done,2026-12-12
-624,Dec-26,Bangalore,Meta,9663397686,Dec-2026,On-Hold,
-625,Dec-26,Chennai,Meta,9884575753,Dec-2026,Active,2026-12-14
-626,Dec-26,Bangalore,Meta,8970429197,Dec-2026,Active,
-627,Dec-26,Chennai,Meta,9789068113,Dec-2026,Active,
-628,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold,
-629,Dec-26,Chennai,Inbound,9585085110,Dec-2026,Meeting Done,2026-12-12
-630,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan,
-631,Dec-26,Chennai,Meta,9597980199,Dec-2026,Active,
-632,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active,
-633,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done,2026-12-13
-634,Dec-26,Bangalore,Meta,9920897197,Dec-2026,Active,
-635,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Meeting Scheduled,2026-12-19
-636,Dec-26,Coimbatore,Meta,9043584045,Dec-2026,Active,
-637,Dec-26,Chennai,Meta,9976053822,Dec-2026,Active,
-638,Dec-26,Bangalore,Meta,8453428147,Dec-2026,On-Hold,
-639,Dec-26,Bangalore,Meta,9148357707,Dec-2026,Waiting for floorplan,
-640,Dec-26,Coimbatore,Meta,9497782044,Dec-2026,Active,
-641,Dec-26,Chennai,Meta,8122631080,Dec-2026,Active,
-642,Dec-26,Chennai,Organic,9003454493,Dec-2026,On-Hold,
-643,Dec-26,Chennai,Meta,9791450055,Dec-2026,On-Hold,
-644,Dec-26,Bangalore,Meta,7846950247,Dec-2026,Meeting Done,2026-12-14
-645,Dec-26,Bangalore,Meta,9019820221,Dec-2026,On-Hold,
-646,Dec-26,Coimbatore,Meta,9962597975,Dec-2026,Waiting for floorplan,
-647,Dec-26,Chennai,Meta,9790731572,Dec-2026,Waiting for floorplan,
-648,Dec-26,Chennai,Meta,9176371985,Dec-2026,Active,
-649,Dec-26,Chennai,Meta,9582899228,Dec-2026,Active,
-650,Dec-26,Chennai,Meta,9566069948,Dec-2026,Meeting Done,2026-12-15
-651,Dec-26,Bangalore,Meta,9036110441,Dec-2026,Meeting Scheduled,2026-12-20
-652,Dec-26,Bangalore,Google,8792737331,Dec-2026,Active,
-653,Dec-26,Bangalore,Meta,8074747819,Dec-2026,Waiting for floorplan,
-654,Dec-26,Bangalore,Google,6200601176,Dec-2026,Active,
-655,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active,
-656,Dec-26,Bangalore,Meta,9731727865,Dec-2026,Active,
-657,Dec-26,Chennai,Organic,9524663776,Dec-2026,Active,
-658,Dec-26,Bangalore,Meta,7760782417,Dec-2026,Waiting for floorplan,
-659,Dec-26,Bangalore,Inbound,9916111904,Dec-2026,Meeting Done,2026-12-15
-660,Dec-26,Bangalore,Meta,8122935682,Dec-2026,Active,
-661,Dec-26,Chennai,Inbound,9738357687,Dec-2026,Waiting for floorplan,
-662,Dec-26,Chennai,Meta,9840801646,Dec-2026,Waiting for floorplan,
-663,Dec-26,Chennai,Meta,8807477113,Dec-2026,Active,
-664,Dec-26,Chennai,Meta,9940552464,Dec-2026,Active,
-665,Dec-26,Chennai,Meta,6382036461,Dec-2026,Active,
-666,Dec-26,Coimbatore,Meta,9842895915,Dec-2026,Active,
-667,Dec-26,Bangalore,Meta,9380671187,Dec-2026,Waiting for floorplan,
-668,Dec-26,Chennai,Meta,9789020751,Dec-2026,Waiting for floorplan,
-669,Dec-26,Bangalore,Google,9790904488,Dec-2026,Active,
+Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting Date,Created On,Customer Name,Email,Meeting Type
+1,Aug-26,Chennai,Chennai Meta ads,6374718403,,Meeting Done,2026-08-01,2025-04-05,Vignesh,royanto1929@gmail.com,VM
+2,Aug-26,Bangalore,Google,7022000730,,Meeting Done,2026-08-01,2026-07-26,Santhosh Kumar Kanduri,skanduri1987@gmail.com,VM
+3,Aug-26,Chennai,Meta,9940330032,,Meeting Done,2026-08-01,2026-07-27,Rajeshwari M,rajeshwarim@gmail.com,VM
+4,Aug-26,Coimbatore,FB Lead Ads,9578812801,,Meeting Done,2026-08-02,2026-06-21,Sarath Kumar,sarathmech48@gmail.com,VM
+5,Aug-26,Bangalore,Meta,9004184873,,Meeting Done,2026-08-04,2026-08-02,Navneet Malviya,ankitamalviya909@gmail.com,VM
+6,Aug-26,Bangalore,Meta,9895257887,,Meeting Postponed,2026-08-30,2026-08-01,Prakash MS,msp.feb@gmail.com,EC
+7,Aug-26,Coimbatore,BAP,9842290071,,Meeting Scheduled,2026-08-02,2025-05-06,Sridhar,NA,EC
+8,Aug-26,Coimbatore,Meta,8220051374,,Meeting Scheduled,2026-08-02,2026-07-31,Savitha,samanadesignz@gmail.com,SV
+9,Aug-26,Bangalore,Google,9886224369,,Dead Lead,2026-08-02,2026-07-30,Kumar vishwajeet,Oxy11@live.com,VM
+10,Aug-26,Chennai,Meta,8610419986,,Active,,2026-08-02,Prahathi,prabhavathyram@gmail.com,
+11,Aug-26,Bangalore,Meta,9113252866,,Meeting Scheduled,2026-08-30,2026-08-02,Raghava,raghav.rkg@gmail.com,EC
+12,Aug-26,Bangalore,Meta,8951142711,,Meeting Scheduled,2026-08-18,2026-08-03,Priya Darshini,priyaameenuu@gmail.com,SV/VM
+13,Aug-26,Chennai,Organic,9629796966,,Meeting Done,2026-08-13,2026-08-04,Somasundaram,Canansomu@gmail.com,EC
+14,Aug-26,Chennai,Meta,9841189999,,Meeting Done,2026-08-07,2026-08-04,Dhamodharan,dhamodharan.dass@gmail.com,VM
+15,Aug-26,Bangalore,Meta,8072234076,,Meeting Scheduled,,2026-08-03,HareeKrishna Ravichandran,hareshcit@gmail.com,EC
+16,Aug-26,Chennai,Meta,8667418729,,Active,,2026-08-03,Naseer SR,srnazeer@gmail.com,EC
+17,Aug-26,Chennai,Meta,8830291250,,On Hold,2026-08-16,2026-08-03,Neha Jaiswal,nehajaiswal623@gmail.com,EC
+18,Aug-26,Coimbatore,Meta,8891483733,,Meeting Done,2026-08-06,2026-08-03,Rahul Hassan,Rahul.haasan@gmail.com,VM
+19,Aug-26,Chennai,Meta,9940353406,,Meeting Done,2026-08-05,2026-08-04,Selvi P,selvi.p79@gmail.com,EC
+20,Aug-26,Chennai,,7401011234,,Active,,2026-07-27,THRIVIKHRAM N S,vikramns007@gmail.com,SV
+21,Aug-26,Coimbatore,FB Lead Ads,9543733300,,Meeting Done,2026-08-05,2026-08-04,Pravin Nesaraj,NA,EC
+22,Aug-26,Chennai,Organic,9626932344,,Meeting Done - Aug MS,2026-10-04,2026-08-04,Manoj Babu K,babu.manoj.k@gmail.com,EC
+23,Aug-26,Bangalore,Meta,9611113660,,Dead Lead,,2026-08-03,Ashu Patil,policepatilashu@gmail.com,
+24,Aug-26,Bangalore,Meta,9845694488,,Active,,2026-08-02,Achala Dwarakanath,achala.dwarakanath@gmail.com,
+25,Aug-26,Bangalore,Meta,8377978486,,Meeting Scheduled,,2026-08-05,Abhishek,asingh26071991@gmail.com,VM
+26,Aug-26,Chennai,Wati,9840789651,,On Hold,,2026-08-02,Kamlesh Betala,NA,
+27,Aug-26,Chennai,Meta,9094506206,,On Hold,,2026-08-04,Prince paulson,NA,
+28,Aug-26,Coimbatore,Meta,9600799583,,Meeting Done,2026-08-08,2026-07-30,Vasanth,vasanth06@gmail.com,EC
+29,Aug-26,Chennai,Meta,9842341974,,Active,,2026-08-03,Muthu Kumar,muthuk09@gmail.com,
+30,Aug-26,Bangalore,Meta,9886423487,,Active,,2026-08-04,Ranjit,ranjit6@gmail.com,
+31,Aug-26,Bangalore,Meta,9886793068,,Meeting Done,2026-08-04,2026-08-03,Dorairaj Venkatachelam,dorairaj.v@gmail.com,EC
+32,Aug-26,Bangalore,Meta,9866518585,,Meeting Done,2026-08-13,2026-08-09,Shashikanth Reddy,shashikanthreddy38@gmail.com,VM
+33,Aug-26,Chennai,Meta,8971652262,,Active,,2026-08-07,SUDHA DUETHEESH,sudhaduetheesh1@gmail.com,
+34,Aug-26,Chennai,Meta,9819590101,,Meeting Done,2026-08-09,2026-08-08,Madhan Mohan,g_madhan_mohan@yahoo.co.in,EC
+35,Aug-26,Bangalore,Meta,9632038210,,Meeting Scheduled,,2026-08-07,Gaurav,Bajaj.r.gaurav@gmail.com,EC
+36,Aug-26,Chennai,,9941004645,,Meeting Done,2026-08-09,2026-07-29,Joseph Errold Melvin,,EC
+37,Aug-26,Chennai,Meta,8754417107,,Meeting Done,2026-08-13,2026-08-07,Naveen,elovinpoulin@gmail.com,VM
+38,Aug-26,Bangalore,Meta,9026818841,,Meeting Done,2026-08-13,2026-08-10,Navneet Kumar Yadav,navneetyadav29@gmail.com,VM
+39,Aug-26,Bangalore,Meta,9620012553,,Meeting Postponed,2026-08-29,2026-08-09,Rahul,MUNNA.12356@GMAIL.Com,EC
+40,Aug-26,Chennai,FB Lead Ads,8778904521,,Meeting Postponed,2026-08-15,2026-08-09,Vigneshwar Jeyaraj,NA,EC
+41,Aug-26,Bangalore,Meta,9741637852,,Meeting Done,2026-08-14,2026-08-12,Khushboo Khandelia,khushi.khandelia@gmail.com,EC
+42,Aug-26,Chennai,,9840908372,,Meeting Done,2026-08-20,2026-08-10,Kulandaiananth G,kharshitha679@gmail.com,VM
+43,Aug-26,Bangalore,Meta,9164844300,,Dead Lead,,2026-08-09,Priyanka Bhatnagar,kpriyanka906b@gmail.com,
+44,Aug-26,Bangalore,Meta,7899458722,,Meeting Done,2026-08-14,2026-08-13,Payal Dey,payaldey4312@gmail.com,VM
+45,Aug-26,Bangalore,Meta,6360563942,,Meeting Done,2026-08-15,2026-08-11,Neema Chacko,neemachako@gmail.com,VM
+46,Aug-26,Chennai,Meta,7358641462,,Meeting Done,2026-08-15,2026-08-11,Kiridass Ragunathan,kiridassragunathan1294@gmail.com,EC
+47,Aug-26,Chennai,Meta,9810160413,,Dead Lead,,2026-08-11,Rachna Chhabra,rach.chhabra@gmail.com,
+48,Aug-26,Coimbatore,,9886497338,,Meeting Done,2026-09-24,2026-08-10,Sadheesh,sadheeshid@gmail.com,VM
+49,Aug-26,Chennai,Meta,9943341299,,Meeting Scheduled,,2026-08-12,Edward Joshua,cashin41187@gmail.com,EC
+50,Aug-26,Chennai,Meta,9884039222,,Active,,2026-07-28,Pramod Menon,pramodnmenon@gmail.com,SV
+51,Aug-26,Bangalore,Meta,7829996776,,Meeting Done,2026-08-15,2026-08-12,Sarmila Mallick,sharmilatm88@gmail.com,EC
+52,Aug-26,Bangalore,Meta,7058887306,,Meeting Done,2026-08-15,2026-08-13,Kalindi P,Hal@gmail.com,EC
+53,Aug-26,Bangalore,Meta,8892395691,,Meeting Scheduled,2026-08-16,2026-08-12,Ankit Raj,ankitrj8892@gmail.com,EC
+54,Aug-26,Bangalore,Meta,7777033859,,On Hold,,2026-08-07,Malvika Mishra,malvikap20@gmail.com,
+55,Aug-26,Bangalore,Meta,9447738511,,Dead Lead,,2026-08-13,Nithin TK,nithin.kvr@gmail.com,
+56,Aug-26,Chennai,,9952930376,,Meeting Postponed,2026-08-17,2026-08-13,Elumalai Subramani,elumalais607@gmail.com,EC
+57,Aug-26,Bangalore,Meta,8939385023,,Meeting Done,2026-08-15,2026-08-15,Mallikharjuna Ch,cmalli83@gmail.com,VM
+58,Aug-26,Bangalore,,9790912779,,Meeting Done,2026-08-16,2026-08-09,Dhone,psibars@gmail.com,VM
+59,Aug-26,Bangalore,Meta,8970917565,,Meeting Scheduled,2026-08-30,2026-08-12,Ashoka C D,ashok06.ec07@gmail.com,EC
+60,Aug-26,Bangalore,Meta,8197680727,,Meeting Done,2026-08-19,2026-08-18,Abinash,abinashnayak1@gmail.com,VM
+61,Aug-26,Chennai,Meta,7259464646,,Meeting Done,2026-08-20,2026-08-13,Allan Sebastian Divya Sharon,sharonsharon777@rediffmail.com,VM
+62,Aug-26,Chennai,Meta,9003112737,,Meeting Done,2026-08-15,2026-08-14,Ashok Narendiran,Ashok220792@gmail.com,EC
+63,Aug-26,Bangalore,Google,9844111956,,Meeting Done,2026-08-20,2026-08-13,Rajendra,,EC
+64,Aug-26,Chennai,Meta,8778425830,,Meeting Done,2026-08-23,2026-08-16,HUSSAIN SIDDIQUE,najaallied@yahoo.in,EC
+65,Aug-26,Bangalore,Meta,9654887893,,Dead Lead,,2026-08-16,Ashish Kushwaha,ashishsosa.74@gmail.com,
+66,Aug-26,Coimbatore,,9976091019,,Meeting Done,2026-08-23,2026-08-16,W Sunder,,EC
+67,Aug-26,Bangalore,,9663367442,,Meeting Done,2026-08-20,2026-08-16,Abhas Gupta,,VM
+68,Aug-26,Chennai,,9841388588,,Dead Lead,,2026-08-17,Manoj Kumar,,
+69,Aug-26,Bangalore,,9611920005,,Meeting Done,2026-08-21,2026-08-17,Vivek Bhat,,VM
+70,Aug-26,Chennai,,9989962515,,Active,,2026-08-18,Sai Krishna,,
+71,Aug-26,Chennai,,9176220733,,Meeting Done,2026-08-19,2026-08-18,Divya Pratha,,EC
+72,Aug-26,Bangalore,Meta,8093115866,,Meeting Done,2026-08-21,2026-08-10,Anwesha Padhy,anweshapadhy666@gmail.com,VM
+73,Aug-26,Bangalore,,9750585952,,Dead Lead,,2026-08-16,P Dhandapani,,
+74,Aug-26,Chennai,,9841930672,,Dead Lead,,2026-08-17,Hussain,,
+75,Aug-26,Coimbatore,Meta,9788882021,,Meeting Done,2026-08-29,2026-08-17,RK construction,ragubathi.sst@gmail.com,VM
+76,Aug-26,Bangalore,,9886047912,,On Hold,,2026-08-18,Latha,,
+77,Aug-26,Chennai,Meta,9600835302,,Meeting Done,,2026-08-19,Arunkumar,aarunkumar14@gmail.com,EC
+78,Aug-26,Coimbatore,FB Lead ads,9790270167,,Dead Lead,,2026-08-09,chandra Sekar,,
+79,Aug-26,Bangalore,Wati,9620806466,,Waiting for Floor Plan,,2026-08-02,Rafik,,
+80,Aug-26,Chennai,Meta,8056111685,,Meeting Scheduled,,2026-08-20,Hemalatha,hmonline987@gmail.com,VM
+81,Aug-26,Bangalore,Meta,9844688880,,Meeting Done,2026-08-23,2026-08-05,Smita Mohanty,s.samantray04@gmail.com,EC
+82,Aug-26,Chennai,Google,9941211122,,Meeting Done,2026-08-30,2026-08-14,Sowmya,Sowmyapas@yahoo.co.in,EC
+83,Aug-26,Chennai,Meta,8754570557,,Active,,2026-08-20,Sourav Chakraborty,sou9434@gmail.com,
+84,Aug-26,Bangalore,Meta,8667842998,,Meeting Done,2026-08-25,2026-08-23,Renuka,renujillu2421@gmail.com,VM
+85,Aug-26,Bangalore,Meta,9449472301,,Meeting Scheduled,2026-08-30,2026-08-21,Bhaktaraj Patil,patilbhaktaraj@gmail.com,EC
+86,Aug-26,Chennai,Meta,7010945310,,On Hold,,2026-08-22,Sumathy Thamilselvan,dhayalan.sumathy@gmail.com,
+87,Aug-26,Bangalore,Meta,9611579351,,Meeting Scheduled,2026-09-05,2026-08-22,Ambar,ambar.rizvi@gmail.com,EC
+88,Aug-26,Bangalore,Meta,8884066474,,Dead Lead,,2026-08-22,Nivedita,manojreddy.p1@gmail.com,
+89,Aug-26,Bangalore,Meta,9606287360,,Dead Lead,,2026-08-22,Raj R,naziblend@gmail.com,
+90,Aug-26,Bangalore,Google,9880302139,,Meeting Scheduled,2026-08-29,2026-08-22,Sushant Upadhya,sushanth.upadhyak@gmail.com,EC
+91,Aug-26,Bangalore,Meta,9739960936,,Meeting Scheduled,2026-08-29,2026-08-23,Soumya Jena,sam23.2007@gmail.com,VM
+92,Aug-26,Coimbatore,FB Lead Ads,9003033993,,Meeting Done - Jul MS,2026-09-08,2026-07-04,Arumugam S,aarututor@gmail.com,EC
+93,Aug-26,Coimbatore,Meta,8317492158,,Meeting Done,2026-08-23,2026-08-23,Chethan Sharma. P / Shilpasree,NA,EC
+94,Aug-26,Chennai,Meta,9444989343,,Meeting Done - Aug MS,2026-09-11,2026-08-22,Kumaresan J,kumaresan87@gmail.com,EC
+95,Aug-26,Chennai,FB Lead Ads,9840077587,,Meeting Done,2026-08-30,2026-08-09,Deepa,NA,EC
+96,Aug-26,Bangalore,Meta,8867787665,,Meeting Done,2026-08-27,2026-08-21,Viswa,chiduv6@gmail.com,EC
+97,Aug-26,Bangalore,Meta,9740619344,,Waiting for Floor Plan,,2026-08-23,Ramya K,ramyafairytail@gmail.com,EC
+98,Aug-26,Chennai,Wati,9841290759,,Active,,2026-08-23,A Karthik,NA,
+99,Aug-26,Coimbatore,Meta,9385506022,,Waiting for Floor Plan,,2026-08-24,Uma,lsenthilkumarhuf@gmail.com,
+100,Aug-26,Bangalore,Meta,8073438349,,Meeting Done,2026-08-30,2026-08-24,Pradeep,pbrangannavar2@gmail.com,VM
+101,Aug-26,Coimbatore,Meta,8680960472,,Meeting Done - Aug MS,2026-09-01,2026-08-25,Divyasri,Divyasriiyyappan@gmail.com,EC
+102,Aug-26,Bangalore,Organic,9591108108,,Waiting for Floor Plan,,2026-08-26,Vishal Vakil,vishvak28@gmail.com,
+103,Aug-26,Coimbatore,Meta,8903782910,,Dead Lead,,2026-08-25,Kailash Khandelwal,kailash33.kk@gmail.com,
+104,Aug-26,Bangalore,Meta,9900501000,,Waiting for Floor Plan,,2026-08-26,Ani,anipande09@rediffmail.com,
+105,Aug-26,Chennai,Meta,9789099627,,Dead Lead,2026-09-02,2026-08-26,Arun Kumar,arunecss@gmail.com,EC
+106,Aug-26,Bangalore,Meta,9742122212,,Meeting Scheduled,2026-08-30,2026-08-25,Sandhya,sandychill19@gmail.com,EC
+107,Aug-26,Chennai,Meta,9742030340,,Meeting Done,2026-08-29,2026-08-27,Prabakaran,prabakaran2689@gmail.com,VM
+108,Aug-26,Bangalore,Meta,9560091632,,Dead Lead,,2026-08-26,Karthik Ram,Mail.karthik.a.ram@gmail.com,
+109,Aug-26,Chennai,Meta,9500145134,,Meeting Done - Aug MS,2026-09-06,2026-08-27,Senthil,Yasàisenthil@gmail.com,VM
+110,Aug-26,Bangalore,Meta,9845917193,,Active,,2026-08-27,Suresh,sureshkumarn124@gmail.com,
+111,Aug-26,Chennai,Meta,9629304465,,Waiting for Floor Plan,,2026-08-27,Rakesh,rakesh.purusho@gmail.com,
+112,Aug-26,Bangalore,Meta,9916133965,,Meeting Done - Aug MS,2026-09-02,2026-08-28,Kanchana K,kanchanagemini1983@gmail.com,EC
+113,Aug-26,Bangalore,Meta,9980843158,,Dead Lead,,2026-08-28,Sonam,Sonammeher88@gmail.com,
+114,Aug-26,Chennai,Meta,9944828185,,Meeting Done,2026-08-30,2026-08-28,Pannir Selvam,selvambtech16@live.com,VM
+115,Aug-26,Coimbatore,Meta,7010938477,,Meeting Done - Aug MS,2026-10-27,2026-08-28,maheshwaran,maheshlionsdpm@gmil.com,EC
+116,Aug-26,Coimbatore,Organic,8110817317,,Meeting Done,2026-08-29,2026-08-28,Dineshkumar,Dini.kumar17@gmail.com,VM
+117,Aug-26,Chennai,Meta,9629478288,,Waiting for Floor Plan,,2026-08-28,Raman T,raman.msc@gmail.com,
+118,Aug-26,Bangalore,Meta,9961211788,,Waiting for Floor Plan,,2026-08-28,Shemi Subi,shemisubi.rodies@gmail.com,
+119,Aug-26,Bangalore,Meta,9980859181,,Waiting for Floor Plan,,2026-08-29,Geeta,Geetha.shree@gmail.com,
+120,Aug-26,Bangalore,Meta,8861461611,,On Hold,,2026-08-27,priyanka arora,priyankaarora6@gmail.com,
+121,Aug-26,Chennai,Meta,9908195000,,Meeting Done,2026-08-31,2026-08-29,Ramya,NA,EC
+122,Aug-26,Coimbatore,Meta,9789502559,,On Hold,,2026-08-25,Vijayalakshmi S,vijisshivani22@ymail.com,
+123,Aug-26,Chennai,Meta,9884094497,,Dead Lead,2026-09-03,2026-08-30,Valli Tanuj,vallitanuj31@gmail.com,EC
+124,Aug-26,Chennai,Meta,9148088331,,Meeting Done,2026-08-30,2026-08-29,Arun,Only4oder@gmail.com,VM
+125,Aug-26,Chennai,Meta,7010045481,,Meeting Done,2026-08-31,2026-08-30,Charu Kanuga,c.jain28@gmail.com,EC
+126,Aug-26,Coimbatore,Meta,9597509520,,Waiting for Floor Plan,,2026-08-30,Gowri,gowrignivas@gmail.com,
+127,Aug-26,Coimbatore,Meta,8939365231,,Waiting for Floor Plan,,2026-08-30,Premnath Rajan,prem.it05@gmail.com,
+128,Aug-26,Coimbatore,Meta,9994230430,,Meeting Done,2026-09-06,2026-08-31,Vijayakumar,mvijayakumarcbe@gmail.com,EC
+129,Aug-26,Bangalore,Meta,9845842962,,Dead Lead,,2026-08-31,Chandra M R,cmr.ioe@gmail.com,SV
+130,Aug-26,Chennai,Meta,9841931496,,Meeting Done - Aug MS,2026-10-02,2026-08-31,Sherlin Sam,spsherlinsam@gmail.com,VM
+131,Aug-26,Chennai,Meta,9698766662,,Dead lead,,2026-08-31,Shaeema,Shaeema458@gmail.com,
+132,Aug-26,Coimbatore,FB Lead Ads,9940600705,,Meeting Done,2026-08-29,,Kumar Rajan,,SV
+133,Sep-26,Coimbatore,Meta,8680960472,Aug-2026,Meeting Done - Aug MS,2026-09-01,2026-08-25,Divyasri,Divyasriiyyappan@gmail.com,EC
+134,Sep-26,Chennai,Meta,9789099627,Aug-2026,Dead Lead,2026-09-02,2026-08-26,Arun Kumar,arunecss@gmail.com,EC
+135,Sep-26,Bangalore,Meta,9916133965,Aug-2026,Meeting Done - Aug MS,2026-09-02,2026-08-28,kanchana,kanchanagemini1983@gmail.com,EC
+136,Sep-26,Chennai,Meta,9884094497,Aug-2026,Dead Lead,2026-09-03,2026-08-30,Valli Tanuj,vallitanuj31@gmail.com,EC
+137,Sep-26,Chennai,Meta,9500145134,Aug-2026,Meeting Done - Aug MS,2026-09-06,2026-08-27,Senthil,Yasàisenthil@gmail.com,VM
+138,Sep-26,Chennai,FB Lead Ads,9176552625,Jul-2026,Meeting Done - Jul MS,2026-09-09,2026-07-03,Poornima,poornimavel24@gmail.com,SV
+139,Sep-26,Coimbatore,FB Lead Ads,9003033993,Aug-2026,Meeting Done - Jul MS,2026-09-08,2026-07-04,Arumugam S,aarututor@gmail.com,EC
+140,Sep-26,Chennai,Meta,9444989343,Sep-2026,Meeting Done - Aug MS,2026-09-11,2026-08-22,Kumaresan J,kumaresan87@gmail.com,EC
+141,Sep-26,Chennai,Meta,7299006269,Apr-2026,Meeting Done,2026-09-13,2026-04-11,Sindhu vijay,sindhu.v1983@yahoo.com,EC
+142,Sep-26,Coimbatore,Meta,9886497338,Aug-2026,Meeting Done,2026-09-24,2026-08-10,Sadheesh,sadheeshid@gmail.com,VM
+143,Sep-26,Coimbatore,FB Lead Ads,9843186116,Jul-2026,Meeting Done - Jul MS,2026-09-26,2026-07-05,MANIMEKHALLAI Ramasubbu,r_s_manimekhallai@yahoo.co.um,EC
+144,Sep-26,Chennai,Google,8220190361,Sep-2026,Meeting Done,2026-09-02,2026-09-01,Bhagya s,bhag.k28@gmail.com,VM
+145,Sep-26,Bangalore,Meta,9790234056,Sep-2026,Dead Lead,,2026-08-31,RAJMOHAN,rmlifecare26@gmail.com,
+146,Sep-26,Bangalore,Meta,6309616716,Sep-2026,Meeting Done,2026-09-05,2026-08-31,Shaik sameer,samirshaik421@gmail.com,EC
+147,Sep-26,Chennai,Meta,7299099229,Sep-2026,Dead Lead,,2026-09-01,Srividhya K,vidhus2011@gmail.com,
+148,Sep-26,Bangalore,Meta,8019908199,Sep-2026,Meeting Done,2026-09-05,2026-09-01,Bharath K,Bharath.k9023@gmail.com,EC
+149,Sep-26,Coimbatore,Meta,9994230430,Sep-2026,Meeting Done,2026-09-06,2026-08-31,Vijayakumar,mvijayakumarcbe@gmail.com,EC
+150,Sep-26,Chennai,Organic,7338896869,Sep-2026,On Hold,,2026-09-02,Esa Mohiadeen,,
+151,Sep-26,Chennai,Organic,8428288885,Sep-2026,Active,,2026-09-03,Pachaiyappan Pichaikaran,pgreendaddy@gmail.com,
+152,Sep-26,Coimbatore,Meta,9894068793,Sep-2026,Meeting Done,2026-09-06,2026-09-02,Kumaravel Kumaravel,akilnagalagam@gmail.com,EC
+153,Sep-26,Bangalore,Organic,9941857557,Sep-2026,Meeting Done,2026-09-13,2026-09-02,Bala Keerthana,keerthikumar96@gmail.com,EC
+154,Sep-26,Bangalore,Meta,9916227228,Sep-2026,Active,,2026-08-31,Varun,varunshroff@hotmail.com,
+155,Sep-26,Coimbatore,Meta,9385392182,Sep-2026,Meeting Done,2026-09-04,2026-09-03,Subha,subha.sundaramoorthi@gmail.com,EC
+156,Sep-26,Chennai,Organic,8870189349,Sep-2026,Meeting Done,2026-09-03,2026-09-03,Harini R,harini_nivi@yahoo.com,VM
+157,Sep-26,Bangalore,Meta,7204312088,Sep-2026,Meeting Done,2026-09-29,2026-09-01,Maria Jyothi,mariajyothi2388@gmail.com,VM
+158,Sep-26,Coimbatore,Meta,9843020990 / 8610007284,Sep-2026,Meeting Done,2026-09-03,2026-09-03,Dhanapal,anudhanapal68@gmail.com,EC
+159,Sep-26,Coimbatore,Meta,9994017133,Sep-2026,Active,,2026-09-02,Deepa Kasi,jillanu@gmail.com,
+160,Sep-26,Chennai,Meta,9962290572,Sep-2026,Active,,2026-09-02,Thamilmani Mohanraj,tamilmanimohanraj@gmail.com,
+161,Sep-26,Bangalore,Meta,8310891801,Sep-2026,Active,,2026-09-03,Ritu M,rituvarghese11@gmail.com,
+162,Sep-26,Bangalore,Meta,7200795199,Sep-2026,Meeting Done,2026-09-05,2026-09-04,Swati Patankar,swatibeedikar@gmailm.com,EC
+163,Sep-26,Coimbatore,Meta,9566131025,Sep-2026,Dead Lead,,2026-09-04,Uma Shanmugam,,
+164,Sep-26,Chennai,Meta,9043618561,Sep-2026,Meeting Done,2026-09-06,2026-09-04,Nelson,adilipbe@gmail.com,EC
+165,Sep-26,Chennai,Meta,8778644896,Sep-2026,Meeting Scheduled,,2026-09-04,MANIARASAN,arasuseran16@gmail.com,
+166,Sep-26,Coimbatore,Meta,6381577002,Sep-2026,Meeting Done,2026-09-13,2026-09-04,Indumathi,NA,EC
+167,Sep-26,Bangalore,Meta,9845510968,Sep-2026,Meeting Postponed,2026-09-19,2026-09-04,Sharmila m,sharmila1mahesh@gmail.com,EC
+168,Sep-26,Chennai,Google,9843093660,Sep-2026,Meeting Done,2026-09-05,2026-09-05,Rameshkannan G,rameshkannancadcam@gmail.com,EC
+169,Sep-26,Coimbatore,Meta,9942278137,Sep-2026,Dead Lead,,2026-09-05,Raju Panjavarnam,,
+170,Sep-26,Chennai,Meta,9790305005,Sep-2026,Active,,2026-09-05,Madhankumar,Madhan214@gmail.com,
+171,Sep-26,Bangalore,Meta,9986543004,Sep-2026,On Hold,,2026-09-05,Anil Kumar,Anil.4mi@gmail.com,
+172,Sep-26,Chennai,Meta,9094235837,Sep-2026,Meeting Done,2026-09-06,2026-09-05,Raigon Johnson,raigon.johnson@gmail.com,EC
+173,Sep-26,Bangalore,Meta,9844485509,Sep-2026,On Hold,,2026-09-05,Balaji,balnaa@yahoo.com,
+174,Sep-26,Coimbatore,Meta,8870473824,Sep-2026,Meeting Done - Sep MS,2026-11-01,2026-09-06,Sangeetha,sangeethalicplanners@gmail.com,VM
+175,Sep-26,Chennai,Meta,9840251611,Sep-2026,Meeting Done,2026-09-06,2026-09-06,Murtuza,Murtuza53@rediffmail.com,EC
+176,Sep-26,Chennai,Meta,8925346263,Sep-2026,Dead Lead,,2026-09-05,Ramesh Gangiyan,mgramesh.apk@gmail.com,
+177,Sep-26,Bangalore,Meta,9741777448,Sep-2026,Dead Lead,2026-09-12,2026-09-06,Manisha,manisha.kakati2010@gmail.com,EC
+178,Sep-26,Bangalore,Meta,9742893074,Sep-2026,Dead Lead,,2026-09-06,Rani,Vatikala.reddy@gmail.com,
+179,Sep-26,Chennai,Google,9884114012,Sep-2026,Dead Lead,,2026-09-06,Manoj Kumar,,
+180,Sep-26,Chennai,Meta,9444067934,Sep-2026,Dead Lead,,2026-09-06,Muthukumar Kirthivasan,,
+181,Sep-26,Bangalore,Meta,9742322250,Sep-2026,Dead Lead,,2026-09-07,Pallavi Kashyap,pallavikashyap1124@gmail.com,
+182,Sep-26,Bangalore,Meta,6361294741,Sep-2026,On Hold,,2026-09-07,Abhishek Rai,abhishekrai92@yahoo.com,
+183,Sep-26,Bangalore,Meta,9880291295,Sep-2026,Meeting Postponed,2026-09-21,2026-09-07,Raghavendra R,raghavendra.rgh@gmail.com,EC
+184,Sep-26,Bangalore,Meta,9632185606,Sep-2026,On Hold,2026-09-13,2026-08-30,Santhosh Soma,santhosh_som@rediffmail.com,EC
+185,Sep-26,Coimbatore,Organic,7010559714,Sep-2026,Dead Lead,,2026-09-07,Anish,Anish.artpreneur@gmail.com,
+186,Sep-26,Bangalore,Meta,9036281151,Sep-2026,Meeting Done,2026-09-27,2026-09-08,Satish Kumar,satishkumarsr7915@gmail.com,EC
+187,Sep-26,Coimbatore,Meta,9345727284,Sep-2026,Active,,2026-09-07,Sarath,sarath468@gmail.com,
+188,Sep-26,Coimbatore,Meta,7708567387,Sep-2026,On Hold,,2026-09-08,Jayasree mohankumar,jayasreeravidec2@gmail.com,
+189,Sep-26,Coimbatore,Meta,9443803633,Sep-2026,Meeting Done,2026-09-10,2026-09-08,Sindhu srinivasan,prsindhu14@yahoo.com,EC
+190,Sep-26,Chennai,Meta,9739425753,Sep-2026,Meeting Done - Sep MS,2026-10-11,2026-09-09,Vinotha T,vinotha5369@gmail.com,EC
+191,Sep-26,Coimbatore,Meta,9843572475,Sep-2026,Meeting Done,2026-09-10,2026-09-09,Vanitha Periasamy,vanithanandagopal28@gmail.com,VM
+192,Sep-26,Coimbatore,Meta,6369188771,Sep-2026,Dead Lead,,2026-09-09,Ningaraju,,
+193,Sep-26,Bangalore,Meta,7259906055,Sep-2026,Meeting Done,2026-09-13,2026-09-09,Manoj,Tkmanu3193@gmail.com,EC
+194,Sep-26,Bangalore,Meta,9632820123,Sep-2026,On Hold,,2026-09-09,Shruthi Mahesh U,,
+195,Sep-26,Bangalore,Meta,7411408440,Sep-2026,Dead Lead,2026-09-10,2026-09-08,Ajith Pravin Dhas,,VM
+196,Sep-26,Bangalore,Meta,9620712233,Sep-2026,Meeting Done,2026-09-15,2026-09-10,Rupa,rupathara.gs@gmail.com,VM
+197,Sep-26,Bangalore,Google,9861032315,Sep-2026,Waiting for Floor Plan,,2026-09-10,Dibya singha,dibyasinghasons@gmail.com,
+198,Sep-26,Coimbatore,Meta,9843292716,Sep-2026,Dead Lead,2026-09-13,2026-09-10,Rakesh jaiswal,rkjcbe@gmail.com,
+199,Sep-26,Coimbatore,Meta,9976569666,Sep-2026,Active,,2026-09-10,Eswaramoorthy,Sornamagro@gmail.com,
+200,Sep-26,Coimbatore,Meta,9362214412,Sep-2026,Dead Lead,,2026-09-09,Vadevel SP,spvel59@gmail.com,
+201,Sep-26,Bangalore,Meta,7406634709,Sep-2026,Meeting Done,2026-09-12,2026-09-10,Rakshit gadgi,rakgadgi@gmail.com,EC
+202,Sep-26,Bangalore,Meta,8147826932,Sep-2026,Meeting Done,2026-09-13,2026-09-11,Murali,kmurali.prof@gmail.com,EC
+203,Sep-26,Coimbatore,Meta,9629911011,Sep-2026,Meeting Done,2026-09-17,2026-09-11,Gowtham raj,jbhyuga@gmail.com,VM
+204,Sep-26,Bangalore,Meta,9620336826,Sep-2026,Meeting Done,2026-09-19,2026-09-11,Rohini A M,rohiniam688@gmail.com,EC
+205,Sep-26,Chennai,Meta,9884335323,Sep-2026,Active,,2026-09-11,Mahesh Magi,s.indiramahesh@gmail.com,
+206,Sep-26,Chennai,Meta,9841726287,Sep-2026,Meeting Done,2026-09-19,2026-09-11,Ganeshkumar,mahadevan555@gmail.com,VM
+207,Sep-26,Chennai,Organic,9676410949,Sep-2026,Meeting Done,2026-09-13,2026-09-11,Echuri Bhuvaneswari,echuri.bhuvana@gmail.com,VM
+208,Sep-26,Bangalore,Meta,9148047677,Sep-2026,Dead Lead,,2026-09-12,Prapulla Kr,prapullakramesh@gmail.com,
+209,Sep-26,Coimbatore,Meta,9843027591,Sep-2026,On Hold,,2026-09-07,Padma Sankar,padmasankar71@gmail.com,
+210,Sep-26,Chennai,Meta,7598484918,Sep-2026,On Hold,,2026-09-12,Bhavani Amuthan,,
+211,Sep-26,Bangalore,Meta,9590547800,Sep-2026,Waiting for Floor Plan,,2026-09-11,Ankur Khare,ankur.khare111@gmail.com,
+212,Sep-26,Bangalore,Meta,7406225577,Sep-2026,On Hold,,2026-09-14,Nakul,Nakulgupta123@yahoo.com,
+213,Sep-26,Chennai,Meta,9841088744,Sep-2026,Dead Lead,,2026-09-14,Janaki Barath Kumar,janoo.2812@gmail.com,
+214,Sep-26,Coimbatore,Meta,9980079777,Sep-2026,On Hold,,2026-09-14,Jayesh Babu,jayeshbabu1977@gmail.com,
+215,Sep-26,Bangalore,Meta,8920828585,Sep-2026,Dead Lead,,2026-09-13,Karun Kumar,karunkumar02626@gmail.com,
+216,Sep-26,Chennai,Google,8870107325,Sep-2026,Meeting Scheduled,2026-09-25,2026-09-13,Sutharsan Sasikumar,sutharsansasikumar01@gmail.com,
+217,Sep-26,Bangalore,Meta,7765049398,Sep-2026,Meeting Done,2026-09-19,2026-09-11,Rishabh Rajvant,r.rajvant352@gmail.com,EC
+218,Sep-26,Bangalore,Meta,8095169122,Sep-2026,Meeting Done,2026-09-23,2026-09-14,Susan Jinson,geolsusan@gmail.com,EC
+219,Sep-26,Coimbatore,Meta,9488548844,Sep-2026,Dead Lead,,2026-09-15,Ganesan Muthaiyan,ganesan.nsp@gmail.com,
+220,Sep-26,Chennai,Meta,9962674448,Sep-2026,Meeting Done,2026-09-17,2026-09-15,G Srinivasan,srinivasang66@gmail.com,EC
+221,Sep-26,Chennai,Meta,8940230569,Sep-2026,Active,,2026-09-15,Karthik,sugumaran2451988@gmail.com,
+222,Sep-26,Bangalore,Meta,9600035644,Sep-2026,Meeting Done,2026-09-19,2026-09-14,Brighu,brighu88@yahoo.co.in,EC
+223,Sep-26,Bangalore,Meta,7975450544,Sep-2026,Dead Lead,,2026-09-16,Rubi,dellightfulescape@gmail.com,
+224,Sep-26,Bangalore,Meta,9004050506,Sep-2026,Meeting Done,2026-09-16,2026-09-15,Prasad Kayal,pd_kayal@yahoo.co.in,VM
+225,Sep-26,Bangalore,Meta,9886158000,Sep-2026,Meeting Scheduled,2026-09-29,2026-09-16,Raj Singh,tyrecentre@gmail.com,EC
+226,Sep-26,Bangalore,Meta,9845087750,Sep-2026,Dead Lead,2026-09-21,2026-09-16,Raghunandan,raghukarpoor@yahoo.com,EC
+227,Sep-26,Chennai,Meta,9840113220,Sep-2026,Active,,2026-09-10,Rajesh,rrajesh06@rediffmail.com,
+228,Sep-26,Chennai,Meta,9566846687,Sep-2026,Active,,2026-09-16,Dhivya,divibiotech91@gmail.com,
+229,Sep-26,Chennai,Meta,9952410112,Sep-2026,Meeting Done,2026-09-21,2026-09-17,ANU M,anumurugesan77@gmail.com,VM
+230,Sep-26,Bangalore,Meta,9873485400,Sep-2026,Meeting Done,2026-09-13,2026-09-17,Neha,Nehamalhan89@gmail.com,EC
+231,Sep-26,Bangalore,Google,9464000172,Sep-2026,Meeting Done,2026-09-18,2026-09-16,Baldeep Kaur,baldeep.bharge65@gmail.com,EC
+232,Sep-26,Chennai,Meta,9566000619,Sep-2026,Active,,2026-09-18,M Vasudevan,vasumame@gmail.com,
+233,Sep-26,Chennai,Meta,9840014577,Sep-2026,Active,,2026-09-17,ABDUL SHAHID,mdshahid98400@gmail.com,
+234,Sep-26,Bangalore,Meta,7838414017,Sep-2026,Meeting Done,2026-09-19,2026-09-07,Sutapa,Sutapashop@gmail.com,EC
+235,Sep-26,Bangalore,Meta,8660848768,Sep-2026,Meeting Done,2026-09-27,2026-09-19,Mohan,emnair73@yahoo.com,EC
+236,Sep-26,Bangalore,Meta,9740247472,Sep-2026,On Hold,,2026-09-12,Revathi SR,revathi.vasundhara@gmail.com,
+237,Sep-26,Bangalore,Meta,9945188829,Sep-2026,Dead Lead,,2026-09-15,Ganesh Manikanteswar,pragathiganesh82@gmail.com,
+238,Sep-26,Chennai,Meta,9962077700,Sep-2026,Meeting Scheduled,,2026-09-19,Kalpana kumar,mail2kare@gmail.com,
+239,Sep-26,Coimbatore,Meta,9884927949,Sep-2026,Active,,2026-09-19,Prabhu Vijayarangam,prabhuvelur@gmail.com,
+240,Sep-26,Bangalore,Meta,9844934400,Sep-2026,Meeting Done,2026-09-20,2026-09-19,Vineesh Garg,reachme.vineesh@gmail.com,VM
+241,Sep-26,Chennai,Meta,8939267679,Sep-2026,Active,,2026-09-20,Mohamed sulaiman ali Sulaiman,royalvetpharmacy@gmail.com,
+242,Sep-26,Chennai,Meta,9962636465,Sep-2026,Meeting Done - Sep MS,2026-10-03,2026-09-20,Elavarasan Sokku,elavarasan2015@gmail.com,VM
+243,Sep-26,Coimbatore,Meta,9597555553,Sep-2026,Meeting Done,2026-09-22,2026-09-21,Tamilarasan,tamilarasantg@gmail.com,EC
+244,Sep-26,Coimbatore,Meta,9894748077,Sep-2026,Meeting Done - Sep MS,2026-10-04,2026-09-20,Anitha Nandakumar,anupreneka@gmail.com,EC
+245,Sep-26,Bangalore,Inbound,9557079793,Sep-2026,Meeting Done,2026-09-24,2026-09-21,Sushma,NA,VM
+246,Sep-26,Chennai,Meta,9551706987,Sep-2026,Dead Lead,,2026-09-21,saravanakumar Kumar,saravanak596@gmail.com,
+247,Sep-26,Bangalore,Meta,7978250868,Sep-2026,Dead Lead,,2026-09-22,Sushree Ananya,sushreeananya06@gmail.com,
+248,Sep-26,Coimbatore,Meta,8754506001,Sep-2026,On Hold,,2026-09-22,Anandhichandrasekar,,
+249,Sep-26,Bangalore,Meta,9985307693,Sep-2026,Active,,2026-09-22,Amrita,amrita.sp007@gmail.com,
+250,Sep-26,Coimbatore,Meta,8072481372,Sep-2026,Meeting Done,2026-10-28,2026-09-20,Ajai Palanisamy,ajayronaldino56@gmail.com,VM
+251,Sep-26,Chennai,Meta,8056197661,Sep-2026,Meeting Done,2026-09-23,2026-09-22,Prasanna S,samprasanna354@gmail.com,EC
+252,Sep-26,Chennai,Meta,9900051604,Sep-2026,Meeting Done,2026-09-27,2026-09-24,Aniruddha Dutta,writetoaniruddha@gmail.com,VM
+253,Sep-26,Bangalore,Google,9738366932,Sep-2026,On Hold,,2026-09-22,Suresha KR,sureshrevanna@gmail.com,
+254,Sep-26,Chennai,Meta,8148121818,Sep-2026,Waiting for Floor Plan,,2026-09-21,Hemanth Kumar,heman8218@gmail.com,
+255,Sep-26,Bangalore,Meta,7799458104,Sep-2026,Waiting for Floor Plan,,2026-09-17,Sachit Kumar,Sachit.kapoor87@gmail.com,
+256,Sep-26,Chennai,Meta,9739059075,Sep-2026,Active,,2026-09-23,Hepsiba Bala,hepsi.hhf@gmail.com,
+257,Sep-26,Chennai,Meta,9841906266,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-24,Ramola Krishnaraj,,VM
+258,Sep-26,Chennai,Inbound,8056122279,Sep-2026,Active,,2026-09-24,Padmanabhan,,
+259,Sep-26,Chennai,Organic,9942198838,Sep-2026,Active,,2026-09-24,DHIVYA MURALI,,
+260,Sep-26,Chennai,Meta,9789483051,Sep-2026,Meeting Done,2026-09-26,2026-09-24,Anuradha Ravi,anuradharavi11@gmail.com,EC
+261,Sep-26,Bangalore,Meta,9972104026,Sep-2026,Meeting Done,2026-09-27,2026-09-24,Shobhit,shobhitsrivastava10@gmail.com,VM
+262,Sep-26,Bangalore,Meta,8150011121,Sep-2026,On Hold,,2026-09-25,Joju Mohan,,
+263,Sep-26,Bangalore,Meta,9871468591,Sep-2026,Meeting Done,2026-09-30,2026-09-24,Swapnil,swapnil.m.shrivastava@gmail.com,VM
+264,Sep-26,Chennai,Meta,9994951641,Sep-2026,Waiting for Floor Plan,,2026-09-25,Seema Agrawal,,
+265,Sep-26,Coimbatore,Inbound,8300951451,Sep-2026,Dead Lead,,2026-09-25,Nandhini,,
+266,Sep-26,Bangalore,Meta,9900095140,Sep-2026,Waiting for Floor Plan,2026-09-26,2026-09-25,Shalini,,EC
+267,Sep-26,Coimbatore,Meta,9980730418,Sep-2026,Meeting Done,2026-09-26,2026-09-26,Ram Kumar Krishnamurthy,ramkklal@gmail.com,EC
+268,Sep-26,Coimbatore,Meta,9442600566,Sep-2026,Meeting Done,2026-09-27,2026-09-26,Kumar vv,kumarkrishnacorp@gmail.com,EC
+269,Sep-26,Bangalore,Meta,9986431299,Sep-2026,Active,,2026-09-27,Yeshwanth,nyeshwanth449@gmail.com,
+270,Sep-26,Coimbatore,Meta,9843110455,Sep-2026,Active,2026-09-27,2026-09-27,K senthilnathan,d.senchu@gmail.com,EC
+271,Sep-26,Chennai,Meta,9500687444,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-27,Selvam,Selvamraju007@gmail.com,VM
+272,Sep-26,Bangalore,BAP,9845247023,Sep-2026,Meeting Done,2026-09-20,2026-09-13,L Sahaya Jude,lsahayajude@gmail.com,VM
+273,Sep-26,Bangalore,Toll Free,8883888756,Sep-2026,Meeting Done,2026-09-20,2026-09-21,Saythya Prakash,sathyaprakash7727@gmail.com,EC
+274,Sep-26,Coimbatore,Meta,9940117593,Sep-2026,Dead Lead,,2026-09-21,RAMU Manickam,dynaramu@yahoo.com,
+275,Sep-26,Bangalore,Meta,9940393565,Sep-2026,Meeting Done - Sep MS,2026-10-01,2026-09-23,suresh kumar,sures1049@gmail.com,VM
+276,Sep-26,Chennai,Meta,7401111176,Sep-2026,Meeting Done - Sep MS,2026-10-04,2026-09-26,Gopinath Rajendran,gopinath.be2013@gmail.com,VM
+277,Sep-26,Chennai,Meta,7010939347,Sep-2026,Active,,2026-09-27,Thameemul Ansari,,
+278,Sep-26,Chennai,Meta,9791341514,Sep-2026,Active,,2026-09-28,Priyadarshini Rajamani,drangelin2003@gmail.com,
+279,Sep-26,Bangalore,Meta,9986195357,Sep-2026,Dead Lead,,2026-09-27,Manjula,manjulamakarandam@gmail.com,
+280,Sep-26,Coimbatore,Meta,7402645000,Sep-2026,On Hold,,2026-09-27,Yogeahwaran,yowismart@gmail.com,
+281,Sep-26,Coimbatore,Meta,9952388361,Sep-2026,Dead Lead,,2026-09-28,P RAMESH,omsriganapathyramesh@gmail.com,
+282,Sep-26,Bangalore,Meta,9742777666,Sep-2026,Meeting Done,2026-10-25,2026-09-28,Kalyan,replybakk@gmail.com,EC
+283,Sep-26,Chennai,Meta,7550092872,Sep-2026,Dead Lead,,2026-09-28,Anupama,Gopalakrishnananupama9@gmail.com,
+284,Sep-26,Coimbatore,Meta,9865228909,Sep-2026,Active,,2026-09-27,Thangaraj Nanjappan,thanagaraj8909@gmail.com,
+285,Sep-26,Bangalore,Meta,9742863389,Sep-2026,Dead Lead,,2026-09-29,Virendra sahu,Virendra_sahu@outlook.com,
+286,Sep-26,Bangalore,Meta,8508761766,Sep-2026,Dead Lead,,2026-09-28,Akila Kamal,akilakamal898@gmail.com,
+287,Sep-26,Chennai,Meta,9884330993,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-29,Rakesh Hamsabalan,hrakeshmail@gmail.com,EC
+288,Sep-26,Chennai,Organic,9655910094,Sep-2026,Active,,2026-09-29,Arunkumar,arunverison12@gmail.com,
+289,Sep-26,Bangalore,Meta,8123614070,Sep-2026,Dead Lead,,2026-09-29,Nilanjan,nmutra60@yahoo.com,
+290,Sep-26,Coimbatore,Meta,9843145431,Sep-2026,Waiting for Floor Plan,,2026-09-30,Lakshmanan Shanmugam,,
+291,Sep-26,Chennai,Meta,8344508565,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-29,Madhan raj M,,EC
+292,Oct-26,Bangalore,Facebook,9945620999,Oct-2026,Dead Lead,,2026-05-25,Dr Somashekar,,
+293,Oct-26,Chennai,FB Lead Ads,9840744310,Jun-2026,Meeting Done,2026-10-02,2026-06-13,Vijay Krishnan,vijayrkris@gmail.com,SV
+294,Oct-26,Coimbatore,FB Lead Ads,9942893942,Jun-2026,Meeting Done - Sep MS,2026-09-24,2026-06-29,padmavathi,srilayasp2003@gmail.com,SV
+295,Oct-26,Chennai,Organic,9626932344,Aug-2026,Meeting Done - Aug MS,2026-10-04,2026-08-04,Manoj Babu K,babu.manoj.k@gmail.com,EC
+296,Oct-26,Coimbatore,Meta,7010938477,Aug-2026,Meeting Done - Aug MS,2026-10-27,2026-08-28,maheshwaran,maheshlionsdpm@gmil.com,EC
+297,Oct-26,Chennai,Meta,9841931496,Aug-2026,Meeting Done - Aug MS,2026-10-02,2026-08-31,Sherlin Sam,spsherlinsam@gmail.com,VM
+298,Oct-26,Chennai,Meta,9500110790,Oct-2026,Active,,2026-08-31,v k Arivazhagan,arivu403@gmail.com,
+299,Oct-26,Chennai,Meta,9962636465,Sep-2026,Meeting Done - Sep MS,2026-10-03,2026-09-20,Elavarasan Sokku,elavarasan2015@gmail.com,VM
+300,Oct-26,Coimbatore,Meta,9894748077,Sep-2026,Meeting Done - Sep MS,2026-10-04,2026-09-20,Anitha Nandakumar,anupreneka@gmail.com,EC
+301,Oct-26,Coimbatore,Meta,8072481372,Sep-2026,Meeting Done,2026-10-28,2026-09-20,Ajai Palanisamy,ajayronaldino56@gmail.com,VM
+302,Oct-26,Bangalore,Meta,9940393565,Sep-2026,Meeting Done - Sep MS,2026-10-01,2026-09-23,suresh kumar,sures1049@gmail.com,VM
+303,Oct-26,Chennai,Meta,8778905304,Oct-2026,Meeting Done,2026-10-08,2026-09-23,ARS Ars,arsathish@southernallianz.com,SV
+304,Oct-26,Bangalore,Meta,9380230098,Oct-2026,Meeting Done,2026-10-18,2026-09-23,Shivani,shivaniranabhasin@gmail.com,VM
+305,Oct-26,Chennai,Meta,9841906266,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-24,Ramola Krishnaraj,ramolaak@gmail.com,VM
+306,Oct-26,Chennai,Organic,9942198838,Sep-2026,Active,,2026-09-24,DHIVYA MURALI,divinavu09@gmail.com,
+307,Oct-26,Chennai,Meta,7401111176,Sep-2026,Meeting Done - Sep MS,2026-10-04,2026-09-26,Gopinath Rajendran,gopinath.be2013@gmail.com,VM
+308,Oct-26,Chennai,Meta,9500687444,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-27,Selvam,Selvamraju007@gmail.com,VM
+309,Oct-26,Bangalore,Meta,9742777666,Sep-2026,Meeting Done,2026-10-25,2026-09-28,Kalyan,replybakk@gmail.com,EC
+310,Oct-26,Chennai,Meta,8344508565,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-29,Madhan raj M,madhanraj.ukt@gmail.com,EC
+311,Oct-26,Chennai,Meta,9884330993,Sep-2026,Meeting Done - Sep MS,2026-10-02,2026-09-29,Rakesh Hamsabalan,hrakeshmail@gmail.com,EC
+312,Oct-26,Coimbatore,Meta,9790889996,Oct-2026,Dead Lead,,2026-09-30,Muthusamy Rajasekar,rajasekar87m@gmail.com,
+313,Oct-26,Bangalore,Meta,9739049212,Oct-2026,Meeting Done,2026-10-26,2026-10-01,Pratibha Shukla,germandpsbe@gmail.com,VM
+314,Oct-26,Bangalore,Meta,9900934211,Oct-2026,On Hold,,2026-10-01,Varun Anuvarath,,
+315,Oct-26,Bangalore,Meta,9841930038,Oct-2026,Dead Lead,,2026-10-01,Balaji Uttathur,balajiuttathur@gmail.com,
+316,Oct-26,Bangalore,Meta,9845306341,Oct-2026,Meeting Done,2026-10-03,2026-10-02,Vishnu,Varavoovishnu@yahoo.com,EC
+317,Oct-26,Coimbatore,Meta,9150478267,Oct-2026,Meeting Done,2026-10-02,2026-10-02,Sankarsomu Sankar,sankarsomu88@gmail.com,VM
+318,Oct-26,Coimbatore,Meta,9003674143,Oct-2026,Dead Lead,,2026-10-02,Nabeel,nabeelahmed101997@gmail.com,
+319,Oct-26,Coimbatore,Meta,7708998869,Oct-2026,Dead Lead,,2026-10-02,Moulee,ggmoulee@gmail.com,
+320,Oct-26,Bangalore,Meta,9902383453,Oct-2026,Dead Lead,,2026-10-02,CA Shankar,shankarsnilogal@gmail.com,
+321,Oct-26,Chennai,Meta,8754876318,Oct-2026,Meeting Done,2026-10-12,2026-10-02,Gopi,gopi.athinarayanan@gmail.com,VM
+322,Oct-26,Bangalore,Meta,9566315784,Oct-2026,Dead Lead,,2026-10-03,Victor MK,mkanisius57@gmail.com,
+323,Oct-26,Bangalore,Meta,9008699791,Oct-2026,Meeting Done,2026-10-03,2026-10-03,Aishwarya babu,Aishu.dysha@gmail.com,EC
+324,Oct-26,Bangalore,Meta,9845517183,Oct-2026,Dead Lead,,2026-10-03,Badari Prasad,whydoyouneedemail@gmail.com,
+325,Oct-26,Coimbatore,Meta,9626660101,Oct-2026,Dead Lead,,2026-10-03,Venkatesh R,venkatesh.livelife@gmail.com,
+326,Oct-26,Chennai,Meta,8939618439,Oct-2026,Dead Lead,,2026-10-03,Helina,,
+327,Oct-26,Chennai,Meta,9840499210,Oct-2026,Meeting Incomplete,2026-10-09,2026-10-03,Divya R,maildivyaraghu@gmail.com,
+328,Oct-26,Chennai,Meta,7904037088,Oct-2026,Meeting Done,2026-10-07,2026-10-04,Vidhya V,vidhya2982@gmail.com,EC
+329,Oct-26,Chennai,Meta,9840297546,Oct-2026,Dead Lead,,2026-10-04,Manoj Kumar,smk16682@gmail.com,
+330,Oct-26,Chennai,Meta,8973317823,Oct-2026,Meeting Done,2026-10-24,2026-10-04,mohan rangan,rangangmohan@gmail.com,EC
+331,Oct-26,Bangalore,Meta,9535644656,Oct-2026,Meeting Done,2026-10-10,2026-10-04,Siva Krishna Reddy,sivakrishna306@gmail.com,EC
+332,Oct-26,Bangalore,Meta,8130696805,Oct-2026,Meeting Done,2026-10-06,2026-10-04,Sandeep,skm2305@gmail.com,VM
+333,Oct-26,Chennai,Meta,9841086641,Oct-2026,Meeting Done,2026-10-21,2026-10-04,Revathi Sudhakar,revathilinhaiah@yahoo.co.in,VM
+334,Oct-26,Bangalore,Meta,8123497921,Oct-2026,Dead Lead,2026-10-25,2026-10-05,Megha Badad,meghasb.vlsi@gmail.com,
+335,Oct-26,Coimbatore,Meta,8870827969,Oct-2026,Meeting Done,2026-10-10,2026-10-05,Ram Kumar,srk94437@gmail.com,VM
+336,Oct-26,Bangalore,Toll-free,8056441562,Oct-2026,Meeting Done,2026-10-03,2026-10-05,Aruna,8056441562@gmail.com,EC
+337,Oct-26,Bangalore,Google,9711050925,Oct-2026,Meeting Done,2026-10-08,2026-10-05,Suraj Gupta,surajduck44@gmail.com,EC
+338,Oct-26,Chennai,Meta,9600090064,Oct-2026,Meeting Done,2026-10-10,2026-10-06,Jayanth,Jayanth.Sundaram@gmail.com,EC
+339,Oct-26,Bangalore,Meta,9944012200,Oct-2026,Meeting Done,2026-10-18,2026-10-06,SUDHARSAN M C,sudharsan.mc02@gmail.com,EC
+340,Oct-26,Chennai,Meta,9790692756,Oct-2026,Dead Lead,,2026-10-06,Nachammai,K.Nachammai@gmail.com,
+341,Oct-26,Bangalore,Meta,9880482266,Oct-2026,Meeting Done,2026-10-16,2026-10-06,Girish,Lakshmeesh_girish@yahoo.co.in,SV
+342,Oct-26,Chennai,Meta,9840524496,Oct-2026,Meeting Done,2026-10-11,2026-10-06,Rafic,raficgouse0@gmail.com,EC
+343,Oct-26,Chennai,Meta,7558494018,Oct-2026,Dead Lead,,2026-10-07,Roshaan yousuf shaiikh,,
+344,Oct-26,Coimbatore,Meta,8610120936,Oct-2026,On Hold,,2026-10-07,DHINESHKUMAR,,
+345,Oct-26,Chennai,Meta,6374295387,Oct-2026,Meeting Done,2026-10-11,2026-10-08,Tharun Jayaraj,tharunjayaraj@gmail.com,VM
+346,Oct-26,Bangalore,Meta,9620075400,Oct-2026,Meeting Done,2026-10-10,2026-10-08,Gaurav,gauravpansari07@gmail.com,EC
+347,Oct-26,Chennai,Meta,9841910901,Oct-2026,Meeting Done,2026-10-10,2026-10-08,Sangeetha,Sangeetha11.natarajan@gmail.com,EC
+348,Oct-26,Bangalore,Meta,7760471919,Oct-2026,Active,,2026-10-09,SANTOSH B,santosh27bs@gmail.com,
+349,Oct-26,Chennai,Meta,8925890672,Oct-2026,Meeting Done,2026-10-13,2026-10-09,Sreenath raghunathan,sreenath99@gmail.com,VM
+350,Oct-26,Bangalore,Meta,9901840003,Oct-2026,Meeting Done,2026-10-11,2026-10-10,Rajendran Arumugam,rajendran.arumugam@yahoo.com,EC
+351,Oct-26,Chennai,Meta,9344938248,Oct-2026,Meeting Done,2026-10-14,2026-10-10,Ashwanth,ashmanoharan97@gmail.com,VM
+352,Oct-26,Coimbatore,Meta,9655593600,Oct-2026,Dead Lead,,2026-10-10,Thiruvenkadasamy J,tvspharma.tn@gmail.com,
+353,Oct-26,Bangalore,Meta,9611225920,Oct-2026,Meeting Done,2026-10-15,2026-10-10,Varun,varunksngh@gmail.com,VM
+354,Oct-26,Chennai,Meta,7397499667,Oct-2026,On Hold,,2026-10-11,Vijayalakshmi P,vijipurushoth2019@gmail.com,
+355,Oct-26,Chennai,Meta,9791691896,Oct-2026,Meeting Incomplete,2026-10-18,2026-10-11,Pandiyaraj M,pandiyarajeee555@gmail.com,
+356,Oct-26,Bangalore,Meta,9008288433,Oct-2026,Meeting Done,2026-10-17,2026-10-11,Murali,Camuralic@gmail.com,EC
+357,Oct-26,Bangalore,Meta,9741111597,Oct-2026,Meeting Done,2026-10-14,2026-10-11,Shukrit Chimote,shukrit@yahoo.com,EC
+358,Oct-26,Bangalore,Meta,9980024964,Oct-2026,Dead Lead,,2026-10-11,Sunitha Paul,sunithacatherine1@gmail.com,
+359,Oct-26,Bangalore,Google,9892182406,Oct-2026,Meeting Done,2026-10-11,2026-10-11,Risheesh mishra,risheesh.mishra90@gmail.com,EC
+360,Oct-26,Bangalore,Meta,7990078250,Oct-2026,Meeting Done,2026-10-12,2026-10-11,Devika Patel,ruttupatel28@gmail.com,VM
+361,Oct-26,Chennai,Meta,9940408213,Oct-2026,Meeting Done - Oct MS,2026-11-05,2026-10-11,Srinivasa Raghavan K,ksrinivas2113@gmail.com,VM
+362,Oct-26,Bangalore,Meta,6363273180,Oct-2026,Meeting Done - Sep MS,2026-11-07,2026-10-12,Kauser jahan,kauser778866@gmail.com,VM
+363,Oct-26,Bangalore,Google,9535502657,Oct-2026,On Hold,,2026-10-12,Umesh Umesh,umeshyashu5434@gmail.com,
+364,Oct-26,Coimbatore,Meta,8248965846,Oct-2026,Dead Lead,,2026-10-12,Priya Baskar,priyabaskarscribbles2020@gmail.com,
+365,Oct-26,Chennai,Meta,8056961548,Oct-2026,Meeting Done - Oct MS,2026-11-14,2026-10-12,Karthika P,karthikapalanichamy6@gmail.com,VM
+366,Oct-26,Coimbatore,Meta,8667833480,Oct-2026,On Hold,,2026-10-12,Sree Prasad,sree1742001@gmail.com,
+367,Oct-26,Chennai,Organic,7550095977,Oct-2026,Dead Lead,,2026-10-13,Priyanka Karupannan,mahapriyanka94@gmail.com,
+368,Oct-26,Coimbatore,Meta,9003308788,Oct-2026,Meeting Done,2026-10-14,2026-10-13,Peter Davidson,fibrespinsystem@gmail.com,EC
+369,Oct-26,Bangalore,Meta,9483915686,Oct-2026,Meeting Done - Oct MS,2026-11-14,2026-10-13,Priya S,priyasuryakanth1@gmail.com,EC
+370,Oct-26,Bangalore,Meta,8826928870,Oct-2026,Meeting Done,2026-10-18,2026-10-14,Saurabh Kumar,Kumarsaurabh.spy@gmail.com,EC
+371,Oct-26,Coimbatore,Meta,7904352595,Oct-2026,Meeting Done,2026-10-16,2026-10-14,Sathish Kumar,ghillicsk@gmail.com,VM
+372,Oct-26,Coimbatore,Meta,9944405477,Oct-2026,On Hold,,2026-10-15,Palanisamy Subramanian,,
+373,Oct-26,Coimbatore,Meta,9843011128,Oct-2026,Meeting Done - Oct MS,2026-11-25,2026-10-15,M Saravanan,info@mssfabrics.in,EC
+374,Oct-26,Bangalore,Meta,8884820150,Oct-2026,Meeting Done,2026-10-16,2026-10-16,Revanna,maanishree@gmail.com,EC
+375,Oct-26,Bangalore,Meta,9908235922,Oct-2026,Meeting Done,2026-10-16,2026-10-16,Mallikarjun Vuthuru,vuthuru.mallikarjun@gmail.com,VM
+376,Oct-26,Coimbatore,Meta,9952898803,Oct-2026,Meeting Done,2026-10-18,2026-10-16,Dr sriram Sridharan,drsriramsridharan@yahoo.co.in,EC
+377,Oct-26,Chennai,Meta,9500077265,Oct-2026,Active,2026-10-31,2026-10-16,Ramasamy Sureshkumar,agathiyarsuresh@yahoo.co.in,
+378,Oct-26,Coimbatore,Meta,9442555665,Oct-2026,Meeting Done,2026-10-16,2026-10-16,Kumar,kumarakinsdpi5@gmail.com,VM
+379,Oct-26,Bangalore,Meta,9108450110,Oct-2026,Dead Lead,,2026-10-17,Kaushala,rwkaushala1234@gmail.com,
+380,Oct-26,Chennai,Meta,9566034885,Oct-2026,Meeting Done,2026-10-21,2026-10-17,Anusha Selvaraj,,VM
+381,Oct-26,Bangalore,Meta,9980916336,Oct-2026,Dead Lead,,2026-10-18,Kumuda Amarnath,kumudamarnath@gmail.com,
+382,Oct-26,Bangalore,Meta,9677094244,Oct-2026,Dead Lead,,2026-10-18,Sriram M K,,
+383,Oct-26,Chennai,Meta,6369996389,Oct-2026,Active,,2026-10-18,Rani J,rani22ece@gmail.com,
+384,Oct-26,Bangalore,Inbound,9791678506,Oct-2026,Meeting Done,2026-10-27,2026-10-18,Shafi,Shafi.9791678506@gmail.com,VM
+385,Oct-26,Bangalore,Meta,9099068006,Oct-2026,Meeting Done,2026-10-25,2026-10-19,Kaushik Jayaram,jkeins@gmail.com,EC
+386,Oct-26,Chennai,Meta,9444624966,Oct-2026,Dead Lead,,2026-10-19,Sreeja P S,srj_ps@yahoo.com,
+387,Oct-26,Bangalore,Meta,9632314730,Oct-2026,On Hold,,2026-10-19,Mahendra Kureel,kureel.mahendra@gmail.com,
+388,Oct-26,Bangalore,Meta,9740079172,Oct-2026,Meeting Done,2026-10-29,2026-10-19,RAGHAVENDRA,raghavendra.patil91@gmail.com,EC
+389,Oct-26,Chennai,Meta,9894089148,Oct-2026,Meeting Done,2026-10-25,2026-10-19,Sangeetha,sangeethawork786@gmail.com,VM
+390,Oct-26,Bangalore,Meta,7760053169,Oct-2026,On Hold,,2026-10-20,Arpita,arpitadroy9@gmail.com,
+391,Oct-26,Bangalore,Meta,9902944550,Oct-2026,On Hold,,2026-10-20,Deepak Kumar,deepakkumarbv@gamil.com,
+392,Oct-26,Chennai,Inbound,9884013085,Oct-2026,Meeting Done,2026-10-21,2026-10-20,SureshKumar,Sureshkumar.Madipakkam@gmail.com,VM
+393,Oct-26,Coimbatore,Meta,9047041250,Oct-2026,On Hold,,2026-10-20,Subramanian Beeman,,
+394,Oct-26,Bangalore,Meta,9972499756,Oct-2026,Meeting Done,2026-10-31,2026-10-21,Suersha S R,srsuersha@gmail.com,VM
+395,Oct-26,Bangalore,Meta,9731651564,Oct-2026,Dead Lead,,2026-10-23,Suma,h.sumakrishna@hotmail.com,
+396,Oct-26,Chennai,Website,9840009810,Oct-2026,Active,,2026-10-23,MN Radhakrishnan,mnrkrishnan77@gmail.com,
+397,Oct-26,Chennai,Meta,8939975055,Oct-2026,Active,,2026-10-23,Yoga Visaga Rajan,yovrajan2390@gmail.com,
+398,Oct-26,Bangalore,Meta,9945666080,Oct-2026,On Hold,,2026-10-24,Hema Venkataswamy,hemasharad30@gmail.com,
+399,Oct-26,Chennai,Meta,9790936684,Oct-2026,Meeting Done,2026-10-29,2026-10-24,vandana,Vandanaprasad05@gmail.com,VM
+400,Oct-26,Chennai,Meta,9445721985,Oct-2026,On Hold,,2026-10-24,Ashok Kumar S,,
+401,Oct-26,Bangalore,Meta,9448129777,Oct-2026,On Hold,,2026-10-24,Geethanjali V,vgp269@gmail.com,
+402,Oct-26,Chennai,Meta,9551984498,Oct-2026,Meeting Done - Oct MS,2026-11-01,2026-10-24,Vinoth Kumar S,vinothkumar.s04@gmail.com,EC
+403,Oct-26,Bangalore,Meta,9972077299,Oct-2026,Meeting Done - Sep MS,2026-11-08,2026-10-25,Vijay Kumar,vijaykumar.rajasekaran@gmail.com,EC
+404,Oct-26,Chennai,Google,9952952719,Oct-2026,Meeting Done,2026-10-31,2026-10-25,Vishnupriya,sriviya@gmail.com,VM
+405,Oct-26,Bangalore,Meta,8861431726,Oct-2026,Meeting Done,2026-10-25,2026-10-25,Athreya Bs,athriya@gmail.com,VM
+406,Oct-26,Chennai,Meta,8925417738,Oct-2026,Active,,2026-10-25,kalaiselvi sekar,kalaiselvics.cs@gmail.com,
+407,Oct-26,Coimbatore,Meta,9620555658,Oct-2026,Dead Lead,,2026-10-26,Dhanya Pathmanaban,,
+408,Oct-26,Coimbatore,Meta,9042543033,Oct-2026,Meeting Done,2026-10-31,2026-10-26,akash krishna,akashkrishna2798@gmail.com,EC
+409,Oct-26,Coimbatore,Meta,9511701064,Oct-2026,Meeting Done - Oct MS,2026-11-01,2026-10-26,VIGNESH GUNASEKARAN,vigneshmmc@gmail.com,EC
+410,Oct-26,Chennai,Inbound,9840461099,Oct-2026,Active,,2026-10-26,Nikhil,,
+411,Oct-26,Bangalore,Meta,9663611633,Oct-2026,Active,,2026-10-26,Raghavendra Ramanujam,neoraghav@gmail.com,
+412,Oct-26,Coimbatore,Inbound,9710555252,Oct-2026,Dead Lead,,2026-10-26,Sarah Mohan,sarahmakeoverstudio@gmail.com,
+413,Oct-26,Bangalore,Meta,9787376757,Oct-2026,Waiting for Floor Plan,,2026-10-26,Arun Gunal,aroongunal@gmail.com,
+414,Oct-26,Bangalore,Meta,9060587145,Oct-2026,Meeting Done - Oct MS,2026-11-19,2026-10-26,SOMASHEKAR P,shekar10879@gmail.com,VM
+415,Oct-26,Coimbatore,Meta,9789092183,Oct-2026,Meeting Done,2026-10-28,2026-10-27,Manju Ramalingam,manjuramalingam2020@gmail.com,VM
+416,Oct-26,Coimbatore,Inbound,8110880117,Oct-2026,Dead Lead,,2026-10-27,Mithran,,
+417,Oct-26,Bangalore,Meta,9980010345,Oct-2026,Waiting for Floor Plan,,2026-10-27,Jeswanth J,dashahomes@rediffmail.com,
+418,Oct-26,Bangalore,Meta,7022106464,Oct-2026,Meeting Done,2026-10-31,2026-10-27,Swagat Mishra,swagatmishra20.sm@gmail.com,EC
+419,Oct-26,Chennai,Meta,9884257866,Oct-2026,Dead Lead,,2026-10-27,Fathima,faris.fathima26@gmail.com,
+420,Oct-26,Chennai,Meta,9841973519,Oct-2026,Meeting Done - Oct MS,2026-11-09,2026-10-27,Anand Jain,androidfort@gmail.com,VM
+421,Oct-26,Chennai,Meta,8110977770,Oct-2026,Meeting Done,2026-10-29,2026-10-28,Vidya Hari,vidudalu@gmail.com,EC
+422,Oct-26,Chennai,Meta,8197168555,Oct-2026,Meeting Done,2026-10-30,2026-10-28,Vinay Hm,vinay8025@yahoo.co.in,VM
+423,Oct-26,Chennai,Meta,7506278348,Oct-2026,Active,,2026-10-28,vikram kumar,mungara.vicky@gmail.com,
+424,Oct-26,Bangalore,Meta,9310612121,Oct-2026,On Hold,,2026-10-28,Goldy Singh,,
+425,Oct-26,Bangalore,Meta,9731361495,Oct-2026,Active,,2026-10-29,Kishore,Kishorebj78@gmail.com,
+426,Oct-26,Bangalore,Meta,8884444087,Oct-2026,Meeting Done - Oct MS,2026-11-02,2026-10-30,Divya Satish,divya211171@gmail.com,EC
+427,Oct-26,Chennai,Meta,9710214113,Oct-2026,Meeting Done - Oct MS,2026-11-19,2026-10-30,Sunil bhora,sunilworldchanger@gmail.com,EC
+428,Oct-26,Coimbatore,Meta,9025327811,Oct-2026,Waiting for Floor Plan,,2026-10-30,Arvind kumaar,,
+429,Oct-26,Coimbatore,Meta,8754311670,Oct-2026,Meeting Done,2026-11-07,2026-10-31,Yashwathy Marudhachalam,yashwathy@outlook.com,EC
+430,Oct-26,Chennai,Inbound,7305238669,Oct-2026,Meeting Done - Oct MS,2026-11-06,2026-10-31,Priyanka,,VM
+431,Oct-26,Chennai,Meta,9739425753,Sep-2026,Meeting Done - Sep MS,2026-10-11,2026-09-09,Vinotha T,vinotha5369@gmail.com,EC
+432,Nov-26,Chennai,Meta,9551984498,Oct-2026,Meeting Done - Oct MS,2026-11-01,2026-10-24,Vinoth Kumar S,vinothkumar.s04@gmail.com,EC
+433,Nov-26,Coimbatore,Meta,9511701064,Oct-2026,Meeting Done - Oct MS,2026-11-01,2026-10-26,VIGNESH GUNASEKARAN,vigneshmmc@gmail.com,EC
+434,Nov-26,Coimbatore,Meta,8870473824,Sep-2026,Meeting Done - Sep MS,2026-11-01,2026-09-06,Sangeetha,sangeethalicplanners@gmail.com,VM
+435,Nov-26,Bangalore,Meta,8884444087,Oct-2026,Meeting Done - Oct MS,2026-11-02,2026-10-30,Divya Satish,divya211171@gmail.com,EC
+436,Nov-26,Chennai,Meta,9940408213,Oct-2026,Meeting Done - Oct MS,2026-11-05,2026-10-11,Srinivasa Raghavan K,ksrinivas2113@gmail.com,VM
+437,Nov-26,Chennai,Inbound,7305238669,Oct-2026,Meeting Done - Oct MS,2026-11-06,2026-10-31,Priyanka,,VM
+438,Nov-26,Bangalore,Meta,6363273180,Oct-2026,Meeting Done - Sep MS,2026-11-07,2026-10-12,Kauser jahan,kauser778866@gmail.com,VM
+439,Nov-26,Coimbatore,Meta,8754311670,Oct-2026,Meeting Done,2026-11-07,2026-10-31,Yashwathy Marudhachalam,yashwathy@outlook.com,EC
+440,Nov-26,Bangalore,Meta,9972077299,Oct-2026,Meeting Done - Sep MS,2026-11-08,2026-10-25,Vijay Kumar,vijaykumar.rajasekaran@gmail.com,EC
+441,Nov-26,Chennai,Meta,9841973519,Oct-2026,Meeting Done - Oct MS,2026-11-09,2026-10-27,Anand Jain,androidfort@gmail.com,VM
+442,Nov-26,Coimbatore,Facebook,8610756456,Aug-2025,Meeting Done,2026-11-11,2025-08-20,Sridevi Ramesh,nandhineeramesh77@gmail.com,VM
+443,Nov-26,Chennai,Meta,8056961548,Oct-2026,Meeting Done - Oct MS,2026-11-14,2026-10-12,Karthika P,karthikapalanichamy6@gmail.com,VM
+444,Nov-26,Bangalore,Meta,9483915686,Oct-2026,Meeting Done - Oct MS,2026-11-14,2026-10-13,Priya S,priyasuryakanth1@gmail.com,EC
+445,Nov-26,Bangalore,Meta,9060587145,Oct-2026,Meeting Done - Oct MS,2026-11-19,2026-10-26,SOMASHEKAR P,shekar10879@gmail.com,VM
+446,Nov-26,Chennai,Meta,9710214113,Oct-2026,Meeting Done - Oct MS,2026-11-19,2026-10-30,Sunil bhora,sunilworldchanger@gmail.com,EC
+447,Nov-26,Coimbatore,Meta,9843011128,Oct-2026,Meeting Done - Oct MS,2026-11-25,2026-10-15,M Saravanan,info@mssfabrics.in,EC
+448,Nov-26,Bangalore,Meta,9731361495,Oct-2026,Active,,2026-10-29,Kishore,Kishorebj78@gmail.com,
+449,Nov-26,Coimbatore,Meta,8610686810,Nov-2026,On-Hold,,2026-11-01,Manikandan,smartman89mani@gmail.com,
+450,Nov-26,Chennai,Meta,9176699907,Nov-2026,On-Hold,,2026-11-03,Naveen,,
+451,Nov-26,Bangalore,Meta,7384032660,Nov-2026,Dead Lead,,2026-11-02,Ananya Singha Roy,singharoyananya13@gmail.com,
+452,Nov-26,Chennai,Meta,7619138067,Nov-2026,Meeting Done,2026-11-05,2026-11-03,Prasanna,prasanna1988@gmail.com,VM
+453,Nov-26,Chennai,Inbound,8056270271,Nov-2026,Meeting Done,2026-11-03,2026-11-03,Kala,Na,EC
+454,Nov-26,Chennai,Meta,9884219111,Nov-2026,Dead Lead,,2026-11-03,Suganya Vinoth,,
+455,Nov-26,Coimbatore,Meta,9443936609,Nov-2026,Meeting Done,2026-11-10,2026-11-03,A MOHANRAJ,mohantexbhavani@gmail.com,VM
+456,Nov-26,Coimbatore,Meta,9791587256,Nov-2026,Meeting Done,2026-11-12,2026-11-03,Prakash Krishnan,prakash.krishnann@gmail.com,EC
+457,Nov-26,Chennai,Meta,8939674461,Nov-2026,Dead Lead,,2026-11-05,Chandini Damodaran,chandinijun8@gmail.com,
+458,Nov-26,Bangalore,Meta,9741314701,Nov-2026,Meeting Done,2026-11-07,2026-11-05,Vijay,vijay.chenagala@gmail.com,EC
+459,Nov-26,Bangalore,Meta,9554782884,Nov-2026,Dead Lead,,2026-11-06,Chandan rai,chandanr2291@gmail.com,
+460,Nov-26,Coimbatore,Inbound,9008501290,Nov-2026,Meeting Done,2026-11-06,2026-11-03,Archana Devi,,EC
+461,Nov-26,Bangalore,Meta,6362239060,Nov-2026,Dead Lead,,2026-11-06,Prem Shetty,plz@call.com,
+462,Nov-26,Chennai,Meta,9751180430,Nov-2026,Active,,2026-11-03,Priya Srinivasan,priyaapri84@gmail.com,
+463,Nov-26,Chennai,Meta,9789064963,Nov-2026,Active,,2026-11-05,Sreenivasulu Chinnaswamy,vcsreenivas@yahoo.com,
+464,Nov-26,Bangalore,Meta,9535903915,Nov-2026,Meeting Done,2026-11-09,2026-11-06,Rashmi Rao,rashmi.r146@gmail.com,EC
+465,Nov-26,Coimbatore,Meta,9894216626,Nov-2026,Active,,2026-11-06,Abbas Noor Mohammed,abbasnefi@gmail.com,
+466,Nov-26,Bangalore,Meta,9945671913,Nov-2026,Active,,2026-11-07,Dinesh,dinesh.hmaa2082@gmail.com,
+467,Nov-26,Bangalore,Inbound,7975600493,Nov-2026,Meeting Done,2026-11-08,2026-10-18,Deepthi,Deepthi@gmail.com,EC
+468,Nov-26,Bangalore,Meta,9886477466,Nov-2026,Meeting Done,2026-11-08,2026-11-08,Riyaz,ray4u1@rexiffmail.com,VM - R
+469,Nov-26,Coimbatore,Inbound,9843488544,Nov-2026,Dead Lead,,2026-11-09,Vinoth Kumar,Vinothkumar@gmail.com,
+470,Nov-26,Bangalore,Meta,7980244846,Nov-2026,Dead Lead,,2026-11-09,Pritha Chakraborty,prithachakraborty99@gmail.com,
+471,Nov-26,Bangalore,Meta,9886702070,Nov-2026,On-Hold,,2026-11-09,Shruthi,anandpunya0@gmail.com,
+472,Nov-26,Bangalore,Inbound,8095557177,Nov-2026,Dead Lead,2026-11-14,2026-11-08,Rajib Das,Rajibdas@gmail.com,
+473,Nov-26,Chennai,Meta,7358013977,Nov-2026,Meeting Done,2026-11-15,2026-11-09,Naveen,naveencheta1991@gmail.com,EC
+474,Nov-26,Bangalore,Meta,9513806116,Nov-2026,Meeting Done,2026-11-10,2026-11-10,Udit krishna Krishna,uditkrishna9@gmail.com,EC
+475,Nov-26,Bangalore,Meta,9986154170,Nov-2026,On-Hold,,2026-11-07,Karthik R,kkarthik2585@gmail.com,
+476,Nov-26,Chennai,Meta,9994125222,Nov-2026,Meeting Done,2026-11-14,2026-11-11,Sampath Kumar,asampathkumar@gmail.com,EC
+477,Nov-26,Coimbatore,Meta,8248131770,Nov-2026,Dead Lead,,2026-11-11,Natarajan Saravanakumar,auditsaravana@gmail.com,
+478,Nov-26,Coimbatore,Meta,9677147333,Nov-2026,Dead Lead,,2026-11-09,Manimegalan,p.manimegalan@gmail.com,
+479,Nov-26,Coimbatore,Meta,9842288280,Nov-2026,Meeting Done,2026-11-14,2026-11-10,Ramachandran Premanandh,bagyalakshmitrades@gmail.com,EC
+480,Nov-26,Chennai,Meta,8838979550,Nov-2026,Meeting Done,2026-11-13,2026-11-11,Ashik peter j,ashikpeter.94@gmail.com,VM
+481,Nov-26,Bangalore,Meta,9359538144,Nov-2026,On-Hold,,2026-11-11,Varada,,
+482,Nov-26,Chennai,Meta,9940091911,Nov-2026,Meeting Done,2026-11-15,2026-11-12,Divya,divyagopinath@gmail.com,VM
+483,Nov-26,Bangalore,Meta,9845218581,Nov-2026,Dead Lead,,2026-11-12,Allen Jacob,talk2me.jacob@gmail.com,
+484,Nov-26,Bangalore,Inbound,9443396865,Nov-2026,Meeting Done,2026-11-13,2026-11-12,Gopinath,,VM
+485,Nov-26,Bangalore,Meta,7829253666,Nov-2026,Meeting Done,2026-11-13,2026-11-12,lokesha TP,lokeshatp61@gmail.com,VM
+486,Nov-26,Bangalore,Meta,7004062974,Nov-2026,Active,,2026-11-12,Vandana Singh,drvandana82@gmail.com,
+487,Nov-26,Chennai,Meta,9962974655,Nov-2026,Meeting Done,2026-11-12,2026-11-02,Sheeba Razack,Sheebarazack@gmail.com,EC
+488,Nov-26,Chennai,Facebook,9884464886,Dec-2025,Dead Lead,,2025-10-26,Anand S,anands5004@gmail.com,
+489,Nov-26,Bangalore,Meta,9845035361,Nov-2026,Active,,2026-11-08,Yariswamy Soorashetty,yari.invt@gmail.com,
+490,Nov-26,Coimbatore,Meta,9786220594,Nov-2026,Waiting for floor plan,,2026-11-08,Velmurugan Velayutham,jayamace@gmail.com,
+491,Nov-26,Bangalore,Meta,8861098000,Nov-2026,Active,,2026-11-12,Vijayanandh,vijaysape@gmail.com,
+492,Nov-26,Bangalore,Meta,7043349842,Nov-2026,Meeting Done,2026-11-23,2026-11-13,amlesh singh,amlesh007@gmail.com,VM - R
+493,Nov-26,Coimbatore,Meta,8870909699,Nov-2026,On-Hold,,2026-11-13,Jamuna,,
+494,Nov-26,Bangalore,Meta,9448048506,Nov-2026,Dead Lead,,2026-11-13,Asha Sundari,asha.sundari@yahoo.com,
+495,Nov-26,Coimbatore,Organic,9566182028,Nov-2026,Meeting Done,2026-11-15,2026-11-14,Praveen E,praveene76@gmail.com,EC
+496,Nov-26,Chennai,Meta,8806041444,Nov-2026,Meeting Done - Nov MS,2026-12-05,2026-11-14,SUBHRANSU Tripathy,,VM
+497,Nov-26,Chennai,Meta,9884864364,Nov-2026,Meeting Done,2026-11-22,2026-11-13,Kalai murugan,murugaakalai@gmail.com,VM
+498,Nov-26,Bangalore,Meta,8861461199,Nov-2026,Dead Lead,,2026-11-14,Ajit Bisoi,ajit_bisoi@rediff.com,
+499,Nov-26,Bangalore,Meta,9590595906,Nov-2026,On-Hold,,2026-11-14,Vijay,vijaymathada@gmail.com,
+500,Nov-26,Bangalore,Meta,9900506753,Nov-2026,Meeting Done - Nov MS,2026-12-05,2026-11-15,Saumya singh,saumyashahisingh@gmail.com,VM
+501,Nov-26,Bangalore,Meta,9008920129,Nov-2026,Meeting Done,2026-11-15,2026-11-15,Prajwal,prajwal.p1947@gmail.com,VM
+502,Nov-26,Bangalore,Meta,9663064307,Nov-2026,Dead Lead,,2026-11-14,Neelambika MAHAL,neelambika92@gmail.com,
+503,Nov-26,Chennai,Meta,9884423928,Nov-2026,Active,,2026-11-15,Raghavan,raghavana89@gmail.com,
+504,Nov-26,Chennai,Meta,9176204236,Nov-2026,Active,,2026-11-15,Gautham G,gauthamspec@gmail.com,
+505,Nov-26,Bangalore,Meta,9900793929,Nov-2026,Meeting Done,2026-11-17,2026-11-16,Ajay H R,ajayh3@gmail.com,VM - R
+506,Nov-26,Chennai,Meta,7299069096,Nov-2026,Dead Lead,,2026-11-15,Shanta sahani,ansushanta@gmail.com,
+507,Nov-26,Coimbatore,Meta,9176683171,Nov-2026,Dead Lead,,2026-11-17,Govindaraj D,govindtirupur72@gmail.com,
+508,Nov-26,Bangalore,Meta,8197979233,Nov-2026,Meeting Done,2026-11-18,2026-11-18,Girish k,gmysn29@gmail.com,EC
+509,Nov-26,Bangalore,Meta,9977779327,Nov-2026,Dead Lead,,2026-11-18,Ashutosh Sharma,aashutosh.sharma.1990@gmail.com,
+510,Nov-26,Bangalore,Inbound,9845094478,Nov-2026,Meeting Done,2026-11-18,2026-11-09,Bevan Hogg,Bevanhogg@yahoo.com,VM - R
+511,Nov-26,Chennai,Inbound,9751546882,Nov-2026,Meeting Incomplete,,2026-11-18,Narayanan,NA,
+512,Nov-26,Bangalore,Meta,8431917230,Nov-2026,Dead Lead,,2026-11-18,Sunaina Chauhan,sunainachauhan007@gmail.com,
+513,Nov-26,Chennai,Meta,8124584400,Nov-2026,Meeting Done,2026-11-26,2026-11-18,E Yasrab,yasamrzen@gmail.com,VM
+514,Nov-26,Bangalore,Meta,9538350002,Nov-2026,Meeting Done,2026-11-21,2026-11-18,Pullak Das,das.pullak1@gmail.com,EC
+515,Nov-26,Coimbatore,Google,7403012916,Nov-2026,Active,,2026-11-19,Priya,gana.feb18@gmail.com,
+516,Nov-26,Chennai,Meta,9884777788,Nov-2026,Meeting Done,2026-11-21,2026-11-18,Mohamed Rafi,mhd.rafi27@gmail.com,EC
+517,Nov-26,Chennai,Meta,7550042580,Nov-2026,Meeting Done,2026-11-21,2026-11-18,Radhika Pandian,radhika.pandian@gmail.com,VM
+518,Nov-26,Coimbatore,Inbound,8122761000,Nov-2026,Meeting Done,2026-11-19,2026-11-19,Adithya Kanted,adithyakanted12@gmail.com,EC
+519,Nov-26,Coimbatore,Meta,9894184877,Nov-2026,Meeting Done,2026-11-18,2026-11-03,Alagendran Laksh,metall.steel@yahoo.com,EC
+520,Nov-26,Bangalore,Meta,9740710358,Nov-2026,Meeting Done,2026-12-05,2026-11-19,Suresh S,Sureshsraju05@gmail.com,VM
+521,Nov-26,Chennai,Meta,9790715694,Nov-2026,Dead Lead,,2026-11-20,A Pandian,rmsassp@gmail.com,
+522,Nov-26,Bangalore,Meta,9880113293,Nov-2026,Meeting Scheduled,2026-11-30,2026-11-19,Shantesh C Angadi,shanteshangadi@rediffma.com,
+523,Nov-26,Chennai,Meta,9944102700,Nov-2026,Meeting Done,2026-11-21,2026-11-20,A RAMPRAKASH A,kent_adhi@yahoo.com,VM
+524,Nov-26,Bangalore,Meta,6366566107,Nov-2026,Active,,2026-11-18,Katkerri Ajeeth,ajith.katkari@gmail.com,
+525,Nov-26,Bangalore,Meta,8296434919,Nov-2026,Dead Lead,,2026-11-18,Giri naga Prasad P,Pgirinagaprasad@gmail.com,
+526,Nov-26,Chennai,Inbound,8667730994,Nov-2026,Dead Lead,,2026-11-20,Mohan,Mohan8667730994@gmail.com,
+527,Nov-26,Coimbatore,Meta,9443156431,Nov-2026,Meeting Incomplete,2026-11-29,2026-11-20,Rajesh Kumar Agarwal,ambaenterprisescbe@gmail.com,
+528,Nov-26,Chennai,Meta,7019964942,Nov-2026,Meeting Done,2026-11-26,2026-11-19,Naveen,Naveen2can@gmail.com,VM
+529,Nov-26,Chennai,Meta,9597560009,Nov-2026,On-Hold,,2026-11-20,Aparna Shree,,
+530,Nov-26,Chennai,Meta,7904546736,Nov-2026,Active,,2026-11-19,Virender K,virenderviru27@gmail.com,
+531,Nov-26,Bangalore,Meta,8861793204,Nov-2026,Active,,2026-11-22,BHABANI SHANKAR,shankar1994bs@gmail.com,
+532,Nov-26,Chennai,Meta,9176847444,Nov-2026,Meeting Done,2026-11-27,2026-11-19,Bala,balasubramaniannarayanan@bdo.in,VM
+533,Nov-26,Chennai,Meta,9176079209,Nov-2026,Active,,2026-11-23,Kalpana Elamaran,rujuladarshu@gmail.com,
+534,Nov-26,Coimbatore,Meta,9688488919,Nov-2026,Meeting Done,2026-11-25,2026-11-22,Priyanka Rathi,priyankabhattad@gmail.com,VM
+535,Nov-26,Bangalore,Meta,9611046344,Nov-2026,Waiting for floor plan,,2026-11-23,Indu Rajesh,,
+536,Nov-26,Coimbatore,Meta,9843046515,Nov-2026,Active,,2026-11-23,dhanapal v,dsfruits.com@gmail.com,
+537,Nov-26,Coimbatore,Meta,9894074927,Nov-2026,Active,,2026-11-24,Loganathan,logeshpoorni23@gmail.com,
+538,Nov-26,Chennai,Meta,9884679912,Nov-2026,Active,,2026-11-24,Sasikumar,sasikumarbci@gmail.com,
+539,Nov-26,Coimbatore,Meta,9538650972,Nov-2026,On-Hold,,2026-11-24,Gayathri S,,
+540,Nov-26,Bangalore,Meta,9980139247,Nov-2026,On-Hold,,2026-11-23,Goutam Kumar,,
+541,Nov-26,Chennai,Inbound,7483215388,Nov-2026,Active,,2026-11-24,Prabhakaran,NA,
+542,Nov-26,Bangalore,Meta,9900016305,Nov-2026,Meeting Done - Nov MS,2026-12-06,2026-11-24,Abhishek Majumdar,abhi978@yahoo.com,VM
+543,Nov-26,Chennai,Meta,9941208822,Nov-2026,On-Hold,,2026-11-24,Rajesh Kumar Kumar,,
+544,Nov-26,Bangalore,Meta,9620264072,Nov-2026,Active,,2026-11-25,Sanjay Kalra,,
+545,Nov-26,Chennai,Meta,9717469282,Nov-2026,On-Hold,,2026-11-25,PON INIAN SIVA,,
+546,Nov-26,Bangalore,Meta,7483518068,Nov-2026,Meeting Done,2026-11-27,2026-11-26,Meenu Narula,,EC
+547,Nov-26,Bangalore,Meta,9972609922,Nov-2026,Active,,2026-11-22,VENKATESAN,,
+548,Nov-26,Bangalore,Meta,9900515831,Nov-2026,Active,,2026-11-21,Jayanth,Jaykn.1014@gmail.com,
+549,Nov-26,Bangalore,Meta,8098110204,Nov-2026,Active,,2026-11-27,Kamesh Nataraj,kameshmalar2010@gmail.com,
+550,Nov-26,Chennai,Inbound,8886040605,Nov-2026,Active,,2026-11-27,Duke Jayaraj,NA,
+551,Nov-26,Chennai,Meta,8754131741,Nov-2026,Waiting for floor plan,,2026-11-27,Ramkumar,,
+552,Nov-26,Chennai,Meta,9487748145,Nov-2026,Meeting Done - Nov MS,2026-12-03,2026-11-26,Sasikala S,sasikalas2011@gmail.com,VM
+553,Nov-26,Bangalore,Meta,9008408586,Nov-2026,Meeting Done,2026-11-28,2026-11-27,Jitendra Sahoo,jsahoo1243@gmail.com,EC
+554,Nov-26,Bangalore,Meta,9449988447,Nov-2026,Dead Lead,,2026-11-27,Gokul,gokul.vlg@gmail.com,
+555,Nov-26,Chennai,Meta,9840385229,Nov-2026,Meeting Done,2026-11-29,2026-11-28,Kannadhasan B,kdhasan@gmail.com,EC
+556,Nov-26,Chennai,Organic,9940302367,Nov-2026,Active,,2026-11-25,Jeba,jsheryl.holi@gmail.com,
+557,Nov-26,Bangalore,Meta,9986179666,Nov-2026,Waiting for floor plan,,2026-11-27,Palaniappan S,palani.sathya10@gmail.com,
+558,Nov-26,Chennai,Inbound,9962021435,Nov-2026,Meeting Done,2026-11-28,2026-11-28,Revathi,,EC
+559,Nov-26,Coimbatore,Meta,9865808333,Nov-2026,On-Hold,,2026-11-28,Suganthi Chandru,,
+560,Nov-26,Bangalore,Meta,8095777077,Nov-2026,Meeting Done - Nov MS,2026-12-04,2026-11-28,Manjunath Tj,tjmanjunath22@gmail.com,VM
+561,Nov-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS,2026-12-10,2026-11-29,Shabarinath Govintharaj,shabari.rishi@gmail.com,VM
+562,Nov-26,Chennai,Meta,9003914657,Nov-2026,On-Hold,,2026-11-29,Sutha,,
+563,Nov-26,Chennai,Meta,9841560021,Nov-2026,Meeting Done,2026-11-06,2026-09-30,Ajith,ajithserum@yahoo.com,EC
+564,Nov-26,Chennai,Meta,9894350310,Nov-2026,On-Hold,,2026-11-30,Muneer,amuneer665@gmail.com,
+565,Nov-26,Chennai,Meta,9962536767,Nov-2026,Meeting Done - Nov MS,2026-12-05,,Navin kumar,bvnavin@gmail.com,EC
+566,Nov-26,Coimbatore,Meta,9092376215,Nov-2026,Waiting for floor plan,,,Akila Ramesh,akilaya.2102@gmail.com,
+567,Nov-26,Chennai,Meta,8610076166,Nov-2026,Waiting for floor plan,,,REYNOLD,jayapearl26@gmail.com,
+568,Dec-26,Bangalore,FB Lead Ads,8015355611,Jul-2026,Meeting Done - Jul MS,2026-12-02,2026-07-26,Deepika D,NA,VM
+569,Dec-26,Chennai,Meta,9487748145,Nov-2026,Meeting Done - Nov MS,2026-12-03,2026-11-26,Sasikala S,sasikalas2011@gmail.com,VM
+570,Dec-26,Bangalore,Meta,8095777077,Nov-2026,Meeting Done - Nov MS,2026-12-04,2026-11-28,Manjunath Tj,tjmanjunath22@gmail.com,VM
+571,Dec-26,Chennai,Meta,8806041444,Nov-2026,Meeting Done - Nov MS,2026-12-05,2026-11-14,SUBHRANSU Tripathy,,VM
+572,Dec-26,Chennai,Meta,9962536767,Nov-2026,Meeting Done - Nov MS,2026-12-05,2026-11-30,Navin kumar,bvnavin@gmail.com,EC
+573,Dec-26,Bangalore,Meta,9900016305,Nov-2026,Meeting Done - Nov MS,2026-12-06,2026-11-24,Abhishek Majumdar,abhi978@yahoo.com,VM
+574,Dec-26,Bangalore,Meta,9900506753,Nov-2026,Meeting Done - Nov MS,2026-12-05,2026-11-15,Saumya singh,saumyashahisingh@gmail.com,VM
+575,Dec-26,Coimbatore,FB Lead Ads,8939761144,Jul-2026,Meeting Done - Jul MS,2026-12-06,2026-07-19,Kavitha,kavitha@gmail.com,EC
+576,Dec-26,Chennai,Meta,9994586587,Nov-2026,Meeting Done - Nov MS,2026-12-10,2026-11-29,Shabarinath Govintharaj,shabari.rishi@gmail.com,VM
+577,Dec-26,Chennai,Meta,9884150878,Dec-2026,Meeting Done,2026-12-03,2026-12-01,Vinoth,vinoth.prakasam@gmail.com,VM
+578,Dec-26,Chennai,Organic,9884127131,Dec-2026,On-Hold,,2026-12-01,Arun Balaji,arunbalamba@gmail.com,
+579,Dec-26,Chennai,Organic,8790698519,Dec-2026,Meeting Done,2026-12-07,2026-12-01,Harish E,oligarch@live.com,EC
+580,Dec-26,Chennai,Organic,9080021484,Dec-2026,Active,,2026-11-30,ajju,ajmeerbaba999@gmail.com,
+581,Dec-26,Chennai,Meta,9940157573,Dec-2026,Active,,2026-11-30,J Gayathri,gayathrisaiganesh@gmail.com,
+582,Dec-26,Bangalore,Meta,9873728056,Dec-2026,Meeting Postponed,,2026-12-02,Rohit Lamba,lambarohit1991@gmail.com,
+583,Dec-26,Chennai,Organic,Organic,Dec-2026,Dead Lead,,2026-12-02,Irshed Ahemad S R,irshad.ahemad@gmail.com,
+584,Dec-26,Bangalore,Organic,8147940344,Dec-2026,Active,,2026-12-02,SWETA SINHA,sweta.cuckoo@gmail.com,
+585,Dec-26,Chennai,Meta,7010503678,Dec-2026,Meeting Done,2026-12-06,2026-12-02,Pooja yogesh,poojajainn25@gmail.com,EC
+586,Dec-26,Coimbatore,Meta,9865777177,Dec-2026,Active,,2026-12-02,Senthil Kumar,sskumar_98@yahoo.com,
+587,Dec-26,Bangalore,Meta,9731493603,Dec-2026,Active,2026-12-18,2026-11-29,Rohit Valande,rohitbkv@gmail.com,
+588,Dec-26,Chennai,Meta,8939880939,Dec-2026,On-Hold,,2026-12-02,Kirubakarank K,suren.dpc@gmail.com,
+589,Dec-26,Bangalore,Meta,9738404751/9880509999,Dec-2026,Active,2026-12-16,2026-11-30,Sucthita,suchitra@rrinstitutions.com,
+590,Dec-26,Chennai,Meta,9940117271,Dec-2026,Meeting Done,2026-12-06,2026-12-04,Prabakar,Lathaprabakar@gmail.com,VM
+591,Dec-26,Coimbatore,Meta,6385358442,Dec-2026,Meeting Done,2026-12-05,2026-11-23,N Syed ibrahim,,EC
+592,Dec-26,Chennai,Meta,9884425230,Dec-2026,Active,,2026-12-04,Suravi Jayaram,suravi.jayaram01@gmail.com,
+593,Dec-26,Coimbatore,Meta,9344692981,Dec-2026,Waiting for floorplan,,2026-12-06,Adithya,adithya19012005@gmail.com,
+594,Dec-26,Bangalore,Meta,9740710358,Dec-2026,Meeting Done,2026-12-05,2026-11-19,Suresh S,Sureshsraju05@gmail.com,VM
+595,Dec-26,Coimbatore,Inbound,8526884490,Dec-2026,Active,,2026-12-06,[No Name],,
+596,Dec-26,Chennai,Meta,9970671474,Dec-2026,On-Hold,,2026-12-06,Sharika Menon,sharikamenon07@gmail.com,
+597,Dec-26,Bangalore,Meta,8660197166,Dec-2026,Meeting Scheduled,2026-12-16,2026-12-09,Yatish Mohite P,yatishmohitep@gmail.com,
+598,Dec-26,Bangalore,Meta,9845104145,Dec-2026,Meeting Done,2026-12-09,2026-12-07,Ajith U,ajithmca@gmail.com,EC
+599,Dec-26,Chennai,Meta,8056163176,Dec-2026,Meeting Done,2026-12-07,2026-12-07,Dinesh Dinesh kumar,dineshkumar.arc@gmail.com,EC
+600,Dec-26,Bangalore,Meta,7904396955,Dec-2026,Active,,2026-12-07,Sandeep Kumar,sandeepkumarg9566@gmail.com,
+601,Dec-26,Chennai,Meta,9962990587,Dec-2026,Active,2026-12-16,2026-12-07,Jagan M,mjagan2906@gmail.com,
+602,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan,,2026-12-07,Velmurgan Murugan,vel241171@yahoo.co.in,
+603,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Active,,2026-12-07,Paromita,paromitamaheshwar@gmail.com,
+604,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Waiting for floorplan,,2026-12-08,Ravi Rathod,ravi1984irp@gmail.com,
+605,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active,,2026-12-08,lakshmi kanth,lakshmikanth414@gmail.com,
+606,Dec-26,Chennai,Meta,7401384136,Dec-2026,Active,,2026-12-07,Vikram,vikramcivil1993@gmail.com,
+607,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done,2026-12-10,2026-12-08,Yeshvanth,yeshvanthkumarans@gmail.com,VM
+608,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done,2026-12-08,2026-12-08,Partha,partha026@gmail.com,EC
+609,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan,,2026-12-09,Haseeb Mohammed TIPPUSL,haseebfazil96@gmail.com,
+610,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Done,2026-12-13,2026-12-08,Srinivasan Varadharajan,svkarthick78@gmail.com,EC
+611,Dec-26,Chennai,Meta,9751344789,Dec-2026,Meeting Done,2026-12-12,2026-12-08,Suganya S A,suganyadhivya312@gmail.com,VM
+612,Dec-26,Chennai,Meta,9962641213,Dec-2026,Meeting Postponed,,2026-12-07,Anirudh,anirudhsmenon@gmail.com,
+613,Dec-26,Chennai,Meta,9361436834,Dec-2026,On-Hold,,2026-12-07,Sonu,megala400g@gmail.com,
+614,Dec-26,Bangalore,Meta,9884985191,Dec-2026,Meeting Done,2026-12-11,2026-12-09,Anupama Sugavanam,anuchitrasugavanam@gmail.com,VM
+615,Dec-26,Chennai,Meta,8807959250,Dec-2026,Active,,2026-12-09,Dilip kumar,saidilip19kumar@gmail.com,
+616,Dec-26,Chennai,Meta,9710707922,Dec-2026,Meeting Done,2026-12-10,2026-12-09,GANGADHARAN CH,chefganga85@gmail.com,EC
+617,Dec-26,Bangalore,Meta,7760822470,Dec-2026,Waiting for floorplan,,2026-12-09,Preeti H,ninananamails@gmail.com,
+618,Dec-26,Bangalore,Meta,9019274916,Dec-2026,On-Hold,,2026-12-10,Dhruv,dhruvprince54@gmail.com,
+619,Dec-26,Bangalore,Meta,8951269041,Dec-2026,Waiting for floorplan,,2026-12-07,Akshay Hajagolkar,hajagolkarakshay@gmail.com,
+620,Dec-26,Chennai,Meta,7718931390,Dec-2026,Meeting Done,2026-12-13,2026-12-10,Vignesh M,vickysiva@hotmail.com,VM
+621,Dec-26,Chennai,Meta,9962611261,Dec-2026,On-Hold,,2026-12-11,Pavithra Reddy,nellore.pavithra@gmail.com,
+622,Dec-26,Chennai,Meta,9884134021,Dec-2026,Active,,2026-12-11,Meena,rrmeena125@gmail.com,
+623,Dec-26,Chennai,Meta,9363545754,Dec-2026,Meeting Done,2026-12-12,2026-12-11,Ranjith M,sendmail2ranjithmohan@gmail.com,EC
+624,Dec-26,Bangalore,Meta,9663397686,Dec-2026,On-Hold,,2026-12-12,Ved,sanjaygirap72@gmail.com,
+625,Dec-26,Chennai,Meta,9884575753,Dec-2026,Active,,2026-12-10,Jayashree Murugesh,cjshree@gmail.com,
+626,Dec-26,Bangalore,Meta,8970429197,Dec-2026,Active,,2026-12-06,Niveditha,udupa.niveditha@gmail.com,
+627,Dec-26,Chennai,Meta,9789068113,Dec-2026,Active,,2026-12-11,Srilekha Lakshmanan,preethikal124@gmail.com,
+628,Dec-26,Coimbatore,Meta,9363104546,Dec-2026,On-Hold,,2026-12-12,NAVEEN AGARWAL,naveentools1@gmail.com,
+629,Dec-26,Chennai,Inbound,9585085110,Dec-2026,Meeting Done,2026-12-12,2026-11-28,Naveen,NA,EC
+630,Dec-26,Chennai,Meta,9003277487,Dec-2026,Waiting for floorplan,,2026-11-23,Priya,priya96riya@gmail.com,
+631,Dec-26,Chennai,Meta,9597980199,Dec-2026,Active,,2026-12-06,Udhaya T,kumarudhaya661@gmail.com,
+632,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active,,2026-12-11,Asha K,asha23krishnan@gmail.com,
+633,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done,2026-12-13,2026-12-13,Manisha Priya,5manisha2priya@gmail.com,EC
+634,Dec-26,Bangalore,Meta,9920897197,Dec-2026,Active,,2026-12-13,Vijay Nambiar,nambiar17@hotmail.com,
+635,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Meeting Scheduled,2026-12-19,2026-12-13,Wilfred,phoenix.wils@gmail.com,
+636,Dec-26,Coimbatore,Meta,9043584045,Dec-2026,Active,,2026-12-12,Karthikeyan,smarthitter@gmail.com,
+637,Dec-26,Chennai,Meta,9976053822,Dec-2026,Active,,2026-12-13,Ramakrishnan D,nivedhnvd@gmail.com,
+638,Dec-26,Bangalore,Meta,8453428147,Dec-2026,On-Hold,,2026-12-12,hemantha KN,hemanthakn@gmail.com,
+639,Dec-26,Bangalore,Meta,9148357707,Dec-2026,Waiting for floorplan,,2026-12-12,Sendhil kumar,askumar.askumar7@gmail.com,
+640,Dec-26,Coimbatore,Meta,9497782044,Dec-2026,Active,,2026-12-13,Kannan K C,kannankc2009@gmail.com,
+641,Dec-26,Chennai,Meta,8122631080,Dec-2026,Active,,2026-12-13,Jaya,ravijayadeepi2@gmail.com,
+642,Dec-26,Chennai,Organic,9003454493,Dec-2026,On-Hold,,2026-12-13,Zeeshan sait,saitzeeshan@gmail.com,
+643,Dec-26,Chennai,Meta,9791450055,Dec-2026,On-Hold,,2026-12-13,Aleem,aleem.dreams@gmail.com,
+644,Dec-26,Bangalore,Meta,7846950247,Dec-2026,Meeting Done,2026-12-14,2026-12-14,Surya Tejas,suryatejas64@gmail.com,VM
+645,Dec-26,Bangalore,Meta,9019820221,Dec-2026,On-Hold,,2026-12-14,Jagdishwar Jaman Jyothi,j.jagdishwar@gmail.com,
+646,Dec-26,Coimbatore,Meta,9962597975,Dec-2026,Waiting for floorplan,,2026-12-13,balamuralidharan Thangavelu,balamuraleee@gmail.com,
+647,Dec-26,Chennai,Meta,9790731572,Dec-2026,Waiting for floorplan,,2026-12-10,Bhuvaneswari Ponraj,bhuvidhya@gmail.com,
+648,Dec-26,Chennai,Meta,9176371985,Dec-2026,Active,,2026-12-15,Deepa Udayakumar,deepaudayakumar85@gmail.com,
+649,Dec-26,Chennai,Meta,9582899228,Dec-2026,Active,,2026-12-14,Charles D Richardson,ccd.richards@gmail.com,
+650,Dec-26,Chennai,Meta,9566069948,Dec-2026,Meeting Done,2026-12-15,2026-12-15,Deenston,deenston@gmail.com,EC
+651,Dec-26,Bangalore,Meta,9036110441,Dec-2026,Meeting Scheduled,2026-12-20,2026-12-14,Babji,paidalababji@gmail.com,
+652,Dec-26,Bangalore,Google,8792737331,Dec-2026,Active,,2026-12-15,Rahul Saklani,rahul.saklani182@gmail.com,
+653,Dec-26,Bangalore,Meta,8074747819,Dec-2026,Waiting for floorplan,,2026-12-15,Keerthi Devireddy,devarintikeerthi25@gmail.com,
+654,Dec-26,Bangalore,Google,6200601176,Dec-2026,Active,,2026-12-15,Pranjali Jha,pranjalijha012@gmail.com,
+655,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active,,2026-12-15,Siva reddy,rdfplatinumrealty@gmail.com,
+656,Dec-26,Bangalore,Meta,9731727865,Dec-2026,Active,,2026-12-13,Javeed khan,javeed.jk327@gmail.com,
+657,Dec-26,Chennai,Organic,9524663776,Dec-2026,Active,,2026-12-13,Yogesh Vellingiri,yogu007@gmail.com,
+658,Dec-26,Bangalore,Meta,7760782417,Dec-2026,Waiting for floorplan,,2026-12-14,Juri Brahma,juri.brahma@gmail.com,
+659,Dec-26,Bangalore,Inbound,9916111904,Dec-2026,Meeting Done,2026-12-15,2026-12-15,Mamtha,mamtha@gmail.com.com,EC
+660,Dec-26,Bangalore,Meta,8122935682,Dec-2026,Active,,2026-12-12,Chandrakanth RM,ck22897@gmail.com,
+661,Dec-26,Chennai,Inbound,9738357687,Dec-2026,Waiting for floorplan,,2026-12-15,Jemima,NA,
+662,Dec-26,Chennai,Meta,9840801646,Dec-2026,Waiting for floorplan,,2026-12-15,praveen kumar,praveen_world99@yahoo.com,
+663,Dec-26,Chennai,Meta,8807477113,Dec-2026,Active,,2026-12-15,Priya Shanmugarajan,priyashanmugarajan20@gmail.com,
+664,Dec-26,Chennai,Meta,9940552464,Dec-2026,Active,,2026-12-15,Akash JP,akashjpnair@gmail.com,
+665,Dec-26,Chennai,Meta,6382036461,Dec-2026,Active,,2026-12-10,Pradeep kumar,pdp.surya1@gmail.com,
+666,Dec-26,Coimbatore,Meta,9842895915,Dec-2026,Active,,2026-12-16,Nandhakumar,nandhakumar.auditor@gmail.com,
+667,Dec-26,Bangalore,Meta,9380671187,Dec-2026,Waiting for floorplan,,2026-12-16,Radhika Shetty,radhikariyashetty@gmail.com,
+668,Dec-26,Chennai,Meta,9789020751,Dec-2026,Active,,2026-12-16,Jothi sankar k,nk.jothisankar@gmail.com,
+669,Dec-26,Bangalore,Google,9790904488,Dec-2026,Active,,2026-12-16,Karthikeyan,kkarthick10@gmail.com,
+670,Dec-26,Chennai,Inbound,9884040182,Dec-2026,On-Hold,,2026-12-15,Durga,durga@gmail.com.com,
