@@ -304,13 +304,47 @@ function load(leadsText, ccText, spendText) {
   render();
 }
 
-Promise.all(['data/leads.csv', 'data/call-center.csv', 'data/ad-spend.csv'].map(u => fetch(u, { cache: 'no-cache' })))
-  .then(async res => {
-    const mod = res[0].headers.get('Last-Modified');
-    $('updated').textContent = mod ? 'Last updated ' + new Date(mod).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Live data';
-    load(...await Promise.all(res.map(r => r.text())));
-  })
-  .catch(() => { $('updated').textContent = 'Could not load data'; });
+// The sync runs at these hours (IST), started by cron-job.org
+const SYNC_HOURS = [0, 8, 12, 16, 20];
+const IST_MS = 5.5 * 3600e3;
+const fmtTime = d => d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+// First sync time after the given moment
+function nextSync(after) {
+  const ist = new Date(after.getTime() + IST_MS);   // IST wall clock, read with UTC getters
+  for (let day = 0; day < 2; day++) for (const h of SYNC_HOURS) {
+    const t = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + day, h) - IST_MS;
+    if (t > after.getTime()) return new Date(t);
+  }
+}
+let lastMod = null;
+function showUpdated() {
+  if (!lastMod) return;
+  const last = new Date(lastMod), next = nextSync(last);
+  // A run takes a few minutes to show up; until then say it is on its way
+  const due = Date.now() >= next.getTime();
+  $('updated').textContent = `Last updated ${fmtTime(last)} · ` +
+    (due ? 'Updating now…' : `Next update at ${fmtTime(next)}`);
+}
+function loadAll() {
+  return Promise.all(['data/leads.csv', 'data/call-center.csv', 'data/ad-spend.csv'].map(u => fetch(u, { cache: 'no-cache' })))
+    .then(async res => {
+      lastMod = res[0].headers.get('Last-Modified');
+      if (!lastMod) $('updated').textContent = 'Live data';
+      showUpdated();
+      load(...await Promise.all(res.map(r => r.text())));
+    })
+    .catch(() => { $('updated').textContent = 'Could not load data'; });
+}
+loadAll();
+// Every 2 minutes: look for newer data and reload it, and keep the label current
+setInterval(async () => {
+  try {
+    const r = await fetch('data/leads.csv', { method: 'HEAD', cache: 'no-cache' });
+    const mod = r.headers.get('Last-Modified');
+    if (mod && mod !== lastMod) return loadAll();
+  } catch (e) {}
+  showUpdated();
+}, 120e3);
 
 $('presets').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
