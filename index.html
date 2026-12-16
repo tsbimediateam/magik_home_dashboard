@@ -216,7 +216,7 @@ function cityFromText(text) {
 const MAIN_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta', 'google', 'organic']);
 const inGroup = source => leadGroup === 'all' || (MAIN_SOURCES.has(clean(source).toLowerCase()) === (leadGroup === 'mgo'));
 let leadGroup = 'all';
-let LEADS = [], SPEND = [], MEETINGS = [], preset = 'today';
+let LEADS = [], SPEND = [], MEETINGS = [], ACTIVE = [], preset = 'today';
 
 function rangeFor(p) {
   const t = istToday();
@@ -249,7 +249,7 @@ function render() {
   const set = (id, v, sub) => { $(id).textContent = fmt(v); $(id + 'Sub').textContent = sub; };
   set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google · ${fmt(n(l => l.source === 'Organic'))} Organic`);
   const share = v => pct(v, tot) + ' of total leads';
-  const nNew = n(l => l.stage === 'New Lead'), nAct = n(l => l.stage === 'Active'), nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
+  const nNew = n(l => l.stage === 'New Lead'), nAct = ACTIVE.filter(a => inRange(a.date) && inGroup(a.source)).length, nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
   set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
   const ql = n(l => l.ql);
   set('lQL', ql, `QL% ${pct(ql, tot)}`);
@@ -319,6 +319,22 @@ function load(leadsText, ccText, spendText) {
       city: lead ? lead.city : (cityFromText(r['Location']) || NO_CITY),
       source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
     });
+  });
+  // Active leads: call center rows that are not Dead Lead, dated by the later of their created date and the
+  // first day of their QL month (a lead created in November but qualified in December counts in December)
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  ACTIVE = [];
+  cc.forEach(r => {
+    if (/dead/i.test(clean(r['Meeting Status']))) return;
+    const m = clean(r['QL month']).match(/^([a-z]{3})[a-z]*[-\s']*(\d{2,4})$/i);
+    const qlStart = m && MON[m[1].toLowerCase()] ? `${m[2].length === 2 ? '20' + m[2] : m[2]}-${String(MON[m[1].toLowerCase()]).padStart(2, '0')}-01` : '';
+    const created = clean(r['Created On']);
+    const date = [created, qlStart].filter(Boolean).sort().pop();
+    if (!date) return;
+    const ps = phonesIn(r['Phone number']);
+    const lead = ps.map(p => leadByPhone.get(p)).find(Boolean);
+    const src = clean(r['Lead Source']);
+    ACTIVE.push({ date, source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)') });
   });
   SPEND = Papa.parse(spendText, { header: true, skipEmptyLines: true }).data
     .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0 }));
