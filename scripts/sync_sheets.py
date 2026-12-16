@@ -30,7 +30,7 @@ LEADS_HEADER = [
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name',
 ]
-CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On']
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
@@ -153,6 +153,8 @@ def build_call_center(tabs):
                 # The meeting's date column is "Meeting Scheduled" (Aug: "Meeting scheduled", Sept: "Meeting Done")
                 'Meeting Date': meeting_date(get(r, date_col)),
                 'Created On': meeting_date(get(r, 'Created on')),
+                'Customer Name': str(get(r, 'Customer Name') or '').strip(),
+                'Email': str(get(r, 'Customer Email Id') or '').strip(),
             })
     # A lead in several months gets the status from its latest month on every row
     real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
