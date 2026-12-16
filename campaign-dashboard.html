@@ -81,6 +81,9 @@ body { background-color: #F7F4EF; color: #273D36; font-family: Inter, system-ui,
     <button type="button" role="tab" data-view="platform" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Platform</button>
     <button type="button" role="tab" data-view="campaign" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Campaign</button>
     <button type="button" role="tab" data-view="ads" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Ads</button>
+    <button type="button" role="tab" data-view="Bangalore" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Bangalore</button>
+    <button type="button" role="tab" data-view="Chennai" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Chennai</button>
+    <button type="button" role="tab" data-view="Coimbatore" aria-selected="false" class="tab px-6 py-2 text-sm font-semibold rounded-lg bg-white text-brand-forest border border-brand-beige hover:bg-brand-peach hover:text-brand-orange transition-all duration-150">Coimbatore</button>
   </nav>
 
   <div id="view"></div>
@@ -181,6 +184,7 @@ function loadLeads(text, callCenter) {
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']),
       campaign: clean(leadForm ? r['Campaign'] : r['Source Campaign']),
       ad: clean(leadForm ? r['Ad Name'] : r['Source Content']),
+      adset: leadForm ? '' : clean(r['Source Medium']),
       ql: has(QL) || stage === 'Quotation Sent',
       ms: has(MS),
       md: has(MD),
@@ -261,7 +265,7 @@ function applyFilters(spec) {
 
 // The values offered in a column's filter list
 function options(spec, col) {
-  if (spec.groups && col === 0) return spec.groups.map(g => g.label).concat(['Google', 'Meta']);
+  if (spec.groups && col === 0) return [...new Set(spec.groups.map(g => g.label).concat(spec.subNames || ['Google', 'Meta']))];
   const rows = spec.groups ? spec.groups.flatMap(g => g.subs) : spec.rows;
   const list = rows.map(r => ({ t: texts(r.label, r.s, spec.natc)[col], v: col ? metrics(r.s, spec.natc)[col - 1][0] : 0 }));
   const seen = new Map();
@@ -288,7 +292,7 @@ function table(spec) {
   const f = FILTERS[spec.id] || {};
   const th = heads.map((h, i) => {
     const on = f[i] ? ' text-brand-orange' : ' text-white/70 hover:text-white';
-    return `<th scope="col" class="py-3 ${i === 0 || i === 5 ? 'px-4' : 'px-3'} ${i === 0 ? 'text-left' : 'text-right'}${i === 5 ? ' font-bold' : ''}${i === heads.length - 1 ? '' : ' border-r border-white/10'}${i === 0 && spec.title === 'Ads' ? ' min-w-[280px]' : ''}">
+    return `<th scope="col" class="py-3 ${i === 0 || i === 5 ? 'px-4' : 'px-3'} ${i === 0 ? 'text-left' : 'text-right'}${i === 5 ? ' font-bold' : ''}${i === heads.length - 1 ? '' : ' border-r border-white/10'}${i === 0 && spec.title.includes('Ad') ? ' min-w-[280px]' : ''}">
       <span class="inline-flex items-center gap-1.5">${h}<button type="button" class="filter-btn${on}" data-table="${spec.id}" data-col="${i}" aria-label="Filter ${h}" title="Filter ${h}">${FILTER_ICON}</button></span></th>`;
   }).join('');
   const shown = applyFilters(spec);
@@ -379,35 +383,60 @@ function campaignView(leads, spend) {
   }).join('');
 }
 
+function adsView(leads, spend) {
+  const rows = groupRows(leads.filter(l => l.platform === 'Meta'), spend.filter(s => s.platform === 'Meta'), l => l.ad, s => s.ad)
+    .sort((a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq);
+  const unmatched = leads.filter(l => l.platform === 'Meta' && !l.ad).length;
+  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows }) +
+    (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
+}
+
 // Spend for one city: ad sets with a city code go to that city; the rest is split 40 / 40 / 20
 function spendFor(city, spend) {
   return spend.map(s => ({ ...s, spend: s.spend * (s.city ? (s.city === city ? 1 : 0) : ALL_CITIES_SPLIT[city]) }))
     .filter(s => s.spend > 0);
 }
 
-function adsView(leads, spend) {
-  const meta = leads.filter(l => l.platform === 'Meta');
-  const metaSpend = spend.filter(s => s.platform === 'Meta');
+// One city's Meta ads, grouped under their ad sets
+function cityView(city, leads, spend) {
+  const meta = leads.filter(l => l.platform === 'Meta' && l.city === city);
+  const metaSpend = spendFor(city, spend.filter(s => s.platform === 'Meta'));
+  // Lead-form leads carry no ad set: use the ad set that spent most on the same ad in this city
+  const adsetOfAd = new Map();
+  metaSpend.forEach(s => {
+    if (!s.adset || !s.ad) return;
+    const k = key(s.ad), cur = adsetOfAd.get(k) || {};
+    cur[s.adset] = (cur[s.adset] || 0) + s.spend; adsetOfAd.set(k, cur);
+  });
+  // Tracking links spell cities differently from Meta (CHE / Chennai, BEN / BLR / Bangalore, CBE / Coimbatore)
+  const setKey = n => key(n).replace(/chennai/g, 'che').replace(/bengaluru|bangalore|ben(?=[a-z]*\d|$)/g, 'blr').replace(/coimbatore/g, 'cbe');
+  const known = new Map(metaSpend.filter(s => s.adset).map(s => [setKey(s.adset), s.adset]));
+  const adsetOf = l => {
+    if (l.adset) return known.get(setKey(l.adset)) || l.adset;
+    const c = adsetOfAd.get(key(l.ad));
+    return c ? Object.entries(c).sort((x, y) => y[1] - x[1])[0][0] : 'Ad set not known';
+  };
+  const sets = new Map();
+  const get = name => { const k = setKey(name); if (!sets.has(k)) sets.set(k, { label: name, leads: [], spend: [] }); return sets.get(k); };
+  metaSpend.forEach(s => get(s.adset || 'Ad set not known').spend.push(s));
+  meta.filter(l => l.ad).forEach(l => get(adsetOf(l)).leads.push(l));
   const order = (a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq || b.s.spend - a.s.spend;
-  const dots = { Bangalore: 'bg-brand-orange', Chennai: 'bg-brand-forest', Coimbatore: 'bg-brand-forest' };
-  const html = CITIES.map(city => {
-    const rows = groupRows(meta.filter(l => l.city === city), spendFor(city, metaSpend), l => l.ad, s => s.ad).sort(order);
-    return heading(city, dots[city]) +
-      table({ id: 'ads-' + city.toLowerCase(), title: 'Ads', natc: true, natcLabel: 'L to NATC', rows, file: city + ' Ads' });
-  }).join('');
-  const unmatched = meta.filter(l => !l.ad).length;
-  const noCity = meta.filter(l => l.ad && !l.city).length;
-  return html +
+  const groups = [...sets.values()].map(g => {
+    const subs = groupRows(g.leads, g.spend, l => l.ad, s => s.ad).sort(order);
+    return { label: g.label, s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
+  }).filter(g => g.subs.length).sort(order);
+  const subNames = groups.flatMap(g => g.subs.map(r => r.label));
+  const noAd = meta.filter(l => !l.ad).length;
+  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads' }) +
     note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
-    (noCity ? note(`${noCity} Meta lead${noCity > 1 ? 's have' : ' has'} no city and ${noCity > 1 ? 'are' : 'is'} not shown here.`) : '') +
-    (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
+    (noAd ? note(`${noAd} ${city} Meta lead${noAd > 1 ? 's have' : ' has'} no ad name and ${noAd > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
 
 function render() {
   const leads = LEADS.filter(l => inRange(l.date));
   const spend = SPEND.filter(s => inRange(s.date));
   const views = { location: locationView, platform: platformView, campaign: campaignView, ads: adsView };
-  $('view').innerHTML = views[view](leads, spend);
+  $('view').innerHTML = views[view] ? views[view](leads, spend) : cityView(view, leads, spend);
 }
 
 // ---------- Excel export ----------
