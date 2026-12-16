@@ -130,7 +130,8 @@ def lsq_rows(host, access_key, secret_key):
     """All leads created since LSQ_FROM, as a list of lists with the sheet's header first,
     so build_leads treats them exactly like rows from the Zapier sheet."""
     import requests
-    base = f"https://{host.strip().removeprefix('https://').rstrip('/')}/v2/LeadManagement.svc"
+    host = re.sub(r'^https?://', '', host.strip()).split('/')[0].strip()  # keep just the host name
+    base = f"https://{host}/v2/LeadManagement.svc"
     auth = {'accessKey': access_key, 'secretKey': secret_key}
     meta = requests.get(f'{base}/LeadsMetaData.Get', params=auth, timeout=60)
     meta.raise_for_status()
