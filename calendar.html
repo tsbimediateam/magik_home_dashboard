@@ -183,7 +183,9 @@ function meetingType(code) {
   if (!c) return '';
   if (c.startsWith('SV')) return 'Site Visit';
   if (c.startsWith('VM')) return 'Virtual';
-  if (c.startsWith('EC')) return 'Experience Center';
+  if (c.startsWith('EC') || c.startsWith('EXPERIENCE')) return 'Experience Center';
+  if (c.startsWith('VIRTUAL')) return 'Virtual';
+  if (c.startsWith('SITE')) return 'Site Visit';
   return clean(code);
 }
 const TYPES = [['all', 'All'], ['Experience Center', 'Experience Center'], ['Virtual', 'Virtual'], ['Site Visit', 'Site Visit'], ['', 'Not set']];
@@ -219,6 +221,7 @@ function load(leadsText, ccText, spendText) {
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']),
       source: s === 'google' ? 'Google' : src,
       campaign: paid ? campaign : '', adset: paid ? adset : '', ad: paid ? ad : '',
+      type: meetingType(r['Meeting Type']),
     });
   });
   const seen = new Set();
@@ -241,7 +244,8 @@ function load(leadsText, ccText, spendText) {
       city: lead.city || cityFromText(r['Location']),
       source: lead.source || (ccSrc.toLowerCase() === 'google' ? 'Google' : ccSrc),
       campaign: lead.campaign || '', adset: lead.adset || '', ad: lead.ad || '',
-      type: meetingType(r['Meeting Type']),
+      // CRM's Meeting Type first, else the call center's code
+      type: lead.type || meetingType(r['Meeting Type']),
       inCrm: !!lead.name,
     });
   });
