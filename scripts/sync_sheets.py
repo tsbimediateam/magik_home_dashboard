@@ -173,7 +173,9 @@ def lead_rows(session):
             print(f'LeadSquared API: {len(rows) - 1} leads')
             return rows
         except Exception as e:  # keep the dashboard updating from the sheet
-            print(f'LeadSquared API failed ({type(e).__name__}); using the Zapier sheet instead.')
+            res = getattr(e, 'response', None)
+            detail = f'{res.status_code} at {res.url.split("?")[0]}: {res.text[:300]}' if res is not None else type(e).__name__
+            print(f'LeadSquared API failed ({detail}); using the Zapier sheet instead.')
     return get_values(session, LSQ_SHEET_ID, LSQ_TAB)
 
 
