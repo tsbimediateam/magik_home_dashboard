@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="date-presets.js"></script>
 <script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#b3ccc2","on-tertiary-fixed-variant":"#5f401d","error":"#ba1a1a","on-primary-fixed":"#091f19","on-surface-variant":"#424845","primary-fixed-dim":"#b3ccc2","on-tertiary-fixed":"#2c1700","outline":"#727875","secondary-container":"#d9e2dc","tertiary-container":"#4f3310","on-primary-container":"#8fa89e","surface-bright":"#fcf9f4","primary":"#112721","tertiary":"#361e00","on-error-container":"#93000a","surface-container-low":"#f6f3ee","background":"#fcf9f4","tertiary-fixed-dim":"#ebbe90","on-surface":"#1c1c19","surface-container-highest":"#e5e2dd","on-background":"#1c1c19","on-primary":"#ffffff","surface-tint":"#4c635b","secondary-fixed-dim":"#c0c9c3","primary-fixed":"#cfe8de","on-tertiary":"#ffffff","on-tertiary-container":"#c49b6f","surface-container-high":"#ebe8e3","error-container":"#ffdad6","on-secondary-fixed-variant":"#404944","surface-dim":"#dcdad5","inverse-surface":"#31302d","primary-container":"#273d36","secondary-fixed":"#dce5df","inverse-on-surface":"#f3f0eb","on-secondary-fixed":"#151d1a","secondary":"#58605c","on-secondary":"#ffffff","tertiary-fixed":"#ffdcbb","surface-variant":"#e5e2dd","on-error":"#ffffff","outline-variant":"#c2c8c4","surface-container":"#f0ede9","surface":"#fcf9f4","on-secondary-container":"#5c6560","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#354b44"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"4rem","space-md":"1rem","margin-lg":"4rem","space-xs":"0.25rem","gutter-lg":"2rem","space-xl":"2.5rem","space-lg":"1.5rem","gutter":"1.5rem","margin":"1.5rem","margin-md":"2.5rem","space-sm":"0.5rem"},"fontFamily":{"body-lg":["Inter"],"label-sm":["Inter"],"display":["Inter"],"headline-xl":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"],"body-sm":["Inter"],"metric-display":["Inter"],"headline-xl-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"]},"fontSize":{"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"400"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.04em","fontWeight":"600"}],"display":["3.5rem",{"lineHeight":"4rem","letterSpacing":"-0.03em","fontWeight":"300"}],"headline-xl":["2.5rem",{"lineHeight":"3rem","letterSpacing":"-0.025em","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"500"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.005em","fontWeight":"400"}],"metric-display":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.03em","fontWeight":"300"}],"headline-xl-mobile":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"400"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script>
 <style>
 body { font-family: Inter, sans-serif; }
@@ -34,6 +35,7 @@ body { font-family: Inter, sans-serif; }
 <main class="w-full pt-20 bg-surface min-h-screen">
 <div class="w-full max-w-[1440px] mx-auto px-6 md:px-8 py-6 flex flex-col gap-6">
 
+  <div id="presets"></div>
   <div class="w-full bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-30">
     <div class="flex flex-wrap items-end gap-4">
       <div class="flex flex-col gap-1.5">
@@ -299,8 +301,11 @@ function exportCsv() {
   URL.revokeObjectURL(a.href);
 }
 
+const dp = DatePresets.attach({ mount: $('presets'), from: $('dFrom'), to: $('dTo'),
+  fields: [$('dFrom').parentElement, $('dTo').parentElement] });
+
 function clearFilters() {
-  $('dFrom').value = ''; $('dTo').value = '';
+  dp.select(dp.initial, false);
   document.querySelectorAll('#sourceMenu input').forEach(i => { i.checked = true; });
 }
 
@@ -343,10 +348,7 @@ Promise.all([getText('data/leads.csv'), getText('data/call-center.csv')])
       .flatMap(r => phonesIn(clean(r['Phone number']))));
     const parsed = Papa.parse(leads, { header: true, skipEmptyLines: true, transformHeader: h => h.replace(/^\ufeff/, '').trim() });
     ROWS = parsed.data.filter(r => clean(r['Prospect ID']) || clean(r['Lead Name'])).map((r, i) => toRow(r, i));
-    const dates = ROWS.map(r => r[DATE]).filter(Boolean).sort();
-    $('dFrom').min = $('dTo').min = dates[0];
-    $('dFrom').max = $('dTo').max = dates[dates.length - 1];
-    buildSourceMenu(); renderHead(); apply();
+    buildSourceMenu(); renderHead(); dp.select(dp.initial);
   })
   .catch(url => { $('count').textContent = `Could not load ${url}`; });
 </script>

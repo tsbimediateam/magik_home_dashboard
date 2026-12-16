@@ -8,6 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="date-presets.js"></script>
 <script>
   tailwind.config = {
     theme: {
@@ -496,7 +497,9 @@ $('dFrom').addEventListener('change', onDatesChanged);
 $('dTo').addEventListener('change', onDatesChanged);
 
 let DATES = [];
-$('reset').addEventListener('click', () => { $('dFrom').value = DATES[0]; $('dTo').value = DATES[DATES.length - 1]; onDatesChanged(); });
+const dp = DatePresets.attach({ mount: $('dFrom').parentElement.parentElement, from: $('dFrom'), to: $('dTo'),
+  fields: [$('dFrom').parentElement, $('dTo').parentElement] });
+$('reset').addEventListener('click', () => dp.select(dp.initial));
 
 const getText = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(url));
 
@@ -505,12 +508,8 @@ Promise.all([getText('data/leads.csv'), getText('data/call-center.csv'), getText
     loadLeads(leads, callCenter);
     loadSpend(spend);
     DATES = LEADS.map(l => l.date).concat(SPEND.map(s => s.date)).filter(Boolean).sort();
-    $('dFrom').min = $('dTo').min = DATES[0];
-    $('dFrom').max = $('dTo').max = DATES[DATES.length - 1];
-    $('dFrom').value = DATES[0];
-    $('dTo').value = DATES[DATES.length - 1];
     $('status').textContent = `Data from ${DATES[0]} to ${DATES[DATES.length - 1]}`;
-    render();
+    dp.select(dp.initial);
   })
   .catch(url => { $('status').textContent = `Could not load ${url}`; });
 </script>
