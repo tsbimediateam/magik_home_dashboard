@@ -63,8 +63,21 @@ def parse_created_on(value):
     return s[:10], ''
 
 
+BACKFILL = os.path.join(os.path.dirname(__file__), '..', 'data', 'meeting-type-backfill.csv')
+
+
+def load_backfill():
+    """Prospect ID -> Meeting Type for leads created before the sheet had that column."""
+    try:
+        with open(BACKFILL, newline='', encoding='utf-8') as f:
+            return {r['Prospect ID']: r['Meeting Type'] for r in csv.DictReader(f)}
+    except FileNotFoundError:
+        return {}
+
+
 def build_leads(rows):
     """rows: the Leads tab as a list of lists, header first."""
+    backfill = load_backfill()
     header = [h.strip() for h in rows[0]]
     leads = {}
     for raw in rows[1:]:
@@ -83,6 +96,8 @@ def build_leads(rows):
         # stores -9884575662. Undo the sum to get the real number back.
         if re.fullmatch(r'-\d{9,}', out['Phone Number']):
             out['Phone Number'] = '91 ' + str(91 - int(out['Phone Number']))
+        if not out['Meeting Type']:
+            out['Meeting Type'] = backfill.get(pid, '')
         leads[pid] = out  # a repeated Prospect ID keeps its last row
     return list(leads.values())
 

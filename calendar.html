@@ -185,7 +185,7 @@ function meetingType(code) {
   if (c.startsWith('VM')) return 'Virtual';
   if (c.startsWith('EC') || c.startsWith('EXPERIENCE')) return 'Experience Center';
   if (c.startsWith('VIRTUAL')) return 'Virtual';
-  if (c.startsWith('SITE')) return 'Site Visit';
+  if (c.startsWith('SITE') || c.startsWith('RESIDENCE') || c.startsWith('OFFICE')) return 'Site Visit';
   return clean(code);
 }
 const TYPES = [['all', 'All'], ['Experience Center', 'Experience Center'], ['Virtual', 'Virtual'], ['Site Visit', 'Site Visit'], ['', 'Not set']];
