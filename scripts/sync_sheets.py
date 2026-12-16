@@ -75,9 +75,24 @@ def load_backfill():
         return {}
 
 
+NAME_FIX = os.path.join(os.path.dirname(__file__), '..', 'data', 'source-name-fix.csv')
+LOOKS_LIKE_DATE = re.compile(r'\d{4}-\d{2}-\d{2}( 00:00:00)?')
+
+
+def load_name_fix():
+    """(Prospect ID, field) -> real campaign/ad name, from a CRM export. Sheets turned names
+    ending in a date (e.g. '...-10Dec26') into dates; this puts the names back."""
+    try:
+        with open(NAME_FIX, newline='', encoding='utf-8') as f:
+            return {(r['Prospect ID'], r['Field']): r['Value'] for r in csv.DictReader(f)}
+    except FileNotFoundError:
+        return {}
+
+
 def build_leads(rows):
     """rows: the Leads tab as a list of lists, header first."""
     backfill = load_backfill()
+    name_fix = load_name_fix()
     header = [h.strip() for h in rows[0]]
     leads = {}
     for raw in rows[1:]:
@@ -96,6 +111,9 @@ def build_leads(rows):
         # stores -9884575662. Undo the sum to get the real number back.
         if re.fullmatch(r'-\d{9,}', out['Phone Number']):
             out['Phone Number'] = '91 ' + str(91 - int(out['Phone Number']))
+        for h in ('Source Campaign', 'Source Medium', 'Source Content'):
+            if LOOKS_LIKE_DATE.fullmatch(out[h]):
+                out[h] = name_fix.get((pid, h), '')
         if not out['Meeting Type']:
             out['Meeting Type'] = backfill.get(pid, '')
         leads[pid] = out  # a repeated Prospect ID keeps its last row
