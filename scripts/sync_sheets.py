@@ -330,14 +330,56 @@ def write_csv(path, header, rows):
         w.writerows(rows)
 
 
+# ---------- Lead sources shown on the dashboard ----------
+# Only Meta, Google, Organic, Inbound call, Website and Toll-free leads are shown.
+# Returns the name to store (spellings merged), or None to leave the lead out.
+def lead_source(raw):
+    s = str(raw or '').strip()
+    k = s.lower()
+    if k == 'fb lead ads':
+        return 'FB Lead Ads'  # kept apart: these leads take their campaign and ad from other columns
+    if k in ('meta', 'fb', 'facebook', 'online paid - meta') or k.startswith('ct-fb-') or 'meta ad' in k:
+        return 'Meta'
+    if k == 'google':
+        return 'Google'
+    if k == 'organic':
+        return 'Organic'
+    if k in ('inbound phone call', 'inbound'):
+        return 'Inbound Phone call'
+    if k == 'website':
+        return 'Website'
+    if k.replace(' ', '-') == 'toll-free':
+        return 'Toll-free'
+    return None
+
+
+def keep_sources(leads, calls):
+    leads = [dict(l, **{'Contact Source': lead_source(l['Contact Source'])}) for l in leads if lead_source(l['Contact Source'])]
+    phones = {re.sub(r'\D', '', l['Phone Number'])[-10:] for l in leads}
+    kept = []
+    for c in calls:
+        src = str(c.get('Lead Source') or '').strip()
+        k = src.lower()
+        if k.startswith('fb lead ad'):
+            name = 'FB Lead Ads'
+        else:
+            name = lead_source(src)
+        if name:
+            kept.append(dict(c, **{'Lead Source': name}))
+        elif not src and re.sub(r'\D', '', str(c.get('Phone number') or ''))[-10:] in phones:
+            kept.append(c)  # no source written: keep it when the phone belongs to a kept lead
+    return leads, kept
+
+
 def main():
     session = sheets_session()
     leads = build_leads(lead_rows(session))
     tabs = [(t, get_values(session, CALL_CENTER_SHEET_ID, f"'{t}'", render='UNFORMATTED_VALUE'))
             for t in tab_titles(session, CALL_CENTER_SHEET_ID) if month_of_tab(t)]
     calls = build_call_center(tabs)
+    leads, calls = keep_sources(leads, calls)
     # Guard against writing an empty file if a sheet comes back blank
-    if len(leads) < 100 or len(calls) < 50:
+    if len(leads) < 100 or len(calls) < 30:
         sys.exit(f'Too few rows read (leads {len(leads)}, call center {len(calls)}); data left unchanged.')
     write_csv(LEADS_CSV, LEADS_HEADER, leads)
     write_csv(CALL_CENTER_CSV, CALL_CENTER_HEADER, calls)
