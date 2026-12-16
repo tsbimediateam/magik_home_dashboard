@@ -379,11 +379,27 @@ function campaignView(leads, spend) {
   }).join('');
 }
 
+// Spend for one city: ad sets with a city code go to that city; the rest is split 40 / 40 / 20
+function spendFor(city, spend) {
+  return spend.map(s => ({ ...s, spend: s.spend * (s.city ? (s.city === city ? 1 : 0) : ALL_CITIES_SPLIT[city]) }))
+    .filter(s => s.spend > 0);
+}
+
 function adsView(leads, spend) {
-  const rows = groupRows(leads.filter(l => l.platform === 'Meta'), spend.filter(s => s.platform === 'Meta'), l => l.ad, s => s.ad)
-    .sort((a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq);
-  const unmatched = leads.filter(l => l.platform === 'Meta' && !l.ad).length;
-  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows }) +
+  const meta = leads.filter(l => l.platform === 'Meta');
+  const metaSpend = spend.filter(s => s.platform === 'Meta');
+  const order = (a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq || b.s.spend - a.s.spend;
+  const dots = { Bangalore: 'bg-brand-orange', Chennai: 'bg-brand-forest', Coimbatore: 'bg-brand-forest' };
+  const html = CITIES.map(city => {
+    const rows = groupRows(meta.filter(l => l.city === city), spendFor(city, metaSpend), l => l.ad, s => s.ad).sort(order);
+    return heading(city, dots[city]) +
+      table({ id: 'ads-' + city.toLowerCase(), title: 'Ads', natc: true, natcLabel: 'L to NATC', rows, file: city + ' Ads' });
+  }).join('');
+  const unmatched = meta.filter(l => !l.ad).length;
+  const noCity = meta.filter(l => l.ad && !l.city).length;
+  return html +
+    note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
+    (noCity ? note(`${noCity} Meta lead${noCity > 1 ? 's have' : ' has'} no city and ${noCity > 1 ? 'are' : 'is'} not shown here.`) : '') +
     (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
 
