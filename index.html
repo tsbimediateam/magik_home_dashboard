@@ -114,10 +114,10 @@ a { color: inherit; text-decoration: none; }
 
   <div class="wrap">
     <div class="filters" id="presets">
-      <button class="chip" data-p="today">Today</button>
+      <button class="chip on" data-p="today">Today</button>
       <button class="chip" data-p="yesterday">Yesterday</button>
       <button class="chip" data-p="7d">Last 7 Days</button>
-      <button class="chip on" data-p="month">This Month</button>
+      <button class="chip" data-p="month">This Month</button>
       <button class="chip" data-p="custom">Custom</button>
       <div class="custom" id="custom">
         <input type="date" id="dFrom" aria-label="From"> <span style="color:var(--muted)">to</span> <input type="date" id="dTo" aria-label="To">
@@ -197,7 +197,7 @@ function cityFromText(text) {
   return null;
 }
 
-let LEADS = [], SPEND = [], MEETINGS = [], preset = 'month';
+let LEADS = [], SPEND = [], MEETINGS = [], preset = 'today';
 
 function rangeFor(p) {
   const t = istToday();
