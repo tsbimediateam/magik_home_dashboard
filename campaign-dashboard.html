@@ -114,6 +114,9 @@ const MS_STATUSES = new Set([
 const MD_STATUSES = new Set([
   'Meeting Done', 'Meeting Done - Sep MS', 'Meeting Done - Aug MS', 'Meeting Done - Jul MS', 'Meeting Done - Oct MS', 'Meeting Done on Sep',
 ]);
+// Any "Meeting Done …" status (e.g. "Meeting Done - Nov MS") counts, so new months need no code change
+const isMD = s => MD_STATUSES.has(s) || /^meeting done\b/i.test(s);
+const isMS = s => MS_STATUSES.has(s) || isMD(s);
 
 const META_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta']);
 const CITIES = ['Bangalore', 'Chennai', 'Coimbatore'];
@@ -161,8 +164,8 @@ function loadLeads(text, callCenter) {
   const cc = Papa.parse(callCenter, { header: true, skipEmptyLines: true }).data;
   const phones = rows => new Set(rows.flatMap(r => phonesIn(clean(r['Phone number']))));
   const QL = phones(cc);
-  const MS = phones(cc.filter(r => MS_STATUSES.has(clean(r['Meeting Status']))));
-  const MD = phones(cc.filter(r => MD_STATUSES.has(clean(r['Meeting Status']))));
+  const MS = phones(cc.filter(r => isMS(clean(r['Meeting Status']))));
+  const MD = phones(cc.filter(r => isMD(clean(r['Meeting Status']))));
   const rows = Papa.parse(text, { header: true, skipEmptyLines: true, transformHeader: h => h.replace(/^﻿/, '').trim() }).data;
   LEADS = rows.map(r => {
     const platform = platformOf(r['Contact Source']);

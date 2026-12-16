@@ -152,6 +152,9 @@ let MS_PHONES = new Set();
 const MD_STATUSES = new Set([
   'Meeting Done', 'Meeting Done - Sep MS', 'Meeting Done - Aug MS', 'Meeting Done - Jul MS', 'Meeting Done - Oct MS', 'Meeting Done on Sep',
 ]);
+// Any "Meeting Done …" status (e.g. "Meeting Done - Nov MS") counts, so new months need no code change
+const isMD = s => MD_STATUSES.has(s) || /^meeting done\b/i.test(s);
+const isMS = s => MS_STATUSES.has(s) || isMD(s);
 let MD_PHONES = new Set();
 
 function phonesIn(text) {
@@ -334,9 +337,9 @@ Promise.all([getText('data/leads.csv'), getText('data/call-center.csv')])
   .then(([leads, callCenter]) => {
     const cc = Papa.parse(callCenter, { header: true, skipEmptyLines: true }).data;
     CALL_CENTER_PHONES = new Set(cc.flatMap(r => phonesIn(clean(r['Phone number']))));
-    MS_PHONES = new Set(cc.filter(r => MS_STATUSES.has(clean(r['Meeting Status'])))
+    MS_PHONES = new Set(cc.filter(r => isMS(clean(r['Meeting Status'])))
       .flatMap(r => phonesIn(clean(r['Phone number']))));
-    MD_PHONES = new Set(cc.filter(r => MD_STATUSES.has(clean(r['Meeting Status'])))
+    MD_PHONES = new Set(cc.filter(r => isMD(clean(r['Meeting Status'])))
       .flatMap(r => phonesIn(clean(r['Phone number']))));
     const parsed = Papa.parse(leads, { header: true, skipEmptyLines: true, transformHeader: h => h.replace(/^\ufeff/, '').trim() });
     ROWS = parsed.data.filter(r => clean(r['Prospect ID']) || clean(r['Lead Name'])).map((r, i) => toRow(r, i));

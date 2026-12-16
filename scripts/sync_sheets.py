@@ -79,6 +79,10 @@ def build_leads(rows):
         for h in ('Source Campaign', 'Source Medium', 'Source Content', 'Campaign', 'Ad Name'):
             if '%25' in out[h]:
                 out[h] = urllib.parse.unquote(out[h])
+        # Zapier sends "+91-9884575753"; Google Sheets reads it as the sum 91 - 9884575753 and
+        # stores -9884575662. Undo the sum to get the real number back.
+        if re.fullmatch(r'-\d{9,}', out['Phone Number']):
+            out['Phone Number'] = '91 ' + str(91 - int(out['Phone Number']))
         leads[pid] = out  # a repeated Prospect ID keeps its last row
     return list(leads.values())
 

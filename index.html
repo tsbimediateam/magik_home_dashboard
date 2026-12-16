@@ -1,50 +1,244 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Magick Home</title>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-          },
-          colors: {
-            brand: {
-              orange: "#E87524",
-              forest: "#273D36",
-              border: "#E7DFD3",
-              bg: "#F7F4EF",
-            }
-          }
-        },
-      },
-    };
-  </script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magick Home – Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F7F4EF;
-    }
-  </style>
+:root {
+  --orange: #E87524; --forest: #273D36; --forest-dark: #112721; --border: #E7DFD3;
+  --bg: #F7F4EF; --card: #FFFFFF; --muted: #6B7570; --peach: #FBE8D8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; background: var(--bg); color: var(--forest); -webkit-font-smoothing: antialiased; }
+.material-symbols-outlined { font-size: 20px; }
+a { color: inherit; text-decoration: none; }
+
+/* Sidebar */
+.side { position: fixed; inset: 0 auto 0 0; width: 240px; background: var(--card); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 40; transition: transform .2s; }
+.side .logo { height: 72px; display: flex; align-items: center; padding: 0 20px; border-bottom: 2px solid var(--orange); }
+.side .logo img { height: 34px; }
+.side nav { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+.side nav a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.side nav a:hover { background: var(--bg); color: var(--forest); }
+.side nav a.on { background: var(--forest); color: #fff; }
+.side nav .sep { margin: 10px 14px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9AA19D; }
+
+/* Main */
+.main { margin-left: 240px; min-height: 100vh; }
+.top { position: sticky; top: 0; z-index: 30; background: rgba(247,244,239,.92); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 32px; border-bottom: 1px solid var(--border); }
+.top h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.updated { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.updated .dot { width: 7px; height: 7px; border-radius: 50%; background: #3FA36B; }
+.menu-btn { display: none; border: 1px solid var(--border); background: var(--card); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; color: var(--forest); }
+
+.wrap { padding: 24px 32px 48px; max-width: 1280px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.chip { border: 1px solid var(--border); background: var(--card); color: var(--forest); border-radius: 999px;
+  padding: 9px 18px; font: 500 14px Inter, sans-serif; cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: var(--orange); color: var(--orange); }
+.chip.on { background: var(--forest); border-color: var(--forest); color: #fff; }
+.custom { display: none; align-items: center; gap: 8px; flex-wrap: wrap; }
+.custom.show { display: flex; }
+.custom input { height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; font: 14px Inter, sans-serif; color: var(--forest); background: var(--card); }
+.range { font-size: 13px; color: var(--muted); margin: 6px 0 24px; }
+
+.section { margin-bottom: 28px; }
+.section h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.grid { display: grid; gap: 16px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; position: relative; overflow: hidden; }
+.tile .label { font-size: 13px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.tile .label .material-symbols-outlined { font-size: 18px; color: var(--orange); }
+.tile .num { font-size: 32px; font-weight: 600; letter-spacing: -.02em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.tile .sub { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 16px; }
+.tile.hero { background: var(--forest); border-color: var(--forest); color: #fff; }
+.tile.hero .label, .tile.hero .sub { color: #B3CCC2; }
+.tile.hero .label .material-symbols-outlined { color: var(--orange); }
+.tile .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.loading .num { color: #C9CFCB; }
+
+@media (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 820px) {
+  .side { transform: translateX(-100%); box-shadow: 0 0 40px rgba(0,0,0,.15); }
+  .side.open { transform: none; }
+  .main { margin-left: 0; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .top, .wrap { padding-left: 16px; padding-right: 16px; }
+  .g3 { grid-template-columns: 1fr; }
+  .tile .num { font-size: 26px; }
+}
+@media (max-width: 420px) { .g4 { grid-template-columns: 1fr 1fr; gap: 10px; } .tile { padding: 16px; } }
+</style>
 </head>
-<body class="bg-[#F7F4EF] text-[#273D36] min-h-screen flex flex-col antialiased selection:bg-[#E87524]/20 selection:text-[#273D36]">
-<!-- Brand Header -->
-<header class="w-full bg-[#FFFFFF]/90 backdrop-blur-sm border-b-2 border-[#E87524] z-50 sticky top-0 transition-colors">
-<div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 md:h-24 flex items-center justify-between">
-<a class="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87524] rounded-lg p-1 transition-transform hover:opacity-95" href="index.html">
-<img alt="Magick Home" class="h-10 md:h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgUpVBkPc5hO72GugSV9ONDQnR5q90MfIcpMuxHgYqdBfgyxg7rObshjt_3hYVRqQyBI8QRcFotvcT_f12xUX-VAIHVFfN0vWOkHF1x8MQMRD4q7_GFqD2F770EXYB6GZ1_tOj_RgtC8qokVPXCIrtBXI61w1yxEGvReVWHTm_4-BkZSOd9l-A4T_cK1HXpA6BNyVWm49T4F1lr_0BdVTMq31Oj6qguNKJNz_ILc0tu5hWYFzUgZBNS3LqLSr0bSS0Hh0">
-</a>
+<body>
+
+<aside class="side" id="side">
+  <div class="logo"><a href="index.html"><img alt="Magick Home" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgUpVBkPc5hO72GugSV9ONDQnR5q90MfIcpMuxHgYqdBfgyxg7rObshjt_3hYVRqQyBI8QRcFotvcT_f12xUX-VAIHVFfN0vWOkHF1x8MQMRD4q7_GFqD2F770EXYB6GZ1_tOj_RgtC8qokVPXCIrtBXI61w1yxEGvReVWHTm_4-BkZSOd9l-A4T_cK1HXpA6BNyVWm49T4F1lr_0BdVTMq31Oj6qguNKJNz_ILc0tu5hWYFzUgZBNS3LqLSr0bSS0Hh0"></a></div>
+  <nav>
+    <a href="index.html" class="on"><span class="material-symbols-outlined">space_dashboard</span>Overview</a>
+    <div class="sep">Data</div>
+    <a href="crm.html"><span class="material-symbols-outlined">group</span>CRM Data</a>
+    <a href="call-center.html"><span class="material-symbols-outlined">headset_mic</span>Call Center Data</a>
+    <div class="sep">Dashboards</div>
+    <a href="leads-dashboard.html"><span class="material-symbols-outlined">target</span>Leads Dashboard</a>
+    <a href="campaign-dashboard.html"><span class="material-symbols-outlined">campaign</span>Campaign Dashboard</a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span class="material-symbols-outlined">menu</span></button>
+      <h1>Overview</h1>
+    </div>
+    <div class="updated"><span class="dot"></span><span id="updated">Loading…</span></div>
+  </header>
+
+  <div class="wrap">
+    <div class="filters" id="presets">
+      <button class="chip" data-p="today">Today</button>
+      <button class="chip" data-p="yesterday">Yesterday</button>
+      <button class="chip" data-p="7d">Last 7 Days</button>
+      <button class="chip on" data-p="month">This Month</button>
+      <button class="chip" data-p="custom">Custom</button>
+      <div class="custom" id="custom">
+        <input type="date" id="dFrom" aria-label="From"> <span style="color:var(--muted)">to</span> <input type="date" id="dTo" aria-label="To">
+      </div>
+    </div>
+    <div class="range" id="range"></div>
+
+    <div id="body" class="loading">
+      <section class="section">
+        <h2>Spends</h2>
+        <div class="grid g3">
+          <div class="tile hero"><div class="label"><span class="material-symbols-outlined">payments</span>Total Spends</div><div class="num" id="sTotal">–</div><div class="sub" id="sTotalSub"></div></div>
+          <div class="tile"><span class="bar" style="background:#1877F2"></span><div class="label"><span class="material-symbols-outlined">thumb_up</span>Meta Spends</div><div class="num" id="sMeta">–</div><div class="sub" id="sMetaSub"></div></div>
+          <div class="tile"><span class="bar" style="background:#34A853"></span><div class="label"><span class="material-symbols-outlined">search</span>Google Spends</div><div class="num" id="sGoogle">–</div><div class="sub" id="sGoogleSub"></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Leads</h2>
+        <div class="grid g4">
+          <div class="tile hero"><div class="label"><span class="material-symbols-outlined">groups</span>Total Leads</div><div class="num" id="lTotal">–</div><div class="sub" id="lTotalSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">fiber_new</span>New Leads</div><div class="num" id="lNew">–</div><div class="sub" id="lNewSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">bolt</span>Active Leads</div><div class="num" id="lActive">–</div><div class="sub" id="lActiveSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">block</span>Dead Leads</div><div class="num" id="lDead">–</div><div class="sub" id="lDeadSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">phone_disabled</span>NATC</div><div class="num" id="lNatc">–</div><div class="sub" id="lNatcSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">verified</span>Qualified Leads</div><div class="num" id="lQL">–</div><div class="sub" id="lQLSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">event</span>Meetings Scheduled</div><div class="num" id="lMS">–</div><div class="sub" id="lMSSub"></div></div>
+          <div class="tile"><div class="label"><span class="material-symbols-outlined">handshake</span>Meetings Done</div><div class="num" id="lMD">–</div><div class="sub" id="lMDSub"></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>
-</header>
-<!-- Centered Navigation Area -->
-<main class="flex-1 w-full flex items-center justify-center px-6 sm:px-8 lg:px-12 py-12 md:py-16 min-h-[calc(100vh-85px)]">
-<div class="w-full max-w-7xl mx-auto"><div class="max-w-4xl mx-auto w-full"><div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10"><!-- Card 1: CRM Data --><a href="crm.html" class="group relative bg-[#FFFFFF] rounded-2xl border border-[#E7DFD3] p-10 md:p-12 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#E87524]/50 hover:bg-[#FBE8D8]/15 transition-all duration-300 ease-out hover:-translate-y-2 cursor-pointer min-h-[300px]"><div class="flex items-start justify-between w-full"><div class="w-12 h-1 bg-[#E87524] rounded-full transition-all duration-300 group-hover:w-16"></div><div class="w-10 h-10 rounded-full flex items-center justify-center text-[#E87524] bg-[#FBE8D8]/30 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5"><span class="material-symbols-outlined text-[28px]">north_east</span></div></div><div class="my-auto py-3"><div class="w-20 h-20 rounded-2xl bg-[#F7F4EF] flex items-center justify-center text-[#273D36] group-hover:text-[#E87524] group-hover:bg-[#FBE8D8]/50 transition-all duration-300 shadow-sm"><svg class="w-12 h-12 stroke-current transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div></div><div><h2 class="text-2xl md:text-[26px] font-semibold text-[#273D36] tracking-tight group-hover:text-[#112721] transition-colors leading-tight">CRM Data</h2></div></a><!-- Card 2: Call Center Data --><a href="call-center.html" class="group relative bg-[#FFFFFF] rounded-2xl border border-[#E7DFD3] p-10 md:p-12 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#E87524]/50 hover:bg-[#FBE8D8]/15 transition-all duration-300 ease-out hover:-translate-y-2 cursor-pointer min-h-[300px]"><div class="flex items-start justify-between w-full"><div class="w-12 h-1 bg-[#E87524] rounded-full transition-all duration-300 group-hover:w-16"></div><div class="w-10 h-10 rounded-full flex items-center justify-center text-[#E87524] bg-[#FBE8D8]/30 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5"><span class="material-symbols-outlined text-[28px]">north_east</span></div></div><div class="my-auto py-3"><div class="w-20 h-20 rounded-2xl bg-[#F7F4EF] flex items-center justify-center text-[#273D36] group-hover:text-[#E87524] group-hover:bg-[#FBE8D8]/50 transition-all duration-300 shadow-sm"><svg class="w-12 h-12 stroke-current transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M19 16v-4a7 7 0 0 0-14 0v4"></path></svg></div></div><div><h2 class="text-2xl md:text-[26px] font-semibold text-[#273D36] tracking-tight group-hover:text-[#112721] transition-colors leading-tight">Call Center Data</h2></div></a><!-- Card 3: Leads Dashboard --><a href="leads-dashboard.html" class="group relative bg-[#FFFFFF] rounded-2xl border border-[#E7DFD3] p-10 md:p-12 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#E87524]/50 hover:bg-[#FBE8D8]/15 transition-all duration-300 ease-out hover:-translate-y-2 cursor-pointer min-h-[300px]"><div class="flex items-start justify-between w-full"><div class="w-12 h-1 bg-[#E87524] rounded-full transition-all duration-300 group-hover:w-16"></div><div class="w-10 h-10 rounded-full flex items-center justify-center text-[#E87524] bg-[#FBE8D8]/30 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5"><span class="material-symbols-outlined text-[28px]">north_east</span></div></div><div class="my-auto py-3"><div class="w-20 h-20 rounded-2xl bg-[#F7F4EF] flex items-center justify-center text-[#273D36] group-hover:text-[#E87524] group-hover:bg-[#FBE8D8]/50 transition-all duration-300 shadow-sm"><svg class="w-12 h-12 stroke-current transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path></svg></div></div><div><h2 class="text-2xl md:text-[26px] font-semibold text-[#273D36] tracking-tight group-hover:text-[#112721] transition-colors leading-tight">Leads Dashboard</h2></div></a><!-- Card 4: Campaign Dashboard --><a href="campaign-dashboard.html" class="group relative bg-[#FFFFFF] rounded-2xl border border-[#E7DFD3] p-10 md:p-12 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#E87524]/50 hover:bg-[#FBE8D8]/15 transition-all duration-300 ease-out hover:-translate-y-2 cursor-pointer min-h-[300px]"><div class="flex items-start justify-between w-full"><div class="w-12 h-1 bg-[#E87524] rounded-full transition-all duration-300 group-hover:w-16"></div><div class="w-10 h-10 rounded-full flex items-center justify-center text-[#E87524] bg-[#FBE8D8]/30 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5"><span class="material-symbols-outlined text-[28px]">north_east</span></div></div><div class="my-auto py-3"><div class="w-20 h-20 rounded-2xl bg-[#F7F4EF] flex items-center justify-center text-[#273D36] group-hover:text-[#E87524] group-hover:bg-[#FBE8D8]/50 transition-all duration-300 shadow-sm"><svg class="w-12 h-12 stroke-current transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path><path d="M21 9v6"></path></svg></div></div><div><h2 class="text-2xl md:text-[26px] font-semibold text-[#273D36] tracking-tight group-hover:text-[#112721] transition-colors leading-tight">Campaign Dashboard</h2></div></a></div></div></div>
-</main>
 
+<script>
+const $ = id => document.getElementById(id);
+const clean = s => (s ?? '').toString().trim();
+const fmt = n => n.toLocaleString('en-IN');
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '0%';
 
-</body></html>
+// Same rules as the Leads Dashboard
+const MS_STATUSES = new Set(['Meeting Done', 'Meeting Scheduled', 'Meeting Postponed', 'Meeting Incomplete']);
+const isMD = s => /^meeting done\b/i.test(s);
+const isMS = s => MS_STATUSES.has(s) || isMD(s);
+const phonesIn = text => (clean(text).match(/\d{10,}/g) || []).map(d => d.slice(-10));
+const last10 = v => { const d = clean(v).replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : d; };
+
+// Dates are compared as YYYY-MM-DD in India time
+const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+const shift = (iso, days) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+const nice = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+let LEADS = [], SPEND = [], preset = 'month';
+
+function rangeFor(p) {
+  const t = istToday();
+  if (p === 'today') return [t, t];
+  if (p === 'yesterday') { const y = shift(t, -1); return [y, y]; }
+  if (p === '7d') return [shift(t, -6), t];
+  if (p === 'month') return [t.slice(0, 8) + '01', t];
+  return [$('dFrom').value, $('dTo').value];
+}
+
+function render() {
+  const [from, to] = rangeFor(preset);
+  $('range').textContent = from && to ? (from === to ? nice(from) : `${nice(from)} – ${nice(to)}`) : 'Pick a start and end date';
+  const inRange = d => (!from || d >= from) && (!to || d <= to);
+
+  const sp = SPEND.filter(s => inRange(s.date));
+  const meta = sp.filter(s => s.platform === 'Meta').reduce((a, s) => a + s.spend, 0);
+  const google = sp.filter(s => s.platform === 'Google').reduce((a, s) => a + s.spend, 0);
+  const total = meta + google;
+  $('sTotal').textContent = inr(total);
+  $('sMeta').textContent = inr(meta); $('sMetaSub').textContent = pct(meta, total) + ' of spends';
+  $('sGoogle').textContent = inr(google); $('sGoogleSub').textContent = pct(google, total) + ' of spends';
+
+  const L = LEADS.filter(l => inRange(l.date));
+  const n = f => L.filter(f).length;
+  const tot = L.length;
+  $('sTotalSub').textContent = tot ? `Cost per lead ${inr(total / tot)}` : '';
+  const set = (id, v, sub) => { $(id).textContent = fmt(v); $(id + 'Sub').textContent = sub; };
+  set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google`);
+  const share = v => pct(v, tot) + ' of total leads';
+  const nNew = n(l => l.stage === 'New Lead'), nAct = n(l => l.stage === 'Active'), nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
+  set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
+  const ql = n(l => l.ql), ms = n(l => l.ms), md = n(l => l.md);
+  set('lQL', ql, `QL% ${pct(ql, tot)}`);
+  set('lMS', ms, `MS% ${pct(ms, ql)} of QL`);
+  set('lMD', md, `MD% ${pct(md, ms)} of MS`);
+  $('body').classList.remove('loading');
+}
+
+function load(leadsText, ccText, spendText) {
+  const cc = Papa.parse(ccText, { header: true, skipEmptyLines: true }).data;
+  const ccPhones = new Set(), msPhones = new Set(), mdPhones = new Set();
+  cc.forEach(r => {
+    const st = clean(r['Meeting Status']);
+    phonesIn(r['Phone number']).forEach(p => { ccPhones.add(p); if (isMS(st)) msPhones.add(p); if (isMD(st)) mdPhones.add(p); });
+  });
+  LEADS = Papa.parse(leadsText, { header: true, skipEmptyLines: true, transformHeader: h => h.replace(/^﻿/, '').trim() }).data.map(r => {
+    const p = last10(r['Phone Number']), stage = clean(r['Contact Stage']), src = clean(r['Contact Source']).toLowerCase();
+    return {
+      date: clean(r['Created On Date']), stage,
+      ql: ccPhones.has(p) || stage === 'Quotation Sent', ms: msPhones.has(p), md: mdPhones.has(p),
+      meta: ['meta', 'fb', 'fb lead ads', 'online paid - meta'].includes(src), google: src === 'google',
+    };
+  });
+  SPEND = Papa.parse(spendText, { header: true, skipEmptyLines: true }).data
+    .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0 }));
+  render();
+}
+
+Promise.all(['data/leads.csv', 'data/call-center.csv', 'data/ad-spend.csv'].map(u => fetch(u, { cache: 'no-cache' })))
+  .then(async res => {
+    const mod = res[0].headers.get('Last-Modified');
+    $('updated').textContent = mod ? 'Last updated ' + new Date(mod).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Live data';
+    load(...await Promise.all(res.map(r => r.text())));
+  })
+  .catch(() => { $('updated').textContent = 'Could not load data'; });
+
+$('presets').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  preset = b.dataset.p;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  $('custom').classList.toggle('show', preset === 'custom');
+  if (preset === 'custom' && !$('dFrom').value) { const [f, t] = rangeFor('month'); $('dFrom').value = f; $('dTo').value = t; }
+  render();
+});
+['dFrom', 'dTo'].forEach(id => $(id).addEventListener('change', render));
+$('menuBtn').addEventListener('click', () => $('side').classList.toggle('open'));
+document.addEventListener('click', e => { if (!e.target.closest('#side, #menuBtn')) $('side').classList.remove('open'); });
+</script>
+</body>
+</html>
