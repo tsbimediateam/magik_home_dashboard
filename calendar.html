@@ -198,9 +198,9 @@ function bhkOf(v) {
   const n = (t.match(/\d+(\.\d)?/g) || []);
   if (!n.length) return '';
   if (n.length > 1 || /UNIT|&|,/.test(t)) return 'Multiple';
-  return Number(n[0]) >= 5 ? '5+ BHK' : n[0] + ' BHK';
+  return Number(n[0]) >= 4 && (t.includes('+') || Number(n[0]) >= 5) ? '4+ BHK' : n[0] + ' BHK';
 }
-const BHKS = [['all', 'All'], ['1 BHK', '1 BHK'], ['2 BHK', '2 BHK'], ['2.5 BHK', '2.5 BHK'], ['3 BHK', '3 BHK'], ['4 BHK', '4 BHK'], ['5+ BHK', '5+ BHK'], ['Multiple', 'Multiple'], ['', 'Not set']];
+const BHKS = [['all', 'All'], ['1 BHK', '1 BHK'], ['2 BHK', '2 BHK'], ['2.5 BHK', '2.5 BHK'], ['3 BHK', '3 BHK'], ['4 BHK', '4 BHK'], ['4+ BHK', '4+ BHK'], ['Multiple', 'Multiple'], ['', 'Not set']];
 // Budget bucket from the team's range ("7 to 10L", "10L+") or, failing that, the budget text ("Explained 13-15L")
 function budgetOf(range, text) {
   const t = (clean(range) || clean(text)).toLowerCase();
@@ -210,9 +210,9 @@ function budgetOf(range, text) {
   const nums = (part.match(/\d+(\.\d+)?/g) || []).map(Number);
   if (!nums.length) return /inbound|visited/.test(t) ? '' : 'Not disclosed';
   const top = Math.max(...nums) + (/\+\s*$/.test(part.trim()) ? 0.1 : 0);
-  return top < 5 ? 'Under 5L' : top <= 7 ? '5–7L' : top <= 10 ? '7–10L' : top <= 15 ? '10–15L' : top <= 20 ? '15–20L' : '20L+';
+  return top <= 5 ? 'Up to 5L' : top <= 7 ? '5–7L' : top <= 10 ? '7–10L' : top <= 15 ? '10–15L' : top <= 20 ? '15–20L' : '20L+';
 }
-const BUDGETS = [['all', 'All'], ['Under 5L', 'Under 5L'], ['5–7L', '5–7L'], ['7–10L', '7–10L'], ['10–15L', '10–15L'], ['15–20L', '15–20L'], ['20L+', '20L+'], ['Not disclosed', 'Not disclosed'], ['', 'Not set']];
+const BUDGETS = [['all', 'All'], ['Up to 5L', 'Up to 5L'], ['5–7L', '5–7L'], ['7–10L', '7–10L'], ['10–15L', '10–15L'], ['15–20L', '15–20L'], ['20L+', '20L+'], ['Not disclosed', 'Not disclosed'], ['', 'Not set']];
 const F = { type: 'all', city: 'all', bhk: 'all', budget: 'all' };
 // Passes every filter except the one named (so each button can count what it would show)
 const passes = (e, except) => Object.entries(F).every(([k, v]) => k === except || v === 'all' || e[k] === v);
@@ -241,6 +241,7 @@ function load(leadsText, ccText, spendText) {
     const paid = META.has(s) || s === 'google';
     leads.set(last10(r['Phone Number']), {
       name: [clean(r['Contact First Name']), clean(r['Contact Last Name'])].filter(Boolean).join(' '),
+      bhk: clean(r['No of BHK']), budget: clean(r['Budget Range']),
       phone: last10(r['Phone Number']), email: clean(r['Email ID']),
       created: clean(r['Created On Date']), createdTime: clean(r['Created On Time']),
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']),
@@ -271,8 +272,10 @@ function load(leadsText, ccText, spendText) {
       campaign: lead.campaign || '', adset: lead.adset || '', ad: lead.ad || '',
       // CRM's Meeting Type first, else the call center's code
       type: lead.type || meetingType(r['Meeting Type']),
-      bhk: bhkOf(r['BHK']), bhkText: clean(r['BHK']),
-      budget: budgetOf(r['Budget Range'], r['Budget']), budgetText: clean(r['Budget']) || clean(r['Budget Range']),
+      // The call center's BHK and budget; when it has none (Aug–Oct tabs), the CRM's No of BHK and Budget Range
+      bhk: bhkOf(clean(r['BHK']) || lead.bhk), bhkText: clean(r['BHK']) || clean(lead.bhk),
+      budget: budgetOf(r['Budget Range'], r['Budget']) || budgetOf('', lead.budget),
+      budgetText: clean(r['Budget']) || clean(r['Budget Range']) || clean(lead.budget),
       inCrm: !!lead.name,
     });
   });

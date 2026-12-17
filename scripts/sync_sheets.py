@@ -28,7 +28,7 @@ SPEND_CSV = os.path.join(ROOT, 'data', 'ad-spend.csv')
 LEADS_HEADER = [
     'Prospect ID', 'Contact First Name', 'Contact Last Name', 'Email ID', 'Phone Number', 'Contact Source',
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
-    'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name', 'Meeting Type',
+    'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name', 'Meeting Type', 'No of BHK', 'Budget Range',
 ]
 CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type', 'Floor Plan', 'BHK', 'Budget', 'Budget Range']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
