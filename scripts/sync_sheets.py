@@ -30,7 +30,7 @@ LEADS_HEADER = [
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name', 'Meeting Type',
 ]
-CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type']
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type', 'Floor Plan']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
@@ -233,6 +233,7 @@ def build_call_center(tabs):
         label = dt.date(y, mo, 1).strftime('%b-%y')
         date_col = next((h for h in header if h.lower() in ('meeting scheduled', 'meeting done')), '')
         type_col = next((h for h in header if h.lower() == 'meeting type'), '')
+        plan_col = next((h for h in header if h.lower().replace(' ', '') == 'floorplan'), '')
         for r in rows[1:]:
             phone = clean_phone_cell(get(r, 'Phone number'))
             if not phone:
@@ -250,6 +251,7 @@ def build_call_center(tabs):
                 'Customer Name': str(get(r, 'Customer Name') or '').strip(),
                 'Email': str(get(r, 'Customer Email Id') or '').strip(),
                 'Meeting Type': str(get(r, type_col) or '').strip(),
+                'Floor Plan': str(get(r, plan_col) or '').strip(),
             })
     # A lead in several months gets the status from its latest month on every row
     real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
