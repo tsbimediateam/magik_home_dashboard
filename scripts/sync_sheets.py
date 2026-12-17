@@ -282,6 +282,18 @@ def build_call_center(tabs):
 
 # ---------- Ad spend ----------
 
+def campaign_key(name):
+    return re.sub(r'[\s\-_+\u200b]+', '', str(name)).lower()
+
+
+def load_leadgen():
+    path = os.path.join(ROOT, 'data', 'leadgen-campaigns.csv')
+    if not os.path.exists(path):
+        return set()
+    with open(path, newline='', encoding='utf-8') as f:
+        return {campaign_key(r['Campaign']) for r in csv.DictReader(f)}
+
+
 def merge_spend(existing, rows):
     """Replace the days the Porter sheet covers and keep every older day already saved.
 
@@ -310,8 +322,12 @@ def merge_spend(existing, rows):
     first, last = min(k[0] for k in fresh), max(k[0] for k in fresh)
     kept = [r for r in existing if not first <= r['Date'] <= last]
     new = [dict(zip(SPEND_HEADER, list(k) + [f'{v:.2f}'])) for k, v in fresh.items() if v]
-    # Sofa campaigns (CT-FB-MW-Sofa-…, TSBI-FB-MW-Sofa-…) are not interiors lead gen: leave them out everywhere
-    return sorted([r for r in kept + new if 'sofa' not in r['Campaign'].lower()], key=lambda r: (r['Date'], r['Platform'], r['Campaign'], r['Ad Set'], r['Ad']))
+    # Only Meta lead gen campaigns count (data/leadgen-campaigns.csv); sofa, brand, traffic, engagement and
+    # WhatsApp campaigns are left out everywhere. Google is not filtered.
+    leadgen = load_leadgen()
+    ok = lambda r: 'sofa' not in r['Campaign'].lower() and (
+        r['Platform'] != 'Meta' or not leadgen or campaign_key(r['Campaign']) in leadgen)
+    return sorted([r for r in kept + new if ok(r)], key=lambda r: (r['Date'], r['Platform'], r['Campaign'], r['Ad Set'], r['Ad']))
 
 
 # ---------- Google Sheets ----------
