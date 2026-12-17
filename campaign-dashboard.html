@@ -295,6 +295,8 @@ function cells(s, natc, total) {
 const FILTER_ICON = '<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7L3 4z"/></svg>';
 
 // Green dot = running in Meta today, red = paused (from data/active-ads.csv)
+// Meta campaigns whose objective is lead gen (data/leadgen-campaigns.csv); others are left out of the Campaign tab
+let LEADGEN = new Set();
 let ACTIVE = { campaign: new Set(), adset: new Set(), ad: new Set(), pair: new Set() };
 const akey = n => key(String(n).replace(/\u200b/g, ''));
 const dot = on => `<span title="${on ? 'Active' : 'Paused'}" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;background:${on ? '#16a34a' : '#dc2626'}"></span>`;
@@ -391,6 +393,7 @@ function campaignView(leads, spend) {
   const byName = (a, b) => a.label.localeCompare(b.label);
   return ['Meta', 'Google'].map(p => {
     const rows = groupRows(leads.filter(l => l.platform === p), spend.filter(s => s.platform === p), l => l.campaign, s => s.campaign)
+      .filter(r => p !== 'Meta' || !LEADGEN.size || LEADGEN.has(akey(r.label)))
       .sort(byName);
     const unmatched = leads.filter(l => !l.ghost && l.platform === p && !l.campaign).length;
     return heading(p, p === 'Meta' ? 'bg-brand-orange' : 'bg-brand-forest') +
@@ -564,8 +567,9 @@ $('reset').addEventListener('click', () => dp.select(dp.initial));
 
 const getText = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(url));
 
-Promise.all([getText('data/leads.csv'), getText('data/call-center.csv'), getText('data/ad-spend.csv'), getText('data/active-ads.csv').catch(() => '')])
-  .then(([leads, callCenter, spend, active]) => {
+Promise.all([getText('data/leads.csv'), getText('data/call-center.csv'), getText('data/ad-spend.csv'), getText('data/active-ads.csv').catch(() => ''), getText('data/leadgen-campaigns.csv').catch(() => '')])
+  .then(([leads, callCenter, spend, active, leadgen]) => {
+    Papa.parse(leadgen, { header: true, skipEmptyLines: true }).data.forEach(r => LEADGEN.add(akey(r.Campaign)));
     Papa.parse(active, { header: true, skipEmptyLines: true }).data.forEach(r => {
       ACTIVE.campaign.add(akey(r.Campaign)); ACTIVE.adset.add(akey(r['Ad Set'])); ACTIVE.ad.add(akey(r.Ad));
       ACTIVE.pair.add(akey(r['Ad Set']) + '|' + akey(r.Ad));
