@@ -294,6 +294,15 @@ function cells(s, natc, total) {
 
 const FILTER_ICON = '<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7L3 4z"/></svg>';
 
+// Green dot = running in Meta today, red = paused (from data/active-ads.csv)
+let ACTIVE = { campaign: new Set(), adset: new Set(), ad: new Set(), pair: new Set() };
+const akey = n => key(String(n).replace(/\u200b/g, ''));
+const dot = on => `<span title="${on ? 'Active' : 'Paused'}" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;background:${on ? '#16a34a' : '#dc2626'}"></span>`;
+const dotFor = (kind, name, parent) => {
+  if (!kind || /not known/i.test(name)) return '';
+  if (kind === 'pair') return dot(ACTIVE.pair.has(akey(parent) + '|' + akey(name)));
+  return dot(ACTIVE[kind].has(akey(name)));
+};
 function table(spec) {
   const heads = [spec.title, ...HEADS].concat(spec.natc ? ['NATC', spec.natcLabel || 'NATC %'] : []);
   const f = FILTERS[spec.id] || {};
@@ -308,12 +317,12 @@ function table(spec) {
   let tr;
   if (shown.groups) {
     tr = shown.groups.map(g =>
-      `<tr class="bg-brand-sage font-bold"><td class="${td0} text-sm font-semibold">${esc(g.label)}</td>${cells(g.s, spec.natc)}</tr>` +
-      g.subs.map(r => `<tr class="${r.label === 'Meta' ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} pl-8 font-medium text-gray-700">${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('')
+      `<tr class="bg-brand-sage font-bold"><td class="${td0} text-sm font-semibold">${dotFor(spec.dots && 'adset', g.label)}${esc(g.label)}</td>${cells(g.s, spec.natc)}</tr>` +
+      g.subs.map(r => `<tr class="${r.label === 'Meta' ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} pl-8 font-medium text-gray-700">${dotFor(spec.dots && 'pair', r.label, g.label)}${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('')
     ).join('');
   } else {
     tr = shown.rows.map((r, n) =>
-      `<tr class="${n % 2 ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} font-semibold">${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('');
+      `<tr class="${n % 2 ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} font-semibold">${dotFor(spec.dots, r.label)}${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('');
   }
   const empty = !(shown.groups || shown.rows).length;
   if (empty) tr = `<tr class="bg-white"><td colspan="${heads.length}" class="py-4 px-4 text-left text-gray-500 italic">No rows match the filters.</td></tr>`;
@@ -385,7 +394,7 @@ function campaignView(leads, spend) {
       .sort(byName);
     const unmatched = leads.filter(l => !l.ghost && l.platform === p && !l.campaign).length;
     return heading(p, p === 'Meta' ? 'bg-brand-orange' : 'bg-brand-forest') +
-      table({ id: 'campaign-' + p.toLowerCase(), title: p, natc: p === 'Meta', rows, file: p + ' Campaigns' }) +
+      table({ id: 'campaign-' + p.toLowerCase(), title: p, natc: p === 'Meta', rows, file: p + ' Campaigns', dots: p === 'Meta' && 'campaign' }) +
       (unmatched ? note(`${unmatched} ${p} lead${unmatched > 1 ? 's have' : ' has'} no campaign name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
   }).join('');
 }
@@ -394,7 +403,7 @@ function adsView(leads, spend) {
   const rows = groupRows(leads.filter(l => l.platform === 'Meta'), spend.filter(s => s.platform === 'Meta'), l => l.ad, s => s.ad)
     .sort((a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq);
   const unmatched = leads.filter(l => !l.ghost && l.platform === 'Meta' && !l.ad).length;
-  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows }) +
+  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows, dots: 'ad' }) +
     (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
 
@@ -434,7 +443,7 @@ function cityView(city, leads, spend) {
   }).filter(g => g.subs.length).sort(order);
   const subNames = groups.flatMap(g => g.subs.map(r => r.label));
   const noAd = meta.filter(l => !l.ghost && !l.ad).length;
-  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads' }) +
+  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads', dots: true }) +
     note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
     (noAd ? note(`${noAd} ${city} Meta lead${noAd > 1 ? 's have' : ' has'} no ad name and ${noAd > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
@@ -555,8 +564,12 @@ $('reset').addEventListener('click', () => dp.select(dp.initial));
 
 const getText = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(url));
 
-Promise.all([getText('data/leads.csv'), getText('data/call-center.csv'), getText('data/ad-spend.csv')])
-  .then(([leads, callCenter, spend]) => {
+Promise.all([getText('data/leads.csv'), getText('data/call-center.csv'), getText('data/ad-spend.csv'), getText('data/active-ads.csv').catch(() => '')])
+  .then(([leads, callCenter, spend, active]) => {
+    Papa.parse(active, { header: true, skipEmptyLines: true }).data.forEach(r => {
+      ACTIVE.campaign.add(akey(r.Campaign)); ACTIVE.adset.add(akey(r['Ad Set'])); ACTIVE.ad.add(akey(r.Ad));
+      ACTIVE.pair.add(akey(r['Ad Set']) + '|' + akey(r.Ad));
+    });
     loadLeads(leads, callCenter);
     loadSpend(spend);
     DATES = LEADS.map(l => l.date).concat(SPEND.map(s => s.date)).filter(Boolean).sort();
