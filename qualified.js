@@ -1,12 +1,12 @@
 // Qualified leads (QL), shared by every page.
 // A QL is a call center row with Floor Plan = Yes and Meeting Status = Active, Meeting Postponed,
-// Meeting Scheduled or Waiting for floor plan. It counts in its QL month: its date is the later of
+// Meeting Scheduled, Waiting for floor plan or Meeting Done (any "Meeting Done …"). It counts in its QL month: its date is the later of
 // the row's Created On date and the first day of its QL month, so a lead created in November but
 // qualified in December counts in December. A phone counts once per QL month.
 const Qualified = (() => {
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
   const txt = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
-  const STATUS = /^(active|meeting postponed|meeting scheduled|waiting for floor ?plan)$/i;
+  const STATUS = /^(active|meeting postponed|meeting scheduled|waiting for floor ?plan|meeting done\b.*)$/i;
   const phones = v => (String(v || '').match(/\d{10,}/g) || []).map(d => d.slice(-10));
 
   // First day of the QL month ("Dec-2026", "Dec-26", "December 2026") as YYYY-MM-DD
