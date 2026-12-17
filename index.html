@@ -149,7 +149,7 @@ a { color: inherit; text-decoration: none; }
         <div class="head2"><h2>Leads</h2>
           <div class="seg" id="groups">
             <button class="on" data-g="all">All</button>
-            <button data-g="mgo">Meta + Google + Organic</button>
+            <button data-g="mgo">Meta + Google + Organic + Inbound</button>
             <button data-g="others">Others</button>
           </div>
         </div>
@@ -214,7 +214,7 @@ function cityFromText(text) {
 }
 
 // Lead source groups for the buttons next to "Leads"
-const MAIN_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta', 'google', 'organic']);
+const MAIN_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta', 'google', 'organic', 'inbound phone call']);
 const inGroup = source => leadGroup === 'all' || (MAIN_SOURCES.has(clean(source).toLowerCase()) === (leadGroup === 'mgo'));
 let leadGroup = 'all';
 let LEADS = [], SPEND = [], MEETINGS = [], ACTIVE = [], QLS = [], preset = 'today';
@@ -248,7 +248,7 @@ function render() {
   const allTot = LEADS.filter(l => inRange(l.date) && (l.meta || l.google)).length;
   $('sTotalSub').textContent = allTot ? `Cost per lead ${inr(total / allTot)}` : '';
   const set = (id, v, sub) => { $(id).textContent = fmt(v); $(id + 'Sub').textContent = sub; };
-  set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google · ${fmt(n(l => l.source === 'Organic'))} Organic`);
+  set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google · ${fmt(n(l => l.source === 'Organic'))} Organic · ${fmt(n(l => l.source === 'Inbound Phone call'))} Inbound`);
   const share = v => pct(v, tot) + ' of total leads';
   const nNew = n(l => l.stage === 'New Lead'), nAct = ACTIVE.filter(a => inRange(a.date) && inGroup(a.source)).length, nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
   set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
