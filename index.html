@@ -363,9 +363,12 @@ function showUpdated() {
     (due ? 'Updating now…' : `Next update at ${fmtTime(next)}`);
 }
 function loadAll() {
+  // data/last-sync.txt holds the time of the last sync run, written even when no data changed
+  const stamp = fetch('data/last-sync.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
   return Promise.all(['data/leads.csv', 'data/call-center.csv', 'data/ad-spend.csv'].map(u => fetch(u, { cache: 'no-cache' })))
     .then(async res => {
-      lastMod = res[0].headers.get('Last-Modified');
+      const synced = (await stamp).trim();
+      lastMod = synced && !isNaN(new Date(synced)) ? synced : res[0].headers.get('Last-Modified');
       if (!lastMod) $('updated').textContent = 'Live data';
       showUpdated();
       load(...await Promise.all(res.map(r => r.text())));
@@ -376,8 +379,8 @@ loadAll();
 // Every 2 minutes: look for newer data and reload it, and keep the label current
 setInterval(async () => {
   try {
-    const r = await fetch('data/leads.csv', { method: 'HEAD', cache: 'no-cache' });
-    const mod = r.headers.get('Last-Modified');
+    const r = await fetch('data/last-sync.txt', { cache: 'no-cache' });
+    const mod = r.ok ? (await r.text()).trim() : '';
     if (mod && mod !== lastMod) return loadAll();
   } catch (e) {}
   showUpdated();

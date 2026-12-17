@@ -393,6 +393,9 @@ def main():
     else:
         write_csv(SPEND_CSV, SPEND_HEADER, spend)
         print(f'ad spend rows {len(spend)}')
+    # The dashboard shows this as "Last updated", so it moves on every run even when no data changed
+    with open(os.path.join(ROOT, 'data', 'last-sync.txt'), 'w') as f:
+        f.write(dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') + '\n')
 
 
 if __name__ == '__main__':
