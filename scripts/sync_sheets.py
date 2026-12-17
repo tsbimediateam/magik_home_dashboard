@@ -30,7 +30,7 @@ LEADS_HEADER = [
     'Source Campaign', 'Source Medium', 'Source Content', 'Contact Stage', 'Created On Date', 'Created On Time',
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name', 'Meeting Type',
 ]
-CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type', 'Floor Plan']
+CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type', 'Floor Plan', 'BHK', 'Budget', 'Budget Range']
 SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
 
 IST = dt.timedelta(hours=5, minutes=30)
@@ -234,6 +234,9 @@ def build_call_center(tabs):
         date_col = next((h for h in header if h.lower() in ('meeting scheduled', 'meeting done')), '')
         type_col = next((h for h in header if h.lower() == 'meeting type'), '')
         plan_col = next((h for h in header if h.lower().replace(' ', '') == 'floorplan'), '')
+        bhk_col = next((h for h in header if h.lower() == 'bhk'), '')
+        budget_col = next((h for h in header if h.lower() in ('budget range', 'budget')), '')
+        br_col = next((h for h in header if h.lower() == 'br'), '')  # the team's budget bucket, e.g. "7 to 10L"
         for r in rows[1:]:
             phone = clean_phone_cell(get(r, 'Phone number'))
             if not phone:
@@ -252,6 +255,9 @@ def build_call_center(tabs):
                 'Email': str(get(r, 'Customer Email Id') or '').strip(),
                 'Meeting Type': str(get(r, type_col) or '').strip(),
                 'Floor Plan': str(get(r, plan_col) or '').strip(),
+                'BHK': str(get(r, bhk_col) or '').strip(),
+                'Budget': str(get(r, budget_col) or '').strip(),
+                'Budget Range': str(get(r, br_col) or '').strip(),
             })
     # A lead in several months gets the status from its latest month on every row
     real_phone = lambda p: len(re.sub(r'\D', '', p)) >= 8
@@ -259,8 +265,15 @@ def build_call_center(tabs):
     # ...and the latest meeting date that was filled in
     latest_date = {x['Phone number']: x['Meeting Date'] for x in records if real_phone(x['Phone number']) and x['Meeting Date']}
     latest_type = {x['Phone number']: x['Meeting Type'] for x in records if real_phone(x['Phone number']) and x['Meeting Type']}
+    # BHK and budget: the latest value filled in for the phone
+    latest_more = {}
+    for x in records:
+        if real_phone(x['Phone number']):
+            d = latest_more.setdefault(x['Phone number'], {})
+            d.update({k: x[k] for k in ('BHK', 'Budget', 'Budget Range') if x[k]})
     for i, x in enumerate(records, 1):
         x['Sr. No'] = str(i)
+        x.update(latest_more.get(x['Phone number'], {}))
         x['Meeting Type'] = latest_type.get(x['Phone number'], x['Meeting Type'])
         x['Meeting Status'] = latest.get(x['Phone number'], x['Meeting Status'])
         x['Meeting Date'] = latest_date.get(x['Phone number'], x['Meeting Date'])
