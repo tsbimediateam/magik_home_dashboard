@@ -392,6 +392,12 @@ def main():
     tabs = [(t, get_values(session, CALL_CENTER_SHEET_ID, f"'{t}'", render='UNFORMATTED_VALUE'))
             for t in tab_titles(session, CALL_CENTER_SHEET_ID) if month_of_tab(t)]
     calls = build_call_center(tabs)
+    # A call center row's Created On is typed by hand; use the lead's created date from the CRM when the phone matches
+    crm_created = {re.sub(r'\D', '', l['Phone Number'])[-10:]: l['Created On Date'] for l in leads if l['Created On Date']}
+    for c in calls:
+        d = crm_created.get(re.sub(r'\D', '', str(c.get('Phone number') or ''))[-10:])
+        if d:
+            c['Created On'] = d
     leads, calls = keep_sources(leads, calls)
     # Guard against writing an empty file if a sheet comes back blank
     if len(leads) < 100 or len(calls) < 30:
