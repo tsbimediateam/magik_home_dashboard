@@ -169,7 +169,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <h2>Leads by City</h2>
         <div class="src"><table>
-          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
         </table></div>
       </section>
@@ -177,7 +177,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <h2>Leads by Source</h2>
         <div class="src"><table>
-          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="srcBody"></tbody><tfoot id="srcFoot"></tfoot>
         </table></div>
       </section>
@@ -273,8 +273,8 @@ function render() {
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const breakdown = (field, body, foot, last) => {
     const by = {};
-    const grp = k => by[k] ||= { n: 0, act: 0, ql: 0, ms: 0, md: 0 };
-    L.forEach(l => grp(l[field]).n++);
+    const grp = k => by[k] ||= { n: 0, dead: 0, act: 0, ql: 0, ms: 0, md: 0 };
+    L.forEach(l => { const g = grp(l[field]); g.n++; if (l.stage === 'Dead Lead') g.dead++; });
     AR.forEach(a => grp(a[field]).act++);
     QLR.forEach(q => grp(q[field]).ql++);
     MS.forEach(m => grp(m[field]).ms++);
@@ -282,6 +282,7 @@ function render() {
     const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
     // Each number with its conversion: leads → active, active → QL, QL → MS, QL → MD
     const cells = g => `<td class="r"><b>${fmt(g.n)}</b></td>
+      <td class="r">${fmt(g.dead)}<span class="rate">${pct(g.dead, g.n)} of leads</span></td>
       <td class="r">${fmt(g.act)}<span class="rate">${pct(g.act, g.n)} of leads</span></td>
       <td class="r">${fmt(g.ql)}<span class="rate">${pct(g.ql, g.act)} of active</span></td>
       <td class="r">${fmt(g.ms)}<span class="rate">${pct(g.ms, g.ql)} of QL</span></td>
@@ -289,8 +290,8 @@ function render() {
     $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td>
       <td class="barcell"><div style="display:flex;align-items:center;gap:8px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:40px;text-align:right">${pct(g.n, tot)}</span></div></td>
       ${cells(g)}</tr>`).join('')
-      : '<tr><td colspan="7" class="empty">No leads in this period</td></tr>';
-    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, act: AR.length, ql, ms, md })}</tr>` : '';
+      : '<tr><td colspan="8" class="empty">No leads in this period</td></tr>';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, act: AR.length, ql, ms, md })}</tr>` : '';
   };
   breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
   breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
