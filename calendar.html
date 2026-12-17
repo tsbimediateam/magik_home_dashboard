@@ -143,6 +143,8 @@ a { color: inherit; text-decoration: none; }
     <div class="filters">
       <div class="fgroup" id="fType"><span class="lbl">Meeting type</span></div>
       <div class="fgroup" id="fCity"><span class="lbl">Location</span></div>
+      <div class="fgroup" id="fBhk"><span class="lbl">BHK</span></div>
+      <div class="fgroup" id="fBudget"><span class="lbl">Budget</span></div>
     </div>
     <div id="cal"></div>
   </div>
@@ -190,7 +192,30 @@ function meetingType(code) {
 }
 const TYPES = [['all', 'All'], ['Experience Center', 'Experience Center'], ['Virtual', 'Virtual'], ['Site Visit', 'Site Visit'], ['', 'Not set']];
 const CITIES = [['all', 'All'], ['Bangalore', 'Bangalore'], ['Chennai', 'Chennai'], ['Coimbatore', 'Coimbatore'], ['', 'Other / Not set']];
-let fType = 'all', fCity = 'all';
+// BHK as written by the call center ("3 BHK ", "4BHK", "2 BHK, 3BHK") -> one label
+function bhkOf(v) {
+  const t = clean(v).toUpperCase();
+  const n = (t.match(/\d+(\.\d)?/g) || []);
+  if (!n.length) return '';
+  if (n.length > 1 || /UNIT|&|,/.test(t)) return 'Multiple';
+  return Number(n[0]) >= 5 ? '5+ BHK' : n[0] + ' BHK';
+}
+const BHKS = [['all', 'All'], ['1 BHK', '1 BHK'], ['2 BHK', '2 BHK'], ['2.5 BHK', '2.5 BHK'], ['3 BHK', '3 BHK'], ['4 BHK', '4 BHK'], ['5+ BHK', '5+ BHK'], ['Multiple', 'Multiple'], ['', 'Not set']];
+// Budget bucket from the team's range ("7 to 10L", "10L+") or, failing that, the budget text ("Explained 13-15L")
+function budgetOf(range, text) {
+  const t = (clean(range) || clean(text)).toLowerCase();
+  if (!t) return '';
+  if (/not disclosed|open|no idea/.test(t) && !/\d/.test(t)) return 'Not disclosed';
+  const part = t.includes('explained') ? t.slice(t.lastIndexOf('explained')) : t;
+  const nums = (part.match(/\d+(\.\d+)?/g) || []).map(Number);
+  if (!nums.length) return /inbound|visited/.test(t) ? '' : 'Not disclosed';
+  const top = Math.max(...nums) + (/\+\s*$/.test(part.trim()) ? 0.1 : 0);
+  return top < 5 ? 'Under 5L' : top <= 7 ? '5–7L' : top <= 10 ? '7–10L' : top <= 15 ? '10–15L' : top <= 20 ? '15–20L' : '20L+';
+}
+const BUDGETS = [['all', 'All'], ['Under 5L', 'Under 5L'], ['5–7L', '5–7L'], ['7–10L', '7–10L'], ['10–15L', '10–15L'], ['15–20L', '15–20L'], ['20L+', '20L+'], ['Not disclosed', 'Not disclosed'], ['', 'Not set']];
+const F = { type: 'all', city: 'all', bhk: 'all', budget: 'all' };
+// Passes every filter except the one named (so each button can count what it would show)
+const passes = (e, except) => Object.entries(F).every(([k, v]) => k === except || v === 'all' || e[k] === v);
 
 const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 const iso = d => d.toISOString().slice(0, 10);
@@ -246,6 +271,8 @@ function load(leadsText, ccText, spendText) {
       campaign: lead.campaign || '', adset: lead.adset || '', ad: lead.ad || '',
       // CRM's Meeting Type first, else the call center's code
       type: lead.type || meetingType(r['Meeting Type']),
+      bhk: bhkOf(r['BHK']), bhkText: clean(r['BHK']),
+      budget: budgetOf(r['Budget Range'], r['Budget']), budgetText: clean(r['Budget']) || clean(r['Budget Range']),
       inCrm: !!lead.name,
     });
   });
@@ -264,18 +291,20 @@ function render() {
   if (!from || !to || from > to) { $('cal').innerHTML = '<div class="empty">Pick a start and end date.</div>'; $('count').textContent = ''; return; }
   const inDates = EVENTS.filter(e => e.date >= from && e.date <= to);
   // Each button shows how many meetings it would show, given the other filter
-  const chips = (el, list, cur, attr, other) => {
+  const chips = (el, list, cur, attr, other, hideEmpty) => {
     const base = inDates.filter(other);
     $(el).innerHTML = $(el).firstElementChild.outerHTML + list.map(([k, l]) => {
       const n = k === 'all' ? base.length : base.filter(e => e[attr] === k).length;
-      if (k === '' && !n && cur !== '') return '';
+      if ((k === '' || hideEmpty) && k !== 'all' && !n && cur !== k) return '';
       const dot = attr === 'city' && k !== 'all' ? `<span class="dot" style="--c:${CITY_COLOR[k]}"></span>` : '';
       return `<button class="f${cur === k ? ' on' : ''}" data-k="${esc(k)}">${dot}${esc(l)}${attr === 'type' && k !== 'all' && k !== '' ? ' Meetings' : ''}: <b>${n}</b></button>`;
     }).join('');
   };
-  chips('fType', TYPES, fType, 'type', e => fCity === 'all' || e.city === fCity);
-  chips('fCity', CITIES, fCity, 'city', e => fType === 'all' || e.type === fType);
-  const ev = inDates.filter(e => (fType === 'all' || e.type === fType) && (fCity === 'all' || e.city === fCity));
+  chips('fType', TYPES, F.type, 'type', e => passes(e, 'type'));
+  chips('fCity', CITIES, F.city, 'city', e => passes(e, 'city'));
+  chips('fBhk', BHKS, F.bhk, 'bhk', e => passes(e, 'bhk'), true);
+  chips('fBudget', BUDGETS, F.budget, 'budget', e => passes(e, 'budget'), true);
+  const ev = inDates.filter(e => passes(e));
   $('count').textContent = `${ev.length.toLocaleString('en-IN')} meeting${ev.length === 1 ? '' : 's'}`;
   const byDay = {};
   ev.forEach(e => (byDay[e.date] ||= []).push(e));
@@ -319,6 +348,7 @@ function showEvent(e) {
     field('Email ID', e.email ? `<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>` : '', true) +
     field('Lead created on', e.created ? fmtCreated(e.created, e.createdTime) : '') +
     field('City', e.city) + field('Source', e.source) + field('Meeting type', e.type) +
+    field('BHK', e.bhkText) + field('Budget', esc(e.budgetText) + (e.budget && e.budget !== e.budgetText ? ` <span style="color:var(--muted)">(${esc(e.budget)})</span>` : ''), true) +
     field('Campaign name', e.campaign) + field('Ad set name', e.adset) + field('Ad name', e.ad) +
     (e.inCrm ? '' : '<p style="font-size:12px;color:var(--muted)">Not found in the CRM data; details are from the call center sheet.</p>'));
 }
@@ -328,13 +358,13 @@ $('cal').addEventListener('click', e => {
   if (ev) return showEvent(EVENTS[+ev.dataset.i]);
   const more = e.target.closest('.more');
   if (more) {
-    const list = EVENTS.filter(x => x.date === more.dataset.day && (fType === 'all' || x.type === fType) && (fCity === 'all' || x.city === fCity));
+    const list = EVENTS.filter(x => x.date === more.dataset.day && passes(x));
     openPanel(niceDate(more.dataset.day), `${list.length} meetings`,
       '<div class="list" style="margin-top:14px">' + list.map(x => `<button class="ev" style="--c:${CITY_COLOR[x.city || '']}" data-i="${EVENTS.indexOf(x)}">${esc(x.name)} <span style="color:var(--muted);font-weight:400">· ${esc(x.city || 'Other')}</span></button>`).join('') + '</div>');
   }
 });
-$('fType').addEventListener('click', e => { const b = e.target.closest('.f'); if (b) { fType = b.dataset.k; render(); } });
-$('fCity').addEventListener('click', e => { const b = e.target.closest('.f'); if (b) { fCity = b.dataset.k; render(); } });
+[['fType', 'type'], ['fCity', 'city'], ['fBhk', 'bhk'], ['fBudget', 'budget']].forEach(([id, k]) =>
+  $(id).addEventListener('click', e => { const b = e.target.closest('.f'); if (b) { F[k] = b.dataset.k; render(); } }));
 $('pBody').addEventListener('click', e => { const ev = e.target.closest('.ev'); if (ev) showEvent(EVENTS[+ev.dataset.i]); });
 $('pClose').addEventListener('click', closePanel);
 $('shade').addEventListener('click', closePanel);
