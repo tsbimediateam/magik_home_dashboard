@@ -247,8 +247,8 @@ function render() {
   const L = LEADS.filter(l => inRange(l.date) && inGroup(l.source));
   const n = f => L.filter(f).length;
   const tot = L.length;
-  // Cost per lead = spend / Meta + Google + Organic + Inbound leads in the dates, whatever lead group is picked
-  const allTot = LEADS.filter(l => inRange(l.date) && MAIN_SOURCES.has(l.source.toLowerCase())).length;
+  // Cost per lead = spend / all leads in the dates (every source the dashboard shows), whatever lead group is picked
+  const allTot = LEADS.filter(l => inRange(l.date)).length;
   $('sTotalSub').textContent = allTot ? `Cost per lead ${inr(total / allTot)}` : '';
   const set = (id, v, sub) => { $(id).textContent = fmt(v); $(id + 'Sub').textContent = sub; };
   set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google · ${fmt(n(l => l.source === 'Organic'))} Organic · ${fmt(n(l => l.source === 'Inbound Phone call'))} Inbound`);
