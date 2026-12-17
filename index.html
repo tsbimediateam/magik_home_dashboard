@@ -77,7 +77,8 @@ a { color: inherit; text-decoration: none; }
 .src tr:last-child td { border-bottom: 0; }
 .src .r { text-align: right; }
 .src tfoot td { font-weight: 600; background: var(--bg); }
-.src .barcell { width: 40%; min-width: 120px; }
+.src .barcell { width: 22%; min-width: 110px; }
+.src .rate { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
 .src .track { height: 8px; border-radius: 4px; background: #F0EBE3; }
 .src .fill { height: 8px; border-radius: 4px; background: var(--orange); }
 .src .empty { color: var(--muted); text-align: center; padding: 24px; }
@@ -168,7 +169,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <h2>Leads by City</h2>
         <div class="src"><table>
-          <thead><tr><th>City</th><th class="r">Leads</th><th class="barcell">Share</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
         </table></div>
       </section>
@@ -176,7 +177,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <h2>Leads by Source</h2>
         <div class="src"><table>
-          <thead><tr><th>Source</th><th class="r">Leads</th><th class="barcell">Share</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="srcBody"></tbody><tfoot id="srcFoot"></tfoot>
         </table></div>
       </section>
@@ -250,7 +251,7 @@ function render() {
   const set = (id, v, sub) => { $(id).textContent = fmt(v); $(id + 'Sub').textContent = sub; };
   set('lTotal', tot, `${fmt(n(l => l.meta))} Meta · ${fmt(n(l => l.google))} Google · ${fmt(n(l => l.source === 'Organic'))} Organic · ${fmt(n(l => l.source === 'Inbound Phone call'))} Inbound`);
   const share = v => pct(v, tot) + ' of total leads';
-  const nNew = n(l => l.stage === 'New Lead'), nAct = ACTIVE.filter(a => inRange(a.date) && inGroup(a.source)).length, nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
+  const nNew = n(l => l.stage === 'New Lead'), AR = ACTIVE.filter(a => inRange(a.date) && inGroup(a.source)), nAct = AR.length, nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
   set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
   const QLR = QLS.filter(q => inRange(q.date) && inGroup(q.source));
   const ql = QLR.length;
@@ -272,17 +273,24 @@ function render() {
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const breakdown = (field, body, foot, last) => {
     const by = {};
-    const grp = k => by[k] ||= { n: 0, ql: 0, ms: 0, md: 0 };
+    const grp = k => by[k] ||= { n: 0, act: 0, ql: 0, ms: 0, md: 0 };
     L.forEach(l => grp(l[field]).n++);
+    AR.forEach(a => grp(a[field]).act++);
     QLR.forEach(q => grp(q[field]).ql++);
     MS.forEach(m => grp(m[field]).ms++);
     MD.forEach(m => grp(m[field]).md++);
     const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
-    $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td><td class="r"><b>${fmt(g.n)}</b></td>
-      <td class="barcell"><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:44px;text-align:right">${pct(g.n, tot)}</span></div></td>
-      <td class="r">${fmt(g.ql)}</td><td class="r">${fmt(g.ms)}</td><td class="r">${fmt(g.md)}</td></tr>`).join('')
-      : '<tr><td colspan="6" class="empty">No leads in this period</td></tr>';
-    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td class="r">${fmt(tot)}</td><td></td><td class="r">${fmt(ql)}</td><td class="r">${fmt(ms)}</td><td class="r">${fmt(md)}</td></tr>` : '';
+    // Each number with its conversion: leads → active, active → QL, QL → MS, QL → MD
+    const cells = g => `<td class="r"><b>${fmt(g.n)}</b></td>
+      <td class="r">${fmt(g.act)}<span class="rate">${pct(g.act, g.n)} of leads</span></td>
+      <td class="r">${fmt(g.ql)}<span class="rate">${pct(g.ql, g.act)} of active</span></td>
+      <td class="r">${fmt(g.ms)}<span class="rate">${pct(g.ms, g.ql)} of QL</span></td>
+      <td class="r">${fmt(g.md)}<span class="rate">${pct(g.md, g.ql)} of QL</span></td>`;
+    $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td>
+      <td class="barcell"><div style="display:flex;align-items:center;gap:8px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:40px;text-align:right">${pct(g.n, tot)}</span></div></td>
+      ${cells(g)}</tr>`).join('')
+      : '<tr><td colspan="7" class="empty">No leads in this period</td></tr>';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, act: AR.length, ql, ms, md })}</tr>` : '';
   };
   breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
   breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
@@ -350,7 +358,7 @@ function load(leadsText, ccText, spendText) {
     const ps = phonesIn(r['Phone number']);
     const lead = ps.map(p => leadByPhone.get(p)).find(Boolean);
     const src = clean(r['Lead Source']);
-    ACTIVE.push({ date, source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)') });
+    ACTIVE.push({ date, city: cityFromText(r['Location']) || (lead ? lead.city : NO_CITY), source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)') });
   });
   SPEND = Papa.parse(spendText, { header: true, skipEmptyLines: true }).data
     .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0 }));
