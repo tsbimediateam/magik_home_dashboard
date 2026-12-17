@@ -9,6 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="date-presets.js"></script>
+<script src="qualified.js"></script>
 <script>
   tailwind.config = {
     theme: {
@@ -180,17 +181,22 @@ function loadLeads(text, callCenter) {
     const leadForm = clean(r['Contact Source']).toLowerCase() === 'fb lead ads';
     return {
       date: clean(r['Created On Date']) || clean(r['Created On']).slice(0, 10),
-      platform,
+      platform, phones: ph,
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']),
       campaign: clean(leadForm ? r['Campaign'] : r['Source Campaign']),
       ad: clean(leadForm ? r['Ad Name'] : r['Source Content']),
       adset: leadForm ? '' : clean(r['Source Medium']),
-      ql: has(QL) || stage === 'Quotation Sent',
       ms: has(MS),
       md: has(MD),
       natc: stage === 'Not able to Connect',
     };
   }).filter(Boolean);
+  const byPhone = new Map();
+  LEADS.forEach(l => l.phones.forEach(p => byPhone.set(p, l)));
+  Qualified.rows(cc).forEach(q => {
+    const lead = q.phones.map(p => byPhone.get(p)).find(Boolean);
+    if (lead) LEADS.push({ ...lead, date: q.date, ghost: true });
+  });
 }
 
 function loadSpend(text) {
@@ -218,11 +224,12 @@ function inRange(d) {
 // Totals for a group of leads plus its spend
 function stats(leads, spend) {
   return {
-    lsq: leads.length,
-    ql: leads.filter(l => l.ql).length,
-    ms: leads.filter(l => l.ms).length,
-    md: leads.filter(l => l.md).length,
-    natc: leads.filter(l => l.natc).length,
+    // QLs come in as copies of their lead dated by the QL month (ghost: true); they count only as QL
+    lsq: leads.filter(l => !l.ghost).length,
+    ql: leads.filter(l => l.ghost).length,
+    ms: leads.filter(l => !l.ghost && l.ms).length,
+    md: leads.filter(l => !l.ghost && l.md).length,
+    natc: leads.filter(l => !l.ghost && l.natc).length,
     spend,
   };
 }
@@ -346,7 +353,7 @@ function locationView(leads, spend) {
       label: p, s: stats(leads.filter(l => l.city === city && l.platform === p), citySpend[city + '|' + p] || 0),
     })),
   }));
-  const noCity = leads.filter(l => !l.city).length;
+  const noCity = leads.filter(l => !l.ghost && !l.city).length;
   return table({ id: 'location', title: 'Location', natc: true, groups }) +
     (noCity ? note(`${noCity} lead${noCity > 1 ? 's have' : ' has'} no Store Location or Property City and ${noCity > 1 ? 'are' : 'is'} not shown.`) : '');
 }
@@ -376,7 +383,7 @@ function campaignView(leads, spend) {
   return ['Meta', 'Google'].map(p => {
     const rows = groupRows(leads.filter(l => l.platform === p), spend.filter(s => s.platform === p), l => l.campaign, s => s.campaign)
       .sort(byName);
-    const unmatched = leads.filter(l => l.platform === p && !l.campaign).length;
+    const unmatched = leads.filter(l => !l.ghost && l.platform === p && !l.campaign).length;
     return heading(p, p === 'Meta' ? 'bg-brand-orange' : 'bg-brand-forest') +
       table({ id: 'campaign-' + p.toLowerCase(), title: p, natc: p === 'Meta', rows, file: p + ' Campaigns' }) +
       (unmatched ? note(`${unmatched} ${p} lead${unmatched > 1 ? 's have' : ' has'} no campaign name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
@@ -386,7 +393,7 @@ function campaignView(leads, spend) {
 function adsView(leads, spend) {
   const rows = groupRows(leads.filter(l => l.platform === 'Meta'), spend.filter(s => s.platform === 'Meta'), l => l.ad, s => s.ad)
     .sort((a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq);
-  const unmatched = leads.filter(l => l.platform === 'Meta' && !l.ad).length;
+  const unmatched = leads.filter(l => !l.ghost && l.platform === 'Meta' && !l.ad).length;
   return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows }) +
     (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
@@ -426,7 +433,7 @@ function cityView(city, leads, spend) {
     return { label: g.label, s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
   }).filter(g => g.subs.length).sort(order);
   const subNames = groups.flatMap(g => g.subs.map(r => r.label));
-  const noAd = meta.filter(l => !l.ad).length;
+  const noAd = meta.filter(l => !l.ghost && !l.ad).length;
   return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads' }) +
     note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
     (noAd ? note(`${noAd} ${city} Meta lead${noAd > 1 ? 's have' : ' has'} no ad name and ${noAd > 1 ? 'are' : 'is'} not shown here.`) : '');

@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="qualified.js"></script>
 <style>
 :root {
   --orange: #E87524; --forest: #273D36; --forest-dark: #112721; --border: #E7DFD3;
@@ -216,7 +217,7 @@ function cityFromText(text) {
 const MAIN_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta', 'google', 'organic']);
 const inGroup = source => leadGroup === 'all' || (MAIN_SOURCES.has(clean(source).toLowerCase()) === (leadGroup === 'mgo'));
 let leadGroup = 'all';
-let LEADS = [], SPEND = [], MEETINGS = [], ACTIVE = [], preset = 'today';
+let LEADS = [], SPEND = [], MEETINGS = [], ACTIVE = [], QLS = [], preset = 'today';
 
 function rangeFor(p) {
   const t = istToday();
@@ -251,7 +252,8 @@ function render() {
   const share = v => pct(v, tot) + ' of total leads';
   const nNew = n(l => l.stage === 'New Lead'), nAct = ACTIVE.filter(a => inRange(a.date) && inGroup(a.source)).length, nDead = n(l => l.stage === 'Dead Lead'), nNatc = n(l => l.stage === 'Not able to Connect');
   set('lNew', nNew, share(nNew)); set('lActive', nAct, share(nAct)); set('lDead', nDead, share(nDead)); set('lNatc', nNatc, share(nNatc));
-  const ql = n(l => l.ql);
+  const QLR = QLS.filter(q => inRange(q.date) && inGroup(q.source));
+  const ql = QLR.length;
   set('lQL', ql, `QL% ${pct(ql, tot)}`);
   // Meetings count by the meeting's date. This Month shows every meeting scheduled this month, including the
   // days still ahead; a meeting can only be done up to today.
@@ -271,7 +273,8 @@ function render() {
   const breakdown = (field, body, foot, last) => {
     const by = {};
     const grp = k => by[k] ||= { n: 0, ql: 0, ms: 0, md: 0 };
-    L.forEach(l => { const g = grp(l[field]); g.n++; g.ql += l.ql; });
+    L.forEach(l => grp(l[field]).n++);
+    QLR.forEach(q => grp(q[field]).ql++);
     MS.forEach(m => grp(m[field]).ms++);
     MD.forEach(m => grp(m[field]).md++);
     const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
@@ -299,7 +302,7 @@ function load(leadsText, ccText, spendText) {
       date: clean(r['Created On Date']), stage, phone: p,
       city: cityFromText(r['Store Location']) || cityFromText(r['Property City']) || NO_CITY,
       source: src === 'google' ? 'Google' : (clean(r['Contact Source']) || '(Blank)'),
-      ql: ccPhones.has(p) || stage === 'Quotation Sent', ms: msPhones.has(p), md: mdPhones.has(p),
+      ms: msPhones.has(p), md: mdPhones.has(p),
       meta: ['meta', 'fb', 'fb lead ads', 'online paid - meta'].includes(src), google: src === 'google',
     };
   });
@@ -319,6 +322,15 @@ function load(leadsText, ccText, spendText) {
       city: lead ? lead.city : (cityFromText(r['Location']) || NO_CITY),
       source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
     });
+  });
+  QLS = Qualified.rows(cc).map(q => {
+    const lead = q.phones.map(p => leadByPhone.get(p)).find(Boolean);
+    const src = clean(q.row['Lead Source']);
+    return {
+      date: q.date,
+      city: lead ? lead.city : (cityFromText(q.row['Location']) || NO_CITY),
+      source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
+    };
   });
   // Active leads: call center rows that are not Dead Lead, dated by the later of their created date and the
   // first day of their QL month (a lead created in November but qualified in December counts in December)
