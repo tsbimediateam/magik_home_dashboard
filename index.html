@@ -306,6 +306,10 @@ function load(leadsText, ccText, spendText) {
       meta: ['meta', 'fb', 'fb lead ads', 'online paid - meta'].includes(src), google: src === 'google',
     };
   });
+  // Leads with no city in the CRM take the call center's Location
+  const ccCity = new Map();
+  cc.forEach(r => { const c = cityFromText(r['Location']); if (c) phonesIn(r['Phone number']).forEach(p => ccCity.set(p, c)); });
+  LEADS.forEach(l => { if (l.city === NO_CITY && ccCity.has(l.phone)) l.city = ccCity.get(l.phone); });
   // One meeting per call center phone, dated by its Meeting Scheduled date; linked to its CRM lead when there is one
   const leadByPhone = new Map(LEADS.map(l => [l.phone, l]));
   const seen = new Set();
@@ -319,7 +323,7 @@ function load(leadsText, ccText, spendText) {
     const src = clean(r['Lead Source']);
     MEETINGS.push({
       date, done: isMD(st), leadDate: lead ? lead.date : '',
-      city: lead ? lead.city : (cityFromText(r['Location']) || NO_CITY),
+      city: cityFromText(r['Location']) || (lead ? lead.city : NO_CITY),  // the call center's Location comes first
       source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
     });
   });
@@ -328,7 +332,7 @@ function load(leadsText, ccText, spendText) {
     const src = clean(q.row['Lead Source']);
     return {
       date: q.date,
-      city: lead ? lead.city : (cityFromText(q.row['Location']) || NO_CITY),
+      city: cityFromText(q.row['Location']) || (lead ? lead.city : NO_CITY),
       source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)'),
     };
   });
