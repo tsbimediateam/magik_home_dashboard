@@ -169,7 +169,7 @@ a { color: inherit; text-decoration: none; }
       </section>
 
       <section class="section">
-        <h2>Leads by City</h2>
+        <div class="head2"><h2>Leads by City</h2><div class="seg tview" id="tvCity"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
           <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
@@ -177,7 +177,7 @@ a { color: inherit; text-decoration: none; }
       </section>
 
       <section class="section">
-        <h2>Leads by Source</h2>
+        <div class="head2"><h2>Leads by Source</h2><div class="seg tview" id="tvSrc"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
           <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="srcBody"></tbody><tfoot id="srcFoot"></tfoot>
@@ -220,6 +220,7 @@ function cityFromText(text) {
 const MAIN_SOURCES = new Set(['meta', 'fb', 'fb lead ads', 'online paid - meta', 'google', 'organic', 'inbound phone call']);
 const inGroup = source => leadGroup === 'all' || (MAIN_SOURCES.has(clean(source).toLowerCase()) === (leadGroup === 'mgo'));
 let leadGroup = 'all';
+let tableView = 'all';
 let LEADS = [], SPEND = [], MEETINGS = [], ACTIVE = [], QLS = [], preset = 'today';
 
 function rangeFor(p) {
@@ -279,21 +280,23 @@ function render() {
     L.forEach(l => { const g = grp(l[field]); g.n++; if (l.stage === 'Dead Lead') g.dead++; });
     AR.forEach(a => grp(a[field]).act++);
     QLR.forEach(q => grp(q[field]).ql++);
-    MS.forEach(m => grp(m[field]).ms++);
-    MD.forEach(m => grp(m[field]).md++);
+    // "This month": only meetings of leads created in the picked dates. "All": every meeting in the dates, no %.
+    const own = tableView === 'month', TMS = own ? MS.filter(isNew) : MS, TMD = own ? MD.filter(isNew) : MD;
+    TMS.forEach(m => grp(m[field]).ms++);
+    TMD.forEach(m => grp(m[field]).md++);
     const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
     // Each number with its conversion: leads → active, active → QL, QL → MS, QL → MD
     const cells = g => `<td class="r"><b>${fmt(g.n)}</b></td>
       <td class="r">${fmt(g.dead)}<span class="rate">${pct(g.dead, g.n)} of leads</span></td>
       <td class="r">${fmt(g.act)}<span class="rate">${pct(g.act, g.n)} of leads</span></td>
-      <td class="r">${fmt(g.ql)}<span class="rate">${pct(g.ql, g.act)} of active</span></td>
-      <td class="r">${fmt(g.ms)}<span class="rate">${pct(g.ms, g.ql)} of QL</span></td>
-      <td class="r">${fmt(g.md)}<span class="rate">${pct(g.md, g.ql)} of QL</span></td>`;
+      <td class="r">${fmt(g.ql)}${own ? `<span class="rate">${pct(g.ql, g.act)} of active</span>` : ''}</td>
+      <td class="r">${fmt(g.ms)}${own ? `<span class="rate">${pct(g.ms, g.ql)} of QL</span>` : ''}</td>
+      <td class="r">${fmt(g.md)}${own ? `<span class="rate">${pct(g.md, g.ql)} of QL</span>` : ''}</td>`;
     $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td>
       <td class="barcell"><div style="display:flex;align-items:center;gap:8px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:40px;text-align:right">${pct(g.n, tot)}</span></div></td>
       ${cells(g)}</tr>`).join('')
       : '<tr><td colspan="8" class="empty">No leads in this period</td></tr>';
-    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, act: AR.length, ql, ms, md })}</tr>` : '';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, act: AR.length, ql, ms: TMS.length, md: TMD.length })}</tr>` : '';
   };
   breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
   breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
@@ -413,6 +416,12 @@ setInterval(async () => {
   showUpdated();
 }, 120e3);
 
+document.querySelectorAll('.tview').forEach(el => el.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tableView = b.dataset.v;
+  document.querySelectorAll('.tview button').forEach(x => x.classList.toggle('on', x.dataset.v === tableView));
+  render();
+}));
 $('groups').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   leadGroup = b.dataset.g;
