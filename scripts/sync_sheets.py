@@ -310,7 +310,8 @@ def merge_spend(existing, rows):
     first, last = min(k[0] for k in fresh), max(k[0] for k in fresh)
     kept = [r for r in existing if not first <= r['Date'] <= last]
     new = [dict(zip(SPEND_HEADER, list(k) + [f'{v:.2f}'])) for k, v in fresh.items() if v]
-    return sorted(kept + new, key=lambda r: (r['Date'], r['Platform'], r['Campaign'], r['Ad Set'], r['Ad']))
+    # Sofa campaigns (CT-FB-MW-Sofa-…, TSBI-FB-MW-Sofa-…) are not interiors lead gen: leave them out everywhere
+    return sorted([r for r in kept + new if 'sofa' not in r['Campaign'].lower()], key=lambda r: (r['Date'], r['Platform'], r['Campaign'], r['Ad Set'], r['Ad']))
 
 
 # ---------- Google Sheets ----------
