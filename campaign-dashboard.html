@@ -451,6 +451,7 @@ function cityView(city, leads, spend) {
   const order = (a, b) => b.live - a.live || b.s.spend - a.s.spend || b.s.lsq - a.s.lsq;
   const groups = [...sets.values()].map(g => {
     const subs = groupRows(g.leads, g.spend, l => l.ad, s => s.ad)
+      .filter(r => r.s.spend >= 0.5)  // ads with no spend in these dates are left out
       .map(r => ({ ...r, live: ACTIVE.pair.has(akey(g.label) + '|' + akey(r.label)) })).sort(order);
     return { label: g.label, live: ACTIVE.adset.has(akey(g.label)), s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
   }).filter(g => g.subs.length).sort(order);
