@@ -447,10 +447,12 @@ function cityView(city, leads, spend) {
   const get = name => { const k = setKey(name); if (!sets.has(k)) sets.set(k, { label: name, leads: [], spend: [] }); return sets.get(k); };
   metaSpend.forEach(s => get(s.adset || 'Ad set not known').spend.push(s));
   meta.filter(l => l.ad).forEach(l => get(adsetOf(l)).leads.push(l));
-  const order = (a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq || b.s.spend - a.s.spend;
+  // Live first, then paused; each by amount spent, highest first
+  const order = (a, b) => b.live - a.live || b.s.spend - a.s.spend || b.s.lsq - a.s.lsq;
   const groups = [...sets.values()].map(g => {
-    const subs = groupRows(g.leads, g.spend, l => l.ad, s => s.ad).sort(order);
-    return { label: g.label, s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
+    const subs = groupRows(g.leads, g.spend, l => l.ad, s => s.ad)
+      .map(r => ({ ...r, live: ACTIVE.pair.has(akey(g.label) + '|' + akey(r.label)) })).sort(order);
+    return { label: g.label, live: ACTIVE.adset.has(akey(g.label)), s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
   }).filter(g => g.subs.length).sort(order);
   const subNames = groups.flatMap(g => g.subs.map(r => r.label));
   const noAd = meta.filter(l => !l.ghost && !l.ad).length;
