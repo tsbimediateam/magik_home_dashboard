@@ -303,6 +303,9 @@ const FILTER_ICON = '<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20
 // Green dot = running in Meta today, red = paused (from data/active-ads.csv)
 // Meta campaigns whose objective is lead gen (data/leadgen-campaigns.csv); others are left out of the Campaign tab
 let LEADGEN = new Set();
+// "Show zero-spend" switch: off hides campaigns / ad sets / ads with no spend in the dates; on shows those that have leads
+let SHOW_ZERO = false;
+const keepRow = r => r.s.spend >= 0.5 || (SHOW_ZERO && (r.s.lsq + r.s.ql + r.s.ms + r.s.md) > 0);
 let ACTIVE = { campaign: new Set(), adset: new Set(), ad: new Set(), pair: new Set() };
 // City codes are spelt BEN / BLR / Bangalore etc. in different places
 const akey = n => key(String(n).replace(/\u200b/g, '')).replace(/chennai/g, 'che').replace(/bengaluru|bangalore|ben(?=[a-z]*\d|$)/g, 'blr').replace(/coimbatore/g, 'cbe');
@@ -347,7 +350,11 @@ function table(spec) {
   if (empty) tr = `<tr class="bg-white"><td colspan="${heads.length}" class="py-4 px-4 text-left text-gray-500 italic">No rows match the filters.</td></tr>`;
   const foot = `<tfoot class="bg-brand-beige font-extrabold text-brand-forest border-t-2 border-brand-orange text-xs"><tr><td class="py-3 px-4 text-left border-r border-brand-forest/20">Grand Total</td>${cells(shown.total, spec.natc, true)}</tr></tfoot>`;
   const active = Object.keys(f).length;
-  return `<div class="flex flex-wrap items-center justify-end gap-2 mb-2">
+  const zero = spec.zeroToggle ? `<label class="inline-flex items-center gap-2 text-xs font-medium text-brand-forest cursor-pointer select-none mr-1" title="Show campaigns / ad sets / ads with leads but no spend in these dates">
+      <input type="checkbox" class="zero-toggle sr-only peer"${SHOW_ZERO ? ' checked' : ''}>
+      <span class="relative w-9 h-5 rounded-full transition-colors ${SHOW_ZERO ? 'bg-brand-orange' : 'bg-gray-300'}"><span class="absolute top-0.5 ${SHOW_ZERO ? 'left-[18px]' : 'left-0.5'} w-4 h-4 rounded-full bg-white shadow transition-all"></span></span>
+      Show zero-spend</label>` : '';
+  return `<div class="flex flex-wrap items-center justify-end gap-2 mb-2">${zero}
       ${active ? `<button type="button" class="clear-filters px-3 py-1.5 text-xs font-medium rounded-lg text-brand-forest bg-white border border-brand-beige hover:border-brand-orange hover:bg-brand-peach hover:text-brand-orange transition-colors" data-table="${spec.id}">Clear filters (${active})</button>` : ''}
       <button type="button" class="export px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-brand-forest hover:bg-brand-orange transition-colors inline-flex items-center gap-1.5" data-table="${spec.id}">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>Export to Excel</button>
@@ -411,19 +418,21 @@ function campaignView(leads, spend) {
   return ['Meta', 'Google'].map(p => {
     const rows = groupRows(leads.filter(l => l.platform === p), spend.filter(s => s.platform === p), l => l.campaign, s => s.campaign)
       .filter(r => p !== 'Meta' || !LEADGEN.size || LEADGEN.has(akey(r.label)))
+      .filter(r => p !== 'Meta' || keepRow(r))
       .sort(byName);
     const unmatched = leads.filter(l => !l.ghost && l.platform === p && !l.campaign).length;
     return heading(p, p === 'Meta' ? 'bg-brand-orange' : 'bg-brand-forest') +
-      table({ id: 'campaign-' + p.toLowerCase(), title: p, natc: p === 'Meta', rows, file: p + ' Campaigns', dots: p === 'Meta' && 'campaign' }) +
+      table({ id: 'campaign-' + p.toLowerCase(), title: p, natc: p === 'Meta', rows, file: p + ' Campaigns', dots: p === 'Meta' && 'campaign', zeroToggle: p === 'Meta' }) +
       (unmatched ? note(`${unmatched} ${p} lead${unmatched > 1 ? 's have' : ' has'} no campaign name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
   }).join('');
 }
 
 function adsView(leads, spend) {
   const rows = groupRows(leads.filter(l => l.platform === 'Meta'), spend.filter(s => s.platform === 'Meta'), l => l.ad, s => s.ad)
+    .filter(keepRow)
     .sort((a, b) => b.s.md - a.s.md || b.s.ms - a.s.ms || b.s.lsq - a.s.lsq);
   const unmatched = leads.filter(l => !l.ghost && l.platform === 'Meta' && !l.ad).length;
-  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows, dots: 'ad' }) +
+  return table({ id: 'ads', title: 'Ads', natc: true, natcLabel: 'L to NATC', rows, dots: 'ad', zeroToggle: true }) +
     (unmatched ? note(`${unmatched} Meta lead${unmatched > 1 ? 's have' : ' has'} no ad name and ${unmatched > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
 
@@ -461,17 +470,20 @@ function cityView(city, leads, spend) {
   const order = (a, b) => b.live - a.live || b.s.spend - a.s.spend || b.s.lsq - a.s.lsq;
   const groups = [...sets.values()].map(g => {
     const subs = groupRows(g.leads, g.spend, l => l.ad, s => s.ad)
-      .filter(r => r.s.spend >= 0.5)  // ads with no spend in these dates are left out
+      .filter(keepRow)
       .map(r => ({ ...r, live: ACTIVE.pair.has(akey(g.label) + '|' + akey(r.label)) })).sort(order);
     return { label: g.label, live: ACTIVE.adset.has(akey(g.label)), s: subs.reduce((a, r) => add(a, r.s), ZERO), subs };
   }).filter(g => g.subs.length).sort(order);
   const subNames = groups.flatMap(g => g.subs.map(r => r.label));
   const noAd = meta.filter(l => !l.ghost && !l.ad).length;
-  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads', dots: true, reach: true }) +
+  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads', dots: true, reach: true, zeroToggle: true }) +
     note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
     (noAd ? note(`${noAd} ${city} Meta lead${noAd > 1 ? 's have' : ' has'} no ad name and ${noAd > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
 
+document.addEventListener('change', e => {
+  if (e.target.classList.contains('zero-toggle')) { SHOW_ZERO = e.target.checked; render(); }
+});
 function render() {
   const leads = LEADS.filter(l => inRange(l.date));
   const spend = SPEND.filter(s => inRange(s.date));
