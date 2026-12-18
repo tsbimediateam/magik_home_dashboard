@@ -324,7 +324,17 @@ function table(spec) {
   SHOWN[spec.id] = { spec, shown };
   const td0 = 'py-2.5 px-4 text-left border-r border-brand-beige';
   let tr;
-  if (shown.groups) {
+  if (shown.groups && spec.reach) {
+    // City tabs: each ad set gets its name, its own column header row, its ads and a subtotal row
+    const sub = heads.slice(1).map((h, i) => `<th class="py-2 px-3 text-right text-[10px] uppercase tracking-wide text-white/80${i === heads.length - 2 ? '' : ' border-r border-white/10'}">${h}</th>`).join('');
+    tr = shown.groups.map((g, n) =>
+      (n ? `<tr><td colspan="${heads.length}" class="h-4 bg-brand-ivory"></td></tr>` : '') +
+      `<tr class="bg-brand-sage"><td colspan="${heads.length}" class="${td0} text-sm font-bold">${dotFor('adset', g.label)}${esc(g.label)}</td></tr>` +
+      `<tr class="bg-brand-forest"><th class="py-2 px-4 text-left text-[10px] uppercase tracking-wide text-white/80 border-r border-white/10">Ad</th>${sub}</tr>` +
+      g.subs.map((r, i) => `<tr class="${i % 2 ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} pl-6 font-medium text-gray-700">${dotFor('pair', r.label, g.label)}${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('') +
+      `<tr class="bg-brand-beige font-bold text-brand-forest"><td class="${td0} pl-6">Subtotal</td>${cells(g.s, spec.natc, true)}</tr>`
+    ).join('');
+  } else if (shown.groups) {
     tr = shown.groups.map(g =>
       `<tr class="bg-brand-sage font-bold"><td class="${td0} text-sm font-semibold">${dotFor(spec.dots && 'adset', g.label)}${esc(g.label)}</td>${cells(g.s, spec.natc)}</tr>` +
       g.subs.map(r => `<tr class="${r.label === 'Meta' ? 'bg-brand-ivoryLight' : 'bg-white'}"><td class="${td0} pl-8 font-medium text-gray-700">${dotFor(spec.dots && 'pair', r.label, g.label)}${esc(r.label)}</td>${cells(r.s, spec.natc)}</tr>`).join('')
