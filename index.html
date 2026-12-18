@@ -171,7 +171,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <div class="head2"><h2>Leads by City</h2><div class="seg tview" id="tvCity"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
-          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
         </table></div>
       </section>
@@ -179,7 +179,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <div class="head2"><h2>Leads by Source</h2><div class="seg tview" id="tvSrc"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
-          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="srcBody"></tbody><tfoot id="srcFoot"></tfoot>
         </table></div>
       </section>
@@ -276,8 +276,8 @@ function render() {
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const breakdown = (field, body, foot, last) => {
     const by = {};
-    const grp = k => by[k] ||= { n: 0, dead: 0, act: 0, ql: 0, ms: 0, md: 0 };
-    L.forEach(l => { const g = grp(l[field]); g.n++; if (l.stage === 'Dead Lead') g.dead++; });
+    const grp = k => by[k] ||= { n: 0, dead: 0, natc: 0, act: 0, ql: 0, ms: 0, md: 0 };
+    L.forEach(l => { const g = grp(l[field]); g.n++; if (l.stage === 'Dead Lead') g.dead++; if (l.stage === 'Not able to Connect') g.natc++; });
     AR.forEach(a => grp(a[field]).act++);
     QLR.forEach(q => grp(q[field]).ql++);
     // "This month": only meetings of leads created in the picked dates. "All": every meeting in the dates, no %.
@@ -288,6 +288,7 @@ function render() {
     // Each number with its conversion: leads → active, active → QL, QL → MS, QL → MD
     const cells = g => `<td class="r"><b>${fmt(g.n)}</b></td>
       <td class="r">${fmt(g.dead)}<span class="rate">${pct(g.dead, g.n)} of leads</span></td>
+      <td class="r">${fmt(g.natc)}<span class="rate">${pct(g.natc, g.n)} of leads</span></td>
       <td class="r">${fmt(g.act)}<span class="rate">${pct(g.act, g.n)} of leads</span></td>
       <td class="r">${fmt(g.ql)}${own ? `<span class="rate">${pct(g.ql, g.act)} of active</span>` : ''}</td>
       <td class="r">${fmt(g.ms)}${own ? `<span class="rate">${pct(g.ms, g.ql)} of QL</span>` : ''}</td>
@@ -295,8 +296,8 @@ function render() {
     $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td>
       <td class="barcell"><div style="display:flex;align-items:center;gap:8px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:40px;text-align:right">${pct(g.n, tot)}</span></div></td>
       ${cells(g)}</tr>`).join('')
-      : '<tr><td colspan="8" class="empty">No leads in this period</td></tr>';
-    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, act: AR.length, ql, ms: TMS.length, md: TMD.length })}</tr>` : '';
+      : '<tr><td colspan="9" class="empty">No leads in this period</td></tr>';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, natc: nNatc, act: AR.length, ql, ms: TMS.length, md: TMD.length })}</tr>` : '';
   };
   breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
   breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
