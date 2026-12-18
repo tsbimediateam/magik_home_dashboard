@@ -312,7 +312,7 @@ def merge_spend(existing, rows):
             spend = float(get(r, 'Blended Ad Spend') or 0)
             # Impressions and clicks are read when the Porter export has them (any of these column names)
             num = lambda *names: float(next((get(r, n) for n in names if get(r, n)), '') or 0)
-            impr = num('Blended Impressions', 'Impressions')
+            impr = num('Blended Impressions', 'Blended Ads impressions', 'Impressions')
             clicks = num('Blended Link Clicks', 'Link Clicks', 'Blended Clicks', 'Clicks')
         except ValueError:
             continue
