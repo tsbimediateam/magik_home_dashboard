@@ -31,7 +31,7 @@ LEADS_HEADER = [
     'Property City', 'Reason for Not able to Connect', 'Reason for Dead Lead', 'Store Location', 'Campaign', 'Ad Name', 'Meeting Type', 'No of BHK', 'Budget Range',
 ]
 CALL_CENTER_HEADER = ['Sr. No', 'Month', 'Location', 'Lead Source', 'Phone number', 'QL month', 'Meeting Status', 'Meeting Date', 'Created On', 'Customer Name', 'Email', 'Meeting Type', 'Floor Plan', 'BHK', 'Budget', 'Budget Range']
-SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend']
+SPEND_HEADER = ['Date', 'Platform', 'Campaign', 'Ad Set', 'Ad', 'Spend', 'Impressions', 'Clicks']
 
 IST = dt.timedelta(hours=5, minutes=30)
 MONTHS = {m: i for i, m in enumerate(
@@ -310,18 +310,24 @@ def merge_spend(existing, rows):
             continue
         try:
             spend = float(get(r, 'Blended Ad Spend') or 0)
+            # Impressions and clicks are read when the Porter export has them (any of these column names)
+            num = lambda *names: float(next((get(r, n) for n in names if get(r, n)), '') or 0)
+            impr = num('Blended Impressions', 'Impressions')
+            clicks = num('Blended Link Clicks', 'Link Clicks', 'Blended Clicks', 'Clicks')
         except ValueError:
             continue
         # Google rows have ad groups, not ad sets; only Meta is tracked at ad level
         adset = get(r, 'Blended Ad Set Name') if platform == 'Meta' else ''
         ad = get(r, 'Blended Ad Name') if platform == 'Meta' else ''
         k = (date, platform, get(r, 'Blended Campaign Name'), adset, ad)
-        fresh[k] = fresh.get(k, 0) + spend
+        cur = fresh.get(k, (0, 0, 0))
+        fresh[k] = (cur[0] + spend, cur[1] + impr, cur[2] + clicks)
     if not fresh:
         return None
     first, last = min(k[0] for k in fresh), max(k[0] for k in fresh)
     kept = [r for r in existing if not first <= r['Date'] <= last]
-    new = [dict(zip(SPEND_HEADER, list(k) + [f'{v:.2f}'])) for k, v in fresh.items() if v]
+    new = [dict(zip(SPEND_HEADER, list(k) + [f'{v[0]:.2f}', f'{v[1]:.0f}' if v[1] else '', f'{v[2]:.0f}' if v[2] else '']))
+           for k, v in fresh.items() if any(v)]
     # Only Meta lead gen campaigns count (data/leadgen-campaigns.csv); sofa, brand, traffic, engagement and
     # WhatsApp campaigns are left out everywhere. Google is not filtered.
     leadgen = load_leadgen()
@@ -357,7 +363,7 @@ def tab_titles(session, sheet_id):
 
 def write_csv(path, header, rows):
     with open(path, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=header)
+        w = csv.DictWriter(f, fieldnames=header, restval='')
         w.writeheader()
         w.writerows(rows)
 

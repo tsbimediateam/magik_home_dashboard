@@ -204,7 +204,7 @@ function loadSpend(text) {
     .filter(r => !NON_LEAD_CAMPAIGN.test(r['Campaign']))
     .map(r => ({
       date: r['Date'], platform: r['Platform'], campaign: clean(r['Campaign']),
-      adset: clean(r['Ad Set']), ad: clean(r['Ad']), spend: Number(r['Spend']) || 0,
+      adset: clean(r['Ad Set']), ad: clean(r['Ad']), spend: Number(r['Spend']) || 0, impr: Number(r['Impressions']) || 0, clicks: Number(r['Clicks']) || 0,
       city: cityFromName(r['Ad Set']) || cityFromName(r['Campaign']),
     }));
   // Some leads carry the ad set name as their campaign; point those to the ad set's campaign
@@ -222,7 +222,7 @@ function inRange(d) {
 }
 
 // Totals for a group of leads plus its spend
-function stats(leads, spend) {
+function stats(leads, spend, impr = 0, clicks = 0) {
   return {
     // QLs come in as copies of their lead dated by the QL month (ghost: true); they count only as QL
     lsq: leads.filter(l => !l.ghost).length,
@@ -230,7 +230,7 @@ function stats(leads, spend) {
     ms: leads.filter(l => !l.ghost && l.ms).length,
     md: leads.filter(l => !l.ghost && l.md).length,
     natc: leads.filter(l => !l.ghost && l.natc).length,
-    spend,
+    spend, impr, clicks,
   };
 }
 
@@ -238,14 +238,19 @@ const HEADS = ['LSQ Leads', 'QL', 'MS', 'MD', 'Amount Spent', 'CPL', 'CPQL', 'CP
 const ratio = (a, b) => (b ? a / b : 0);
 
 // Each metric as [number, kind]; kind decides how it is shown and how Excel formats it
-function metrics(s, natc) {
+// City tabs set REACH (spec.reach) to add CTR / CPM / CVR
+let REACH = false;
+const headsFor = spec => { REACH = !!spec.reach; const h = HEADS.slice(); if (REACH) h.splice(5, 0, 'CTR', 'CPM', 'CVR'); return [spec.title, ...h].concat(spec.natc ? ['NATC', spec.natcLabel || 'NATC %'] : []); };
+function metrics(s, natc, reach = REACH) {
   const m = [[s.lsq, 'n'], [s.ql, 'n'], [s.ms, 'n'], [s.md, 'n'],
     [s.spend, 'inr'], [ratio(s.spend, s.lsq), 'inr'], [ratio(s.spend, s.ql), 'inr'], [ratio(s.spend, s.ms), 'inr'], [ratio(s.spend, s.md), 'inr'],
     [ratio(s.ql, s.lsq), 'pct'], [ratio(s.ms, s.ql), 'pct'], [ratio(s.md, s.ms), 'pct']];
+  // City tabs: CTR, CPM and click-to-lead rate right after Amount Spent ('–' until Porter sends impressions and clicks)
+  if (reach) m.splice(5, 0, [s.impr ? s.clicks / s.impr : NaN, 'pct2'], [s.impr ? s.spend / s.impr * 1000 : NaN, 'inr'], [s.clicks ? s.lsq / s.clicks : NaN, 'pct2']);
   if (natc) m.push([s.natc, 'n'], [ratio(s.natc, s.lsq), 'pct']);
   return m;
 }
-const show = ([v, kind]) => kind === 'inr' ? inr(v) : kind === 'pct' ? Math.round(100 * v) + '%' : v.toLocaleString('en-IN');
+const show = ([v, kind]) => Number.isNaN(v) ? '–' : kind === 'pct2' ? (100 * v).toFixed(2) + '%' : kind === 'inr' ? inr(v) : kind === 'pct' ? Math.round(100 * v) + '%' : v.toLocaleString('en-IN');
 const texts = (label, s, natc) => [label, ...metrics(s, natc).map(show)];
 
 // Column filters per table: FILTERS[tableId][column] = Set of the values left ticked
@@ -272,6 +277,7 @@ function applyFilters(spec) {
 
 // The values offered in a column's filter list
 function options(spec, col) {
+  headsFor(spec);
   if (spec.groups && col === 0) return [...new Set(spec.groups.map(g => g.label).concat(spec.subNames || ['Google', 'Meta']))];
   const rows = spec.groups ? spec.groups.flatMap(g => g.subs) : spec.rows;
   const list = rows.map(r => ({ t: texts(r.label, r.s, spec.natc)[col], v: col ? metrics(r.s, spec.natc)[col - 1][0] : 0 }));
@@ -298,7 +304,8 @@ const FILTER_ICON = '<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20
 // Meta campaigns whose objective is lead gen (data/leadgen-campaigns.csv); others are left out of the Campaign tab
 let LEADGEN = new Set();
 let ACTIVE = { campaign: new Set(), adset: new Set(), ad: new Set(), pair: new Set() };
-const akey = n => key(String(n).replace(/\u200b/g, ''));
+// City codes are spelt BEN / BLR / Bangalore etc. in different places
+const akey = n => key(String(n).replace(/\u200b/g, '')).replace(/chennai/g, 'che').replace(/bengaluru|bangalore|ben(?=[a-z]*\d|$)/g, 'blr').replace(/coimbatore/g, 'cbe');
 const dot = on => `<span title="${on ? 'Active' : 'Paused'}" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;background:${on ? '#16a34a' : '#dc2626'}"></span>`;
 const dotFor = (kind, name, parent) => {
   if (!kind || /not known/i.test(name)) return '';
@@ -306,7 +313,7 @@ const dotFor = (kind, name, parent) => {
   return dot(ACTIVE[kind].has(akey(name)));
 };
 function table(spec) {
-  const heads = [spec.title, ...HEADS].concat(spec.natc ? ['NATC', spec.natcLabel || 'NATC %'] : []);
+  const heads = headsFor(spec);
   const f = FILTERS[spec.id] || {};
   const th = heads.map((h, i) => {
     const on = f[i] ? ' text-brand-orange' : ' text-white/70 hover:text-white';
@@ -345,8 +352,8 @@ const note = text => `<p class="text-xs text-gray-500 italic pl-1 mb-4 flex item
 const heading = (text, dot) => `<div class="mb-2.5 mt-2 flex items-center"><h2 class="text-base font-bold text-brand-forest flex items-center"><span class="w-2.5 h-2.5 rounded-full ${dot} inline-block mr-2"></span>${text}</h2></div>`;
 
 const sum = (list, f) => list.reduce((a, x) => a + f(x), 0);
-const add = (a, b) => ({ lsq: a.lsq + b.lsq, ql: a.ql + b.ql, ms: a.ms + b.ms, md: a.md + b.md, natc: a.natc + b.natc, spend: a.spend + b.spend });
-const ZERO = { lsq: 0, ql: 0, ms: 0, md: 0, natc: 0, spend: 0 };
+const add = (a, b) => ({ lsq: a.lsq + b.lsq, ql: a.ql + b.ql, ms: a.ms + b.ms, md: a.md + b.md, natc: a.natc + b.natc, spend: a.spend + b.spend, impr: a.impr + b.impr, clicks: a.clicks + b.clicks });
+const ZERO = { lsq: 0, ql: 0, ms: 0, md: 0, natc: 0, spend: 0, impr: 0, clicks: 0 };
 
 function locationView(leads, spend) {
   // Spend per city and platform; campaigns without a city code are split 40 / 40 / 20
@@ -381,12 +388,12 @@ function groupRows(leads, spend, leadName, spendName) {
   const groups = new Map();
   const get = name => {
     const k = key(name);
-    if (!groups.has(k)) groups.set(k, { label: name, leads: [], spend: 0 });
+    if (!groups.has(k)) groups.set(k, { label: name, leads: [], spend: 0, impr: 0, clicks: 0 });
     return groups.get(k);
   };
-  spend.forEach(s => { if (spendName(s)) { const g = get(spendName(s)); g.label = spendName(s); g.spend += s.spend; } });
+  spend.forEach(s => { if (spendName(s)) { const g = get(spendName(s)); g.label = spendName(s); g.spend += s.spend; g.impr += s.impr || 0; g.clicks += s.clicks || 0; } });
   leads.forEach(l => { if (leadName(l)) get(leadName(l)).leads.push(l); });
-  return [...groups.values()].map(g => ({ label: g.label, s: stats(g.leads, g.spend) }));
+  return [...groups.values()].map(g => ({ label: g.label, s: stats(g.leads, g.spend, g.impr, g.clicks) }));
 }
 
 function campaignView(leads, spend) {
@@ -412,7 +419,8 @@ function adsView(leads, spend) {
 
 // Spend for one city: ad sets with a city code go to that city; the rest is split 40 / 40 / 20
 function spendFor(city, spend) {
-  return spend.map(s => ({ ...s, spend: s.spend * (s.city ? (s.city === city ? 1 : 0) : ALL_CITIES_SPLIT[city]) }))
+  return spend.map(s => { const f = s.city ? (s.city === city ? 1 : 0) : ALL_CITIES_SPLIT[city];
+    return { ...s, spend: s.spend * f, impr: (s.impr || 0) * f, clicks: (s.clicks || 0) * f }; })
     .filter(s => s.spend > 0);
 }
 
@@ -446,7 +454,7 @@ function cityView(city, leads, spend) {
   }).filter(g => g.subs.length).sort(order);
   const subNames = groups.flatMap(g => g.subs.map(r => r.label));
   const noAd = meta.filter(l => !l.ghost && !l.ad).length;
-  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads', dots: true }) +
+  return table({ id: 'city-' + city.toLowerCase(), title: 'Ad set / Ad', natc: true, natcLabel: 'L to NATC', groups, subNames, file: city + ' Ads', dots: true, reach: true }) +
     note('Spend from ad sets without a city code (BEN / CHE / CBE) is split 40% Bangalore, 40% Chennai, 20% Coimbatore.') +
     (noAd ? note(`${noAd} ${city} Meta lead${noAd > 1 ? 's have' : ' has'} no ad name and ${noAd > 1 ? 'are' : 'is'} not shown here.`) : '');
 }
@@ -460,13 +468,13 @@ function render() {
 
 // ---------- Excel export ----------
 // Rupees with Indian digit grouping (₹5,62,602 / ₹55,50,378)
-const XL_FORMAT = { n: '#,##0', inr: '[>=10000000]"₹"##\\,##\\,##\\,##0;[>=100000]"₹"##\\,##\\,##0;"₹"##,##0', pct: '0%' };
+const XL_FORMAT = { pct2: '0.00%', n: '#,##0', inr: '[>=10000000]"₹"##\\,##\\,##\\,##0;[>=100000]"₹"##\\,##\\,##0;"₹"##,##0', pct: '0%' };
 
 function exportTable(id) {
   const { spec, shown } = SHOWN[id];
-  const heads = [spec.title, ...HEADS].concat(spec.natc ? ['NATC', spec.natcLabel || 'NATC %'] : []);
+  const heads = headsFor(spec);
   const line = (label, s) => [{ v: label, t: 's' }, ...metrics(s, spec.natc).map(([v, kind]) =>
-    ({ v: kind === 'inr' ? Math.round(v) : v, t: 'n', z: XL_FORMAT[kind] }))];
+    ({ v: Number.isNaN(v) ? '' : kind === 'inr' ? Math.round(v) : v, t: Number.isNaN(v) ? 's' : 'n', z: XL_FORMAT[kind] }))];
   const aoa = [heads.map(h => ({ v: h, t: 's' }))];
   if (shown.groups) shown.groups.forEach(g => { aoa.push(line(g.label, g.s)); g.subs.forEach(r => aoa.push(line('   ' + r.label, r.s))); });
   else shown.rows.forEach(r => aoa.push(line(r.label, r.s)));
