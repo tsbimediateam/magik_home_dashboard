@@ -665,7 +665,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 671,Dec-26,Chennai,Meta,6385111459,Dec-2026,Active,,2026-12-15,Praveen,praveenarh.5@gmail.com,,Yes,3 BHK,Explained 13-15L,
 672,Dec-26,Bangalore,Website,9963536266,Dec-2026,Meeting Done,2026-12-16,2026-07-26,Vineeth Km,vineeth.km123@gmail.com,VM,Yes,2 BHK,,Open to Explore
 673,Dec-26,Bangalore,Meta,8792343055,Dec-2026,Meeting Done,2026-12-17,2026-12-12,Thilaka,agalthy@gmail.com,VM,Yes,4 BHK,Explained 20-25L,20-25L
-674,Dec-26,Chennai,Meta,6383564595,Dec-2026,Waiting for floorplan,,2026-12-16,Killi,nalangkilli@gmail.com,,No,3 BHK,Explained 8-10L & 13-15L,
+674,Dec-26,Chennai,Meta,6383564595,Dec-2026,Active,,2026-12-16,Killi,nalangkilli@gmail.com,,Yes,3 BHK,Explained 8-10L & 13-15L,
 675,Dec-26,Chennai,Meta,7299790868,Dec-2026,On-Hold,,2026-12-14,Bharathi,bharathivadivel0122@gmail.com,,No,1BHK & 2BHK,,
 676,Dec-26,Chennai,Meta,9894452958,Dec-2026,Active,,2026-12-17,Subhathra,subharamjayam@gmail.com,,Yes,3 BHK,"8L, Explained 8-10L",
 677,Dec-26,Bangalore,Meta,8147796426,Dec-2026,On-Hold,,2026-12-13,Hari Krishna Kommineni,kommineniharikrishna@gmail.com,,No,3 BHK,,
@@ -677,4 +677,6 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 683,Dec-26,Chennai,Meta,9944419182,Dec-2026,Active,,2026-12-18,Aarthi Moorthy,aarthivpm@gmail.com,,Yes,1BHK & 4BHK,"15L, Explained 20L+",
 684,Dec-26,Chennai,Meta,9789009094,Dec-2026,Active,,2026-12-09,Vigneshwar,vigneshwarshan1996@gmail.com,,Yes,3 BHK,6-7L,
 685,Dec-26,Chennai,Meta,9578014114,Dec-2026,On-Hold,,2026-12-18,Sugapriya Pg,sugapg@gmail.com,,No,,,
-686,Dec-26,Chennai,Meta,9841491960,Dec-2026,Waiting for floorplan,,2026-12-19,Sanjula Nizar,sanjulabai@gmail.com,,No,,,
+686,Dec-26,Chennai,Meta,9841491960,Dec-2026,Active,,2026-12-19,Sanjula Nizar,sanjulabai@gmail.com,,Yes,4BHK,Explained 13-15L,
+687,Dec-26,Chennai,Meta,9445277067,Dec-2026,Meeting Scheduled,,2026-12-19,Sathish Kumar,satishmds@hotmail.com,,No,3BHK,Explained 12L+,
+688,Dec-26,Chennai,,9994162605,,,,2026-12-18,Sudhan Ram,sudhanram24@gmail.com,,,,,
