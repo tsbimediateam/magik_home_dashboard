@@ -7416,7 +7416,7 @@ Date,Platform,Campaign,Ad Set,Ad,Spend,Impressions,Clicks
 2026-12-18,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,1395.51,1898,11
 2026-12-18,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,733.78,2510,13
 2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,309.86,873,7
-2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,4107.49,8070,49
+2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,4107.74,8071,49
 2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,92.06,441,4
 2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,4185.26,23112,164
 2026-12-18,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,922.24,1223,4
@@ -7442,61 +7442,90 @@ Date,Platform,Campaign,Ad Set,Ad,Spend,Impressions,Clicks
 2026-12-18,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Kitchen-Built-To-Last-10Dec26,4711.96,2872,22
 2026-12-19,Google,CT-MW-Brand-BEN-June25,,,280.84,42,
 2026-12-19,Google,CT-MW-Brand-Chennai-June25,,,504.48,42,
-2026-12-19,Google,Ramba-Video-Chennai-june25,,,300.94,12543,
-2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,1746.37,2385,11
-2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,1624.35,2389,15
+2026-12-19,Google,Ramba-Video-Chennai-june25,,,300.92,12542,
+2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,1747.13,2386,11
+2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,1625.42,2391,15
 2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,346.50,1725,9
-2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,12200.85,16809,94
-2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,2739.62,4742,33
-2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,936.55,4068,26
+2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,12210.52,16813,94
+2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,2740.50,4744,33
+2026-12-19,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,936.71,4070,26
 2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,630.39,960,7
-2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,5802.41,12922,80
+2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,5807.84,12925,80
 2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,190.98,1197,7
-2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,7925.96,40135,282
-2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,1551.27,2504,13
+2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,7936.53,40136,282
+2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,1551.49,2505,13
 2026-12-19,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,3778.61,5623,35
 2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,5286.80,3167,21
-2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,9179.69,8797,46
+2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,9198.86,8804,46
 2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,1122.92,979,8
-2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,3889.80,1300,7
+2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,3890.66,1301,7
 2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,6367.73,5788,31
-2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,11296.62,20041,86
+2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,11296.81,20043,86
 2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,638.20,691,7
-2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,5137.70,6200,56
-2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,3320.91,5041,30
+2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,5141.68,6202,56
+2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,3324.04,5045,30
 2026-12-19,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,1770.45,4140,14
 2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,284.21,546,1
 2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-More-To-Celebrate-10Dec26,2457.37,2031,12
 2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-New-Home-Little-More-Magick-10Dec26,5737.12,8083,37
-2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Flat-40%-OFF-Nov26,9862.29,10904,32
+2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Flat-40%-OFF-Nov26,9863.29,10906,32
 2026-12-19,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Kitchen-Built-To-Last-10Dec26,3675.09,2098,8
-2026-12-20,Google,CT-MW-Brand-BEN-June25,,,475.10,61,
+2026-12-20,Google,CT-MW-Brand-BEN-June25,,,475.10,64,
 2026-12-20,Google,CT-MW-Brand-Chennai-June25,,,508.79,50,
-2026-12-20,Google,Ramba-Video-Chennai-june25,,,278.57,13400,
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,1022.45,1255,7
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,929.58,1279,1
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,329.44,1513,15
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,13102.49,13220,89
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,2064.38,2066,21
-2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,641.27,1681,9
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,527.73,688,1
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,6882.00,12856,82
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,661.10,942,8
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,5611.77,18351,120
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,2096.75,2568,6
-2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,3549.22,4451,33
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,5633.45,2351,16
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,10161.64,7598,35
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,1014.08,602,6
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,4964.94,1324,15
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,5330.12,4788,31
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,11106.19,16189,79
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,438.83,570,6
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,4834.93,4456,27
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,2835.44,3897,31
-2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,1336.76,2739,16
-2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,346.55,536,4
-2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-More-To-Celebrate-10Dec26,2707.05,1616,16
-2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-New-Home-Little-More-Magick-10Dec26,6060.56,6309,33
-2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Flat-40%-OFF-Nov26,10893.11,8570,31
-2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Kitchen-Built-To-Last-10Dec26,3015.69,1259,4
+2026-12-20,Google,Ramba-Video-Chennai-june25,,,302.96,14512,
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,1045.17,1279,7
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,939.96,1298,1
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,338.27,1535,15
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,13485.29,13583,91
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,2147.21,2117,21
+2026-12-20,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,659.93,1707,9
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,583.72,704,1
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,7175.73,13367,89
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,666.70,957,9
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,5762.31,18778,123
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,2129.22,2620,6
+2026-12-20,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,3616.65,4547,33
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,5774.51,2406,16
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,10624.14,7875,39
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,1016.52,607,6
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,5226.24,1364,15
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,5540.99,4919,31
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,11552.59,16867,91
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,442.48,578,6
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,4983.19,4620,29
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,2861.15,3952,32
+2026-12-20,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,1351.76,2790,16
+2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,349.65,547,4
+2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-More-To-Celebrate-10Dec26,2870.99,1677,17
+2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-New-Home-Little-More-Magick-10Dec26,6258.08,6493,36
+2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Flat-40%-OFF-Nov26,11214.71,8846,31
+2026-12-20,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Kitchen-Built-To-Last-10Dec26,3132.61,1292,5
+2026-12-21,Google,CT-MW-Brand-Chennai-June25,,,10.90,3,
+2026-12-21,Google,Ramba-Video-Chennai-june25,,,32.74,1622,
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,82.28,96,2
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,228.60,171,1
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,43.30,166,2
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,1090.98,1107,8
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-REEL 1-Aug26,552.81,242,2
+2026-12-21,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,55.77,190,
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,78.24,86,
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,913.94,1562,8
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,70.74,163,4
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,881.04,2797,16
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Flat-40%-OFF-Nov26,327.86,401,2
+2026-12-21,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-CBE-Dec26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,794.73,768,7
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,635.25,248,5
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,1175.96,974,6
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,138.67,98,2
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-BLR-August26,CT-FB-LP-Video-Kitchen-Built-To-Last-10Dec26,1471.64,254,2
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-More-To-Celebrate-10Dec26,576.52,473,3
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Static-New-Home-Little-More-Magick-10Dec26,1476.47,2180,8
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Dream-Home-Comes-With-More-10Dec26,208.04,120,1
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Festive-Customer-Testimonial-Oct26,686.20,594,1
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,834.72,790,5
+2026-12-21,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,283.44,591,2
+2026-12-21,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,26.33,77,
+2026-12-21,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-More-To-Celebrate-10Dec26,472.15,221,2
+2026-12-21,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Static-New-Home-Little-More-Magick-10Dec26,596.90,853,6
+2026-12-21,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Flat-40%-OFF-Nov26,1167.17,738,6
+2026-12-21,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-BLR-OCT26,TSBI-FB-LP-QL-Video-Kitchen-Built-To-Last-10Dec26,474.99,208,
