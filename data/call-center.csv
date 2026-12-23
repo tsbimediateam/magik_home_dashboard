@@ -626,7 +626,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 632,Dec-26,Chennai,Meta,9080590456,Dec-2026,Active,,2026-12-11,Asha K,asha23krishnan@gmail.com,,Yes,3 BHK,Explained 8-10L & 13-15L,10 to 15L
 633,Dec-26,Bangalore,Meta,9546397275,Dec-2026,Meeting Done,2026-12-13,2026-12-13,Manisha Priya,5manisha2priya@gmail.com,EC,No,3 BHK,10-15L,10 to 15L
 634,Dec-26,Bangalore,Meta,9920897197,Dec-2026,Meeting Done,2026-12-19,2026-12-13,Vijay Nambiar,nambiar17@hotmail.com,EC,Yes,2 BHK,8-9L,7 to 10L
-635,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Meeting Scheduled,2026-12-23,2026-12-13,Wilfred,phoenix.wils@gmail.com,,No,3 BHK,Explained 8-10L & 10-15L,10 to 15L
+635,Dec-26,Bangalore,Meta,9600115637,Dec-2026,Meeting Done,2026-12-23,2026-12-13,Wilfred,phoenix.wils@gmail.com,EC,No,3 BHK,Explained 8-10L & 10-15L,10 to 15L
 636,Dec-26,Coimbatore,Meta,9043584045,Dec-2026,Active,2026-12-22,2026-12-12,Karthikeyan,smarthitter@gmail.com,,No,3 BHK,"8L, Explained 13-15L",10 to 15L
 637,Dec-26,Chennai,Meta,9976053822,Dec-2026,Meeting Done,2026-12-19,2026-12-13,Ramakrishnan D,nivedhnvd@gmail.com,EC,Yes,3 BHK,15L,10 to 15L
 638,Dec-26,Bangalore,Meta,8453428147,Dec-2026,On-Hold,,2026-12-12,hemantha KN,hemanthakn@gmail.com,,No,,,
@@ -646,7 +646,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 652,Dec-26,Bangalore,Google,8792737331,Dec-2026,Meeting Done,2026-12-19,2026-12-15,Rahul Saklani,rahul.saklani182@gmail.com,VM,Yes,3 BHK,8-12L,7 to 10L
 653,Dec-26,Bangalore,Meta,8074747819,Dec-2026,Meeting Done,2026-12-21,2026-12-15,Keerthi Devireddy,devarintikeerthi25@gmail.com,VM-R,No,2 BHK,,
 654,Dec-26,Bangalore,Google,6200601176,Dec-2026,Meeting Done,2026-12-23,2026-12-15,Pranjali Jha,pranjalijha012@gmail.com,VM,Yes,4 BHK,15-17L,15 to 20L
-655,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active,2026-12-23,2026-12-15,Siva reddy,rdfplatinumrealty@gmail.com,,Yes,2 BHK,10L,10L+
+655,Dec-26,Bangalore,Meta,7348806792,Dec-2026,Active,,2026-12-15,Siva reddy,rdfplatinumrealty@gmail.com,,Yes,2 BHK,10L,10L+
 656,Dec-26,Bangalore,Meta,9731727865,Dec-2026,Active,,2026-12-13,Javeed khan,javeed.jk327@gmail.com,,Yes,4 BHK,Explained 15-18L,15 to 20L
 657,Dec-26,Chennai,Organic,9524663776,Dec-2026,Meeting Done,2026-12-19,2026-12-13,Yogesh Vellingiri,yogu007@gmail.com,VM,Yes,3 BHK,Explained 8-10L & 13-15L,10 to 15L
 658,Dec-26,Bangalore,Meta,7760782417,Dec-2026,Waiting for floorplan,,2026-12-14,Juri Brahma,juri.brahma@gmail.com,,No,2 BHK,5-6L,
@@ -670,7 +670,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 676,Dec-26,Chennai,Meta,9894452958,Dec-2026,Active,,2026-12-17,Subhathra,subharamjayam@gmail.com,,Yes,3 BHK,"8L, Explained 8-10L",
 677,Dec-26,Bangalore,Meta,8147796426,Dec-2026,On-Hold,,2026-12-13,Hari Krishna Kommineni,kommineniharikrishna@gmail.com,,No,3 BHK,,
 678,Dec-26,Chennai,Meta,9381016102,Dec-2026,Active,,2026-12-16,Shobhit Shah,shree100@gmail.com,,Yes,3 BHK,Explained 8-10L & 13-15L,
-679,Dec-26,Bangalore,Meta,9066685475,Dec-2026,Meeting Done,2026-12-18,2026-12-17,Chiranjeevi,chiranjeevi.1si12cs035@gmail.com,VM,Yes,2 BHK,10-12L,
+679,Dec-26,Bangalore,Meta,9066685475,Dec-2026,Meeting Done,2026-12-18,2026-12-17,Chiranjeevi,chiranjeevi.1si12cs035@gmail.com,VM,Yes,2 BHK,10-12L,10 to 15L
 680,Dec-26,Bangalore,Inbound Phone call,9620585859,Dec-2026,Waiting for floorplan,2026-12-18,2026-12-17,Vishwajit Swetha,VishwajitSwetha@gmail.com.com,,No,3 BHK,Explained 13-15L,
 681,Dec-26,Coimbatore,Meta,9080484729,Dec-2026,Meeting Done,2026-12-20,2026-12-16,Padmanaban P,padhu7596@gmail.com,EC,Yes,2 BHK,Explained 8-10L,
 682,Dec-26,Coimbatore,Inbound Phone call,9791454310,Dec-2026,Meeting Done,2026-12-18,2026-12-18,Padmapriya,Padmapriya@gmail.com.com,VM,Yes,2 BHK,Explained 7L+,
@@ -693,14 +693,14 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 699,Dec-26,Chennai,Meta,9600091991,Dec-2026,Waiting for floorplan,,2026-12-21,Manikandan annamalai,amn181920@gmail.com,,No,,,
 700,Dec-26,Chennai,Organic,9944466422,Dec-2026,Active,,2026-12-20,Krishnamoorthy,skrishme@gmail.com,,Yes,2BHK,5-7L,
 701,Dec-26,Bangalore,Meta,9164985009,Dec-2026,Waiting for floorplan,2026-12-24,2026-12-20,Laxmisagara,sagarbangarkodi@gmail.com,,No,3BHK,Explained 8-10L,
-702,Dec-26,Chennai,Inbound Phone call,8121848970,Dec-2026,Waiting for floorplan,,2026-12-21,Rajesh,rajesh@gmail.com.com,,No,3BHK,"10-12L, Explained 13-15L",
+702,Dec-26,Chennai,Inbound Phone call,8121848970,Dec-2026,Active,,2026-12-21,Rajesh,rajesh@gmail.com.com,,Yes,3BHK,"10-12L, Explained 13-15L",
 703,Dec-26,Coimbatore,Meta,9003911102,Dec-2026,Meeting Done,2026-12-22,2026-12-21,Karpagaraj,skarpagaraj@gmail.com,EC,Yes,4BHK,Explained 15-18L,
 704,Dec-26,Bangalore,Meta,9986593546,Dec-2026,On-Hold,,2026-12-21,Ramesh Raya,rameshraya@gmail.com,,No,4 BHK,15L,
 705,Dec-26,Chennai,Meta,9789022377,Dec-2026,Active,,2026-12-20,Rahim Shariff,rahim_skd@yahoo.com,,No,3BHK,15L,
 706,Dec-26,Coimbatore,Inbound Phone call,9655758856,Dec-2026,Meeting Done,2026-12-22,2026-12-21,Kanchana,kanchana@gmail.com.com,EC,Yes,2BHK,Explained 5-7L,
 707,Dec-26,Chennai,Meta,9500188125,Dec-2026,Meeting Done,2026-12-20,2026-12-16,Dr A R,avinash.ramani.bioinfo@gmail.com,SV,No,4BHK,Not disclosed,
 708,Dec-26,Bangalore,Meta,8143711724,Dec-2026,Active,,2026-12-22,Shivani Agarwal,shivani.agarwal574@gmail.com,,Yes,3 BHK,15L,
-709,Dec-26,Coimbatore,Meta,9003879747,Dec-2026,Meeting Done,2026-12-22,2026-12-08,Dinesh N,dineshmib092@gmail.com,EC,Yes,4 BHK,Not disclosed,
-710,Dec-26,Coimbatore,Inbound Phone call,8807834932,Dec-2026,Meeting Done,2026-12-22,2026-12-22,Aravind,AravindCBE@gmail.com,EC,No,3 BHK,Explained 8-10L and 10-15L,
-711,Dec-26,Chennai,Meta,9949273904,Dec-2026,Meeting scheduled,2026-12-23,2026-12-22,A Omsiva,akkim.omsiva@gmail.com,,No,1 BHK,Explained 4-6L,
+709,Dec-26,Coimbatore,Meta,9003879747,Dec-2026,Meeting Done,2026-12-22,2026-12-08,Dinesh N,dineshmib092@gmail.com,EC,Yes,4 BHK,Not disclosed,10 to 15L
+710,Dec-26,Coimbatore,Inbound Phone call,8807834932,Dec-2026,Meeting Done,2026-12-22,2026-12-22,Aravind,AravindCBE@gmail.com,EC,No,3 BHK,Explained 8-10L and 10-15L,10 to 15L
+711,Dec-26,Chennai,Meta,9949273904,Dec-2026,Meeting scheduled,2026-12-24,2026-12-22,A Omsiva,akkim.omsiva@gmail.com,,No,1 BHK,Explained 4-6L,
 712,Dec-26,Chennai,Meta,9566526888,Dec-2026,Active,,2026-12-22,Arun Ponnaiah,marees.arun@gmail.com,,Yes,4+1 BHK,,
