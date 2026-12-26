@@ -595,12 +595,12 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 601,Dec-26,Chennai,Meta,9962990587,Dec-2026,Meeting Done,2026-12-16,2026-12-07,Jagan M,mjagan2906@gmail.com,EC,Yes,2 BHK,explained 7-9L,7 to 10L
 602,Dec-26,Chennai,Meta,9940636350,Dec-2026,Waiting for floorplan,,2026-12-07,Velmurgan Murugan,vel241171@yahoo.co.in,,No,2 BHK,5L,
 603,Dec-26,Bangalore,Meta,9845798886,Dec-2026,Meeting Done,2026-12-21,2026-12-07,Paromita,paromitamaheshwar@gmail.com,EC,Yes,2 BHK,4-5L,<4L
-604,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Waiting for floorplan,,2026-12-08,Ravi Rathod,ravi1984irp@gmail.com,,No,3 BHK,10L,
+604,Dec-26,Bangalore,Meta,9590836507,Dec-2026,Dead Lead,,2026-12-08,Ravi Rathod,ravi1984irp@gmail.com,,No,3 BHK,10L,
 605,Dec-26,Bangalore,Meta,9014252054,Dec-2026,Active,,2026-12-08,lakshmi kanth,lakshmikanth414@gmail.com,,Yes,3 BHK,Explained 10-15L,10 to 15L
 606,Dec-26,Chennai,Meta,7401384136,Dec-2026,Meeting Done,2026-12-23,2026-12-07,Vikram,vikramcivil1993@gmail.com,VM,Yes,3 BHK,Explained 10-15L,10 to 15L
 607,Dec-26,Chennai,Meta,8072486177,Dec-2026,Meeting Done,2026-12-10,2026-12-08,Yeshvanth,yeshvanthkumarans@gmail.com,VM,yes,2 BHK,7L,7 to 10L
 608,Dec-26,Bangalore,Google,8748079709,Dec-2026,Meeting Done,2026-12-08,2026-12-08,Partha,partha026@gmail.com,EC,Yes,3 BHK,10-12L,10 to 15L
-609,Dec-26,Chennai,Meta,7200582424,Dec-2026,Waiting for floorplan,,2026-12-09,Haseeb Mohammed TIPPUSL,haseebfazil96@gmail.com,,No,2 BHK,,
+609,Dec-26,Chennai,Meta,7200582424,Dec-2026,Dead Lead,,2026-12-09,Haseeb Mohammed TIPPUSL,haseebfazil96@gmail.com,,No,2 BHK,,
 610,Dec-26,Chennai,Meta,8826290676,Dec-2026,Meeting Done,2026-12-13,2026-12-08,Srinivasan Varadharajan,svkarthick78@gmail.com,EC,Yes,3 BHK,Open to Explore,Open to Explore
 611,Dec-26,Chennai,Meta,9751344789,Dec-2026,Meeting Done,2026-12-12,2026-12-08,Suganya S A,suganyadhivya312@gmail.com,VM,Yes,2.5 BHK,5L,5 to 7L
 612,Dec-26,Chennai,Meta,9962641213,Dec-2026,Active,,2026-12-07,Anirudh,anirudhsmenon@gmail.com,,Yes,3 BHK (2 unit),20L+,20L+
@@ -700,7 +700,7 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 706,Dec-26,Coimbatore,Inbound Phone call,9655758856,Dec-2026,Meeting Done,2026-12-22,2026-12-21,Kanchana,kanchana@gmail.com.com,EC,Yes,2 BHK,Explained 5-7L,5 to 7L
 707,Dec-26,Chennai,Meta,9500188125,Dec-2026,Meeting Done,2026-12-20,2026-12-16,Dr A R,avinash.ramani.bioinfo@gmail.com,SV,No,4 BHK,Not disclosed,Not Disclosed
 708,Dec-26,Bangalore,Meta,8143711724,Dec-2026,Active,,2026-12-22,Shivani Agarwal,shivani.agarwal574@gmail.com,,Yes,3 BHK,15L,10 to 15L
-709,Dec-26,Bangalore,Meta,7810006192,Dec-2026,Waiting for floorplan,,2026-12-22,Varun,varunrajasekaran@gmail.com,,No,2 BHK,Expplained 5-7L & 7-9L,
+709,Dec-26,Bangalore,Meta,7810006192,Dec-2026,Active,,2026-12-22,Varun,varunrajasekaran@gmail.com,,Yes,2 BHK,Explained 5-7L & 7-9L,
 710,Dec-26,Coimbatore,Meta,9003879747,Dec-2026,Meeting Done,2026-12-22,2026-12-08,Dinesh N,dineshmib092@gmail.com,EC,Yes,4 BHK,Not disclosed,10 to 15L
 711,Dec-26,Coimbatore,Inbound Phone call,8807834932,Dec-2026,Meeting Done,2026-12-22,2026-12-22,Aravind,AravindCBE@gmail.com,EC,No,3 BHK,Explained 8-10L and 10-15L,10 to 15L
 712,Dec-26,Chennai,Meta,9949273904,Dec-2026,Meeting Done,2026-12-24,2026-12-22,A Omsiva,akkim.omsiva@gmail.com,EC,No,1 BHK,Explained 4-6L,4 to 6L
@@ -712,4 +712,4 @@ Sr. No,Month,Location,Lead Source,Phone number,QL month,Meeting Status,Meeting D
 718,Dec-26,Coimbatore,Meta,8056757445,Dec-2026,Active,,2026-12-24,Saran,schinnaraj@gmail.com,,Yes,3 BHK,"8-10L, Explained 8-10L, 13-15L",
 719,Dec-26,Bangalore,Meta,8904625161,Dec-2026,On-Hold,,2026-12-25,Naveen Nayaka,naveen25nayaka@gmail.com,,No,2 BHK,Expplained 5-7L & 8-10L,
 720,Dec-26,Chennai,Organic,8807091709,Dec-2026,Waiting for floorplan,,2026-12-25,Suraj Ravindrababu,surajvasma@gmail.com,,No,3 BHK,8-10L,
-721,Dec-26,Chennai,Meta,7845806489,Dec-2026,Active,,2026-12-23,Naveen Pallamreddy,naveen030992@gmail.com,,,,,
+721,Dec-26,Chennai,Meta,7845806489,Dec-2026,Active,,2026-12-23,Naveen Pallamreddy,naveen030992@gmail.com,,Yes,3 BHK,Explained 8-10L,
