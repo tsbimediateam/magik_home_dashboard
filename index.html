@@ -171,7 +171,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <div class="head2"><h2>Leads by City</h2><div class="seg tview" id="tvCity"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
-          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>City</th><th class="barcell">Share</th><th class="r">Spent</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="cityBody"></tbody><tfoot id="cityFoot"></tfoot>
         </table></div>
       </section>
@@ -179,7 +179,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section">
         <div class="head2"><h2>Leads by Source</h2><div class="seg tview" id="tvSrc"><button class="on" data-v="all">All</button><button data-v="month">This month</button></div></div>
         <div class="src"><table>
-          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
+          <thead><tr><th>Source</th><th class="barcell">Share</th><th class="r">Spent</th><th class="r">Leads</th><th class="r">Dead</th><th class="r">NATC</th><th class="r">Active</th><th class="r">QL</th><th class="r">MS</th><th class="r">MD</th></tr></thead>
           <tbody id="srcBody"></tbody><tfoot id="srcFoot"></tfoot>
         </table></div>
       </section>
@@ -208,6 +208,16 @@ const nice = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { d
 
 // City from Store Location, else Property City (same as the Campaign Dashboard)
 const NO_CITY = 'Other / Not set';
+// City code in an ad set or campaign name (BEN / BLR, CHE, CBE ...); none means the spend covers all cities
+function cityFromCode(name) {
+  const t = '_' + String(name || '').toLowerCase().replace(/[\s\-]+/g, '_') + '_';
+  if (/_(ben|blr|bangalore|bengaluru)_/.test(t)) return 'Bangalore';
+  if (/_(che|chennai)_/.test(t)) return 'Chennai';
+  if (/_(cbe|coimbatore)_/.test(t)) return 'Coimbatore';
+  return null;
+}
+// Spend with no city code is split 40% Bangalore, 40% Chennai, 20% Coimbatore (same as the campaign dashboard)
+const CITY_SPLIT = { Bangalore: 0.4, Chennai: 0.4, Coimbatore: 0.2 };
 function cityFromText(text) {
   const t = clean(text).toLowerCase();
   if (/bangalore|bengaluru/.test(t)) return 'Bangalore';
@@ -276,7 +286,12 @@ function render() {
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const breakdown = (field, body, foot, last) => {
     const by = {};
-    const grp = k => by[k] ||= { n: 0, dead: 0, natc: 0, act: 0, ql: 0, ms: 0, md: 0 };
+    const grp = k => by[k] ||= { n: 0, dead: 0, natc: 0, act: 0, ql: 0, ms: 0, md: 0, spend: 0 };
+    // Amount spent: by city from the ad set / campaign city code; by source, Meta spend goes to Meta and Google to Google
+    const SP = sp.filter(x => inGroup(x.platform));
+    if (field === 'city') SP.forEach(x => { if (x.city) grp(x.city).spend += x.spend; else Object.entries(CITY_SPLIT).forEach(([c, f]) => grp(c).spend += x.spend * f); });
+    else SP.forEach(x => grp(x.platform).spend += x.spend);
+    const spTot = SP.reduce((a, x) => a + x.spend, 0);
     L.forEach(l => { const g = grp(l[field]); g.n++; if (l.stage === 'Dead Lead') g.dead++; if (l.stage === 'Not able to Connect') g.natc++; });
     AR.forEach(a => grp(a[field]).act++);
     QLR.forEach(q => grp(q[field]).ql++);
@@ -284,9 +299,10 @@ function render() {
     const own = tableView === 'month', TMS = own ? MS.filter(isNew) : MS, TMD = own ? MD.filter(isNew) : MD;
     TMS.forEach(m => grp(m[field]).ms++);
     TMD.forEach(m => grp(m[field]).md++);
-    const rows = Object.entries(by).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
+    const rows = Object.entries(by).filter(([, g]) => g.n || g.act || g.ql || g.ms || g.md || g.spend >= 0.5).sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].n - a[1].n || a[0].localeCompare(b[0]));
     // Each number with its conversion: leads → active, active → QL, QL → MS, QL → MD
-    const cells = g => `<td class="r"><b>${fmt(g.n)}</b></td>
+    const cells = g => `<td class="r">${g.spend >= 0.5 ? inr(g.spend) : '–'}${g.spend >= 0.5 && g.n ? `<span class="rate">CPL ${inr(g.spend / g.n)}</span>` : ''}</td>
+      <td class="r"><b>${fmt(g.n)}</b></td>
       <td class="r">${fmt(g.dead)}<span class="rate">${pct(g.dead, g.n)} of leads</span></td>
       <td class="r">${fmt(g.natc)}<span class="rate">${pct(g.natc, g.n)} of leads</span></td>
       <td class="r">${fmt(g.act)}<span class="rate">${pct(g.act, g.n)} of leads</span></td>
@@ -296,8 +312,8 @@ function render() {
     $(body).innerHTML = rows.length ? rows.map(([k, g]) => `<tr><td>${esc(k)}</td>
       <td class="barcell"><div style="display:flex;align-items:center;gap:8px"><div class="track" style="flex:1"><div class="fill" style="width:${tot ? g.n / tot * 100 : 0}%"></div></div><span style="color:var(--muted);font-size:12px;width:40px;text-align:right">${pct(g.n, tot)}</span></div></td>
       ${cells(g)}</tr>`).join('')
-      : '<tr><td colspan="9" class="empty">No leads in this period</td></tr>';
-    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, natc: nNatc, act: AR.length, ql, ms: TMS.length, md: TMD.length })}</tr>` : '';
+      : '<tr><td colspan="10" class="empty">No leads in this period</td></tr>';
+    $(foot).innerHTML = rows.length ? `<tr><td>Total</td><td></td>${cells({ n: tot, dead: nDead, natc: nNatc, act: AR.length, ql, ms: TMS.length, md: TMD.length, spend: spTot })}</tr>` : '';
   };
   breakdown('city', 'cityBody', 'cityFoot', NO_CITY);
   breakdown('source', 'srcBody', 'srcFoot', '(Blank)');
@@ -368,7 +384,8 @@ function load(leadsText, ccText, spendText) {
     ACTIVE.push({ date, city: cityFromText(r['Location']) || (lead ? lead.city : NO_CITY), source: lead ? lead.source : (src.toLowerCase() === 'google' ? 'Google' : src || '(Blank)') });
   });
   SPEND = Papa.parse(spendText, { header: true, skipEmptyLines: true }).data
-    .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0 }));
+    .map(r => ({ date: r['Date'], platform: r['Platform'], spend: Number(r['Spend']) || 0,
+      city: cityFromCode(r['Ad Set']) || cityFromCode(r['Campaign']) }));
   render();
 }
 
