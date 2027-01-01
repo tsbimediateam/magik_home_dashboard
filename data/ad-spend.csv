@@ -6770,8 +6770,6 @@ Date,Platform,Campaign,Ad Set,Ad,Spend,Impressions,Clicks
 2026-12-04,Google,CT-MW-Brand-BEN-June25,,,396.96,33,
 2026-12-04,Google,CT-MW-Brand-Chennai-June25,,,493.91,82,
 2026-12-04,Google,Ramba-Video-Chennai-june25,,,307.36,11281,
-2026-12-04,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-BLR-July26,CT-FB-LP-Video-Cluterred-to-calm-Sept26,1649.59,1775,6
-2026-12-04,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-BLR-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,3292.63,3844,2
 2026-12-04,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CBE-July26,CT-FB-LP-Video-REEL 1-Aug26,3152.58,6194,43
 2026-12-04,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CBE-July26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,332.71,605,4
 2026-12-04,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-CHE-July26,CT-FB-LP-Video-FLAT-40%-OFF-Nov26,4268.22,5287,32
@@ -7721,17 +7719,18 @@ Date,Platform,Campaign,Ad Set,Ad,Spend,Impressions,Clicks
 2026-12-31,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-REEL 1-Aug26,248.23,237,2
 2026-12-31,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,CT-FB-LP-New-LAL-1%-1-2%-Instant-Chennai-August26,CT-FB-LP-Video-Start-Your-Dream-Transformation -17Nov26,154.33,209,
 2026-12-31,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_CHE_Jan_27(2),Static_Pongal_Get_More_For_Dream_Home_English,3.35,2,
-2027-01-01,Google,CT-MW-Brand-Chennai-June25,,,0.40,4,
-2027-01-01,Google,Ramba-Video-Chennai-june25,,,39.36,1660,
-2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Static_Pongal_Big_Festive_Plans_English,43.98,23,
-2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Static_Pongal_Get_More_For_Dream_Home_English,40.85,80,
-2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Video_Pongal_Celebrate_Too_Tamil,5.28,11,
-2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Video_Pongal_Lifetime_Warranty_English,39.24,18,
-2027-01-01,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,Interests_CBE,Static_Pongal_Festive_Family_Gatherings_English,79.94,184,
-2027-01-01,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,Interests_CBE,Video_Pongal_Lifetime_Warranty_English,82.01,115,
-2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_BLR,Static_Sankranthi_Big_Festive_Plans_English,186.53,254,
-2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_BLR,Video_Sankranthi_Lifetime_Warranty_English,32.44,21,
-2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_CHE,Static_Pongal_Get_More_For_Dream_Home_English,203.05,443,
-2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_CHE,Video_Pongal_Lifetime_Warranty_English,33.44,45,
-2027-01-01,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,Interests_BLR,Static_Sankranthi_Get_More_For_Dream_Home_English,225.31,319,
-2027-01-01,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,Interests_BLR,Video_Sankranthi_Lifetime_Warranty_English,126.38,72,
+2027-01-01,Google,CT-MW-Brand-BEN-June25,,,101.70,14,
+2027-01-01,Google,CT-MW-Brand-Chennai-June25,,,257.64,17,
+2027-01-01,Google,Ramba-Video-Chennai-june25,,,104.05,3234,
+2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Static_Pongal_Big_Festive_Plans_English,719.27,1071,4
+2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Static_Pongal_Get_More_For_Dream_Home_English,566.84,1095,3
+2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Video_Pongal_Celebrate_Too_Tamil,283.80,441,3
+2027-01-01,Meta,CT-FB-LP-New-Broad-HHI10%-Affluents-Instant-AllCities-July26,Interests_CHE,Video_Pongal_Lifetime_Warranty_English,485.50,930,3
+2027-01-01,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,Interests_CBE,Static_Pongal_Festive_Family_Gatherings_English,1854.45,4375,28
+2027-01-01,Meta,CT-FB-LP-New-Interests-HHI10%-Affluents-Instant-AllCities-July26,Interests_CBE,Video_Pongal_Lifetime_Warranty_English,1469.40,4553,13
+2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_BLR,Static_Sankranthi_Big_Festive_Plans_English,2662.45,3000,8
+2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_BLR,Video_Sankranthi_Lifetime_Warranty_English,990.58,440,2
+2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_CHE,Static_Pongal_Get_More_For_Dream_Home_English,3113.80,6676,16
+2027-01-01,Meta,CT-FB-LP-New-LAL-1%-1-2%-Instant-AllCities-August26,LAL_CHE,Video_Pongal_Lifetime_Warranty_English,1570.15,1601,6
+2027-01-01,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,Interests_BLR,Static_Sankranthi_Get_More_For_Dream_Home_English,2680.51,2900,13
+2027-01-01,Meta,TSBI-FB-LP-QL-Interests-HHI10%-Affluents-Instant-AllCities-Aug26,Interests_BLR,Video_Sankranthi_Lifetime_Warranty_English,1423.69,1177,3
